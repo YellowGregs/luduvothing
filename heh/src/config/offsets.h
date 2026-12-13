@@ -3,7 +3,6 @@
 
 namespace ldv::config
 {
-    // todo: these move every build, pattern-scan them instead of hardcoding
     // #define EMBER_DUMP_OFFSETS 1 // turn on when the table breaks
     constexpr uintptr_t kLuauExecute = 0x9BCEC0; //pattern 41 57 41 56
     constexpr uintptr_t kLuauLoad = 0xAFCC80; // bytecode only
