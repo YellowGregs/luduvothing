@@ -1,0 +1,7105 @@
+export type ProductType = "Consumable" | "Durable" | "Subscription"
+export type MarketStatus = "Ok" | "TimedOut" | "Unavailable"
+export type ContentStatus = "Ok" | "NotFound" | "NotRemote" | "Unsupported" | "HashMismatch" | "Invalid" | "TooLarge" | "RateLimited" | "Unavailable" | "TimedOut"
+export type ContentType = "Scene" | "Texture" | "Audio" | "Mesh"
+export type PlayerAction = "MoveForward" | "MoveBack" | "MoveLeft" | "MoveRight" | "Jump" | "Chat" | "PlayerList" | "Screenshot" | "ResetCharacter" | "LeaveGame"
+export type KeybindOutcome = "Bound" | "Unbound" | "Canceled" | "Refused"
+export type KeybindSource = "Capture" | "Script" | "Reset" | "HostUI"
+export type CsgFailure = "Empty" | "NotSolid" | "TooComplex" | "Changed" | "Failed"
+export type VRState = "Off" | "Idle" | "Ready" | "Synchronized" | "Visible" | "Focused" | "Stopping" | "LossPending" | "Exiting"
+export type VRDevice = "Head" | "LeftHand" | "RightHand" | "LeftAim" | "RightAim" | "LeftEye" | "RightEye"
+export type VRHand = "Left" | "Right"
+export type SoundBus = "Master" | "Music" | "SFX" | "UI"
+export type Face = "Right" | "Top" | "Back" | "Left" | "Bottom" | "Front"
+export type ShapeKind = "Box" | "Sphere" | "Cylinder" | "Cone" | "Wedge"
+export type ColliderKind = "Auto" | "Box" | "Sphere" | "Cylinder" | "Wedge" | "Capsule" | "Mesh"
+export type BodyMotion = "Dynamic" | "Kinematic" | "Static"
+export type SoundFailReason = "EmptyId" | "InvalidId" | "NotFound" | "DecodeFailed" | "NoDevice"
+export type MouseBehavior = "Default" | "LockCenter"
+export type RotationType = "MovementRelative" | "CameraRelative"
+export type InputDevice = "KeyboardAndMouse" | "Gamepad" | "Touch" | "VR"
+export type CursorShape = "Auto" | "Arrow" | "Pointer" | "Text" | "Crosshair" | "ResizeEW" | "ResizeNS" | "ResizeNWSE" | "ResizeNESW" | "Grab" | "Grabbing" | "Wait" | "Progress" | "NotAllowed" | "Move" | "Hidden"
+export type CustomCursorShape = "Arrow" | "Pointer" | "Text" | "Crosshair" | "ResizeEW" | "ResizeNS" | "ResizeNWSE" | "ResizeNESW" | "Grab" | "Grabbing" | "Wait" | "Progress" | "NotAllowed" | "Move"
+export type InputStick = "LeftStick" | "RightStick"
+export type InputTrigger = "LeftTrigger" | "RightTrigger"
+export type InputActionKind = "Button" | "Axis1" | "Axis2"
+export type InputActionDrives = "None" | "Move" | "Jump"
+export type SystemPhase = "PreUpdate" | "Update" | "PrePhysics" | "Physics" | "PostPhysics"
+export type TweenEndReason = "Completed" | "Overridden" | "Destroyed" | "Killed"
+export type TweenTransition = "Linear" | "Sine" | "Quint" | "Quart" | "Quad" | "Expo" | "Elastic" | "Cubic" | "Circ" | "Bounce" | "Back" | "Spring"
+export type TweenEase = "In" | "Out" | "InOut" | "OutIn"
+export type LabelFont = "Arimo" | "Montserrat" | "Fredoka" | "Nunito" | "Roboto" | "RobotoMono" | "Oswald" | "Merriweather" | "Bangers" | "LuckiestGuy" | "PressStart2P" | "PermanentMarker" | "Creepster"
+export type TextAlignX = "Left" | "Center" | "Right"
+export type TextAlignY = "Top" | "Center" | "Bottom"
+export type ImageScaleMode = "Stretch" | "Slice" | "Tile" | "Fit" | "Crop"
+export type ImageResample = "Smooth" | "Pixelated"
+export type SizeMode = "Fixed" | "Fit" | "Grow"
+export type FieldOfViewAxis = "Vertical" | "Horizontal"
+export type SkyKind = "Atmosphere" | "Panorama" | "SixSided" | "Color"
+export type AmbientSource = "Sky" | "Color"
+export type FogMode = "Linear" | "Exponential" | "ExponentialSquared"
+export type CloudQuality = "Low" | "Medium" | "High"
+export type LightKind = "Point" | "Spot"
+export type MaterialPipeline = "Opaque" | "Cutout" | "Transparent" | "Water" | "Decal"
+export type SurfaceModel = "UV" | "Triplanar" | "Stud"
+export type MaterialBlend = "Alpha" | "Additive"
+export type MaterialFaces = "Front" | "Back" | "Both"
+export type CsgResult = "Success" | "Empty" | "NotSolid" | "TooComplex" | "Changed" | "Failed"
+export type CsgOperation = "Union" | "Intersection"
+export type CsgCollision = "Default" | "Hull" | "Box"
+export type CharacterState = "Running" | "FreeFall" | "Jumping" | "Climbing" | "Swimming" | "Seated" | "Ragdoll" | "FallingDown" | "GettingUp" | "Dead" | "PlatformStanding" | "Physics"
+export type FriendStatus = "NotFriend" | "Friend" | "FriendRequestSent" | "FriendRequestReceived" | "Blocked"
+export type AccessorySlot = "Hat" | "Hair" | "Face" | "Back" | "LeftShoulder" | "RightShoulder" | "Waist" | "Front" | "Neck"
+export type AnimationEndReason = "Completed" | "Stopped" | "Evicted" | "Failed" | "Destroyed"
+export type BodyPart = "Head" | "Torso" | "LeftArm" | "RightArm" | "LeftLeg" | "RightLeg"
+export type CameraImageUpdate = "EveryFrame" | "OnChange" | "Hold"
+export type CharacterFacing = "Movement" | "Camera" | "None"
+export type DialogAnswer = "Confirm" | "Cancel"
+export type GizmoKind = "Move" | "Resize" | "Rotate"
+export type IconAlign = "Left" | "Right" | "Top" | "Bottom"
+export type JoystickMode = "Fixed" | "Dynamic" | "Following"
+export type LimbName = "Head" | "Torso" | "LeftArm" | "RightArm" | "LeftLeg" | "RightLeg"
+export type OrbitZoom = "In" | "Out" | "None"
+export type PlotKind = "Lines" | "Bars"
+export type RadialFillDirection = "Clockwise" | "Counterclockwise" | "BothWays"
+export type SafeAreaMode = "None" | "PlatformBar" | "TopBar"
+export type StylePart = "Slider.Track" | "Slider.Fill" | "Slider.Thumb" | "Slider.Tick" | "Toggle.On" | "Toggle.Off" | "Toggle.Knob" | "Checkbox.Box" | "Checkbox.Check" | "RadioButton.Circle" | "RadioButton.Dot" | "ProgressBar.Track" | "ProgressBar.Fill" | "Menu.Panel" | "Menu.Highlight" | "Tabs.Tab" | "Tabs.Selected" | "ItemList.Selection" | "MultiSelect.Selection" | "TreeView.Branch" | "TreeView.Header" | "Foldable.Header" | "Table.Line" | "Plot.Line" | "GraphPort.Wire" | "TextBox.Caret" | "TextBox.Placeholder" | "Gizmo.Handle" | "Button.Frame" | "Panel.Frame" | "TextBox.Frame" | "Window.Frame" | "Window.TitleBar" | "Dialog.Frame" | "Dialog.ConfirmButton" | "Dialog.CancelButton" | "Dropdown.Trigger" | "ScrollFrame.Track" | "ScrollFrame.Thumb" | "ScrollBar.Track" | "ScrollBar.Thumb" | "NumberField.Frame" | "VectorField.Frame" | "Joystick.Base" | "Joystick.Knob"
+export type StyleState = "Normal" | "Hover" | "Pressed" | "Disabled" | "Focus"
+export type SurfaceViewMode = "Camera" | "Portal" | "Mirror"
+export type ToggleStyle = "Switch" | "Button"
+export type UIAlign = "Start" | "Center" | "End"
+export type UIDirection = "Horizontal" | "Vertical"
+export type InputName = "Backspace" | "Tab" | "Enter" | "Pause" | "CapsLock" | "Escape" | "Space" | "PageUp" | "PageDown" | "End" | "Home" | "ArrowLeft" | "ArrowUp" | "ArrowRight" | "ArrowDown" | "Insert" | "Delete" | "Zero" | "One" | "Two" | "Three" | "Four" | "Five" | "Six" | "Seven" | "Eight" | "Nine" | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" | "LeftGui" | "RightGui" | "Numpad0" | "Numpad1" | "Numpad2" | "Numpad3" | "Numpad4" | "Numpad5" | "Numpad6" | "Numpad7" | "Numpad8" | "Numpad9" | "NumpadMultiply" | "NumpadAdd" | "NumpadSubtract" | "NumpadDecimal" | "NumpadDivide" | "F1" | "F2" | "F3" | "F4" | "F5" | "F6" | "F7" | "F8" | "F9" | "F10" | "F11" | "F12" | "NumLock" | "ScrollLock" | "LeftShift" | "RightShift" | "LeftControl" | "RightControl" | "LeftAlt" | "RightAlt" | "Semicolon" | "Equals" | "Comma" | "Minus" | "Period" | "Slash" | "Backquote" | "ButtonA" | "ButtonB" | "ButtonX" | "ButtonY" | "ButtonL1" | "ButtonR1" | "LeftTrigger" | "RightTrigger" | "ButtonSelect" | "ButtonStart" | "ButtonL3" | "ButtonR3" | "DPadUp" | "DPadDown" | "DPadLeft" | "DPadRight" | "LeftBracket" | "Backslash" | "RightBracket" | "Apostrophe" | "VRTriggerLeft" | "VRTriggerRight" | "VRGripLeft" | "VRGripRight" | "VRPrimaryLeft" | "VRSecondaryLeft" | "VRPrimaryRight" | "VRSecondaryRight" | "VRThumbstickLeft" | "VRThumbstickRight" | "VRMenu" | "MouseLeft" | "MouseMiddle" | "MouseRight" | "MouseX1" | "MouseX2" | "WheelUp" | "WheelDown" | "WheelLeft" | "WheelRight" | "Touch"
+
+declare extern type vector with
+	read X: number
+	read Y: number
+	read Z: number
+	read Magnitude: number
+	read Unit: vector
+	function Dot(self, other: vector): number
+	function Cross(self, other: vector): vector
+	function Lerp(self, goal: vector, alpha: number): vector
+	function __add(self, other: vector): vector
+	function __sub(self, other: vector): vector
+	function __mul(self, other: vector | number): vector
+	function __div(self, other: vector | number): vector
+	function __idiv(self, other: vector | number): vector
+	function __unm(self): vector
+end
+declare vector: {
+	create: (x: number, y: number, z: number?) -> vector,
+	magnitude: (vec: vector) -> number,
+	normalize: (vec: vector) -> vector,
+	cross: (vec1: vector, vec2: vector) -> vector,
+	dot: (vec1: vector, vec2: vector) -> number,
+	angle: (vec1: vector, vec2: vector, axis: vector?) -> number,
+	floor: (vec: vector) -> vector,
+	ceil: (vec: vector) -> vector,
+	abs: (vec: vector) -> vector,
+	sign: (vec: vector) -> vector,
+	clamp: (vec: vector, min: vector, max: vector) -> vector,
+	max: (vector, ...vector) -> vector,
+	min: (vector, ...vector) -> vector,
+	lerp: (vec1: vector, vec2: vector, t: number) -> vector,
+	zero: vector,
+	one: vector,
+}
+export type Vector3 = vector
+
+declare extern type WorldType with end
+declare extern type Vector2 with
+	read X: number
+	read Y: number
+	read Magnitude: number
+	read Unit: Vector2
+	function Dot(self, other: Vector2): number
+	function Lerp(self, goal: Vector2, alpha: number): Vector2
+	function __add(self, other: Vector2): Vector2
+	function __sub(self, other: Vector2): Vector2
+	function __mul(self, s: number): Vector2
+	function __div(self, s: number): Vector2
+	function __unm(self): Vector2
+end
+declare extern type Color with
+	read R: number
+	read G: number
+	read B: number
+	read A: number
+	function Lerp(self, goal: Color, alpha: number): Color
+	function ToHSV(self): (number, number, number)
+	function WithAlpha(self, a: number): Color
+	function ToHex(self): string
+end
+declare extern type Rotation with
+	read Forward: Vector3
+	read Up: Vector3
+	read Right: Vector3
+	function Apply(self, v: Vector3): Vector3
+	function Lerp(self, goal: Rotation, alpha: number): Rotation
+	function Inverse(self): Rotation
+	function ToEuler(self): Vector3
+	function ToAxisAngle(self): (Vector3, number)
+	function AngleTo(self, other: Rotation): number
+	function __mul(self, other: Rotation): Rotation
+end
+declare extern type UIVector with
+	read Scale: Vector2
+	read Points: Vector2
+	function __add(self, other: UIVector): UIVector
+	function __sub(self, other: UIVector): UIVector
+	function Lerp(self, goal: UIVector, alpha: number): UIVector
+end
+declare extern type Insets with
+	read Left: number
+	read Top: number
+	read Right: number
+	read Bottom: number
+	function __add(self, other: Insets): Insets
+	function __sub(self, other: Insets): Insets
+end
+declare extern type NumberRange with
+	read Min: number
+	read Max: number
+end
+export type NumberCurvePoint = { read Time: number, read Value: number, read Envelope: number }
+export type ColorCurvePoint = { read Time: number, read Color: Color }
+declare extern type NumberCurve with
+	read Points: { NumberCurvePoint }
+end
+declare extern type ColorCurve with
+	read Points: { ColorCurvePoint }
+end
+declare extern type Rect with
+	read Min: Vector2
+	read Max: Vector2
+	read Width: number
+	read Height: number
+end
+declare extern type StyleBox with
+	read Color: Color
+	read BorderColor: Color?
+	read BorderWidth: number
+	read CornerRadius: number
+	read Padding: Insets
+	read Image: string?
+	read Slice: Insets?
+end
+export type StyleBoxInit = { [string]: never, Color: Color?, BorderColor: Color?, BorderWidth: number?, CornerRadius: number?, Padding: Insets?, Image: string?, Slice: Insets? }
+declare extern type Connection with
+	read Connected: boolean
+	function Disconnect(self): ()
+end
+declare extern type RotationColumn with
+	[number]: Rotation
+	function Rotate(self, i: number, by: Rotation): ()
+end
+export type MaterialParamValue = number | boolean | string | Vector2 | Vector3 | Color | { number }
+export type MaterialSurface = { [string]: never, BaseColor: string?, Normal: string?, Orm: string?, Tint: Color?, TileSize: number?, NormalStrength: number?, RoughnessMult: number?, MetallicMult: number?, AlphaCutoff: number?, Neon: boolean?, TintVertex: boolean? }
+export type MaterialEmission = { [string]: never, Texture: string?, Tint: Color?, Intensity: number? }
+export type MaterialStuds = { [string]: never, ColorTop: string?, NormalTop: string?, ColorBottom: string?, NormalBottom: string?, StudsPerTile: number? }
+export type MaterialWater = { [string]: never, Absorption: Vector3?, DepthScale: number?, Refraction: number?, FoamScale: number?, FoamDepth: number?, FlowSpeed: number?, FlowScale: number?, WaveAmplitude: number?, WaveScale: number?, WaveSpeed: number?, FlowMap: string?, Foam: string? }
+export type MaterialPhysics = { [string]: never, Density: number?, Friction: number?, Restitution: number? }
+export type MaterialAudio = { [string]: never, Clips: { string }, Gain: number?, PitchSpread: number? }
+export type MaterialSpec = { [string]: never, Name: string, Pipeline: MaterialPipeline?, Model: SurfaceModel?, Shader: string?, Blend: MaterialBlend?, Faces: MaterialFaces?, Params: { [string]: MaterialParamValue }?, Surface: MaterialSurface?, Emission: MaterialEmission?, Studs: MaterialStuds?, Water: MaterialWater?, Physics: MaterialPhysics?, Footsteps: MaterialAudio?, Impacts: MaterialAudio? }
+export type MaterialEntry = { read Id: string, read Name: string, read Pipeline: MaterialPipeline, read Model: SurfaceModel }
+export type ProductReceipt = { read PurchaseId: string, read Player: Entity, read UserId: number, read ProductId: number, read Price: number }
+export type MarketOptions = { [string]: never, Timeout: number? }
+export type SubscriptionStatus = { read Active: boolean, read CurrentPeriodEnd: number?, read CancelAtPeriodEnd: boolean }
+export type FetchOptions = { [string]: never, Sha256: string?, Timeout: number? }
+export type PlayAtOptions = { [string]: never, Rotation: Rotation?, Parent: Entity? }
+declare extern type ContentAsset with
+	read Id: string
+	read Type: ContentType
+	read Size: number
+	function IsValid(self): boolean
+	function ReadBuffer(self): buffer?
+end
+declare extern type DynamicMesh with
+	read Asset: string?
+	read VertexCount: number
+	read IndexCount: number
+	function AddVertex(self, position: Vector3, normal: Vector3?, uv: Vector2?): number
+	function AddTriangle(self, a: number, b: number, c: number): ()
+	function ComputeNormals(self): ()
+	function SetCounts(self, vertices: number, indices: number): ()
+	function WriteVertices(self, data: buffer, offset: number, start: number, count: number): ()
+	function WriteIndices(self, data: buffer, offset: number, start: number, count: number): ()
+	function Clear(self): ()
+	function Destroy(self): ()
+end
+export type PixelRegion = { [string]: never, Position: Vector2?, Size: Vector2?, Offset: number? }
+export type DrawOptions = { [string]: never, Blend: boolean? }
+export type BlitOptions = { [string]: never, Position: Vector2?, SourcePosition: Vector2?, Size: Vector2?, Blend: boolean? }
+declare extern type DynamicImage with
+	read Size: Vector2
+	read Asset: string?
+	function Clear(self, color: Color?): ()
+	function SetPixel(self, position: Vector2, color: Color): ()
+	function GetPixel(self, position: Vector2): Color
+	function FillRect(self, position: Vector2, size: Vector2, color: Color, options: DrawOptions?): ()
+	function DrawLine(self, from: Vector2, to: Vector2, thickness: number, color: Color, options: DrawOptions?): ()
+	function DrawCircle(self, center: Vector2, radius: number, color: Color, options: DrawOptions?): ()
+	function Blit(self, source: DynamicImage, options: BlitOptions?): ()
+	function WritePixels(self, data: buffer, region: PixelRegion?): ()
+	function ReadPixels(self, region: PixelRegion?, into: buffer?): buffer
+	function Destroy(self): ()
+end
+
+export type KeybindChange = {
+	read Action: PlayerAction,
+	read Outcome: KeybindOutcome,
+	read Source: KeybindSource,
+	read Input: InputName?,
+	read Previous: InputName?,
+	read StolenFrom: PlayerAction?,
+}
+
+export type Touch = { read Id: number, read Position: Vector2, read StartPosition: Vector2, read Delta: Vector2 }
+export type ComponentHandle = { read _val: unknown, read Added: unknown }
+export type Signal<T...> = {
+	Connect: (self: Signal<T...>, fn: (T...) -> ()) -> Connection,
+	Once: (self: Signal<T...>, fn: (T...) -> ()) -> Connection,
+	Wait: (self: Signal<T...>, seconds: number?) -> (boolean, T...),
+}
+type ComponentSignalConnectFn = <T...>(self: { read _on: (T...) -> () }, fn: (Entity, T...) -> ()) -> Connection
+type ComponentSignalWaitFn = <T...>(self: { read _on: (T...) -> () }, seconds: number?) -> (boolean, Entity?, T...)
+type DeclaredSignalFireFn = <T...>(self: { read _on: (T...) -> () }, e: Entity, T...) -> ()
+export type ComponentSignal<T...> = {
+	read _on: (T...) -> (),
+	Connect: ComponentSignalConnectFn,
+	Once: ComponentSignalConnectFn,
+	Wait: ComponentSignalWaitFn,
+}
+export type DeclaredSignal<T...> = {
+	read _on: (T...) -> (),
+	Connect: ComponentSignalConnectFn,
+	Once: ComponentSignalConnectFn,
+	Wait: ComponentSignalWaitFn,
+	Fire: DeclaredSignalFireFn,
+}
+export type SingletonSignal<T...> = {
+	read _singleton_on: (T...) -> (),
+}
+export type SingletonField<T, Chg = SingletonSignal<>> = {
+	read _val: T,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type TweenSingletonField<T, Chg = SingletonSignal<>> = {
+	read _val: T,
+	write _in: T,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type TweenOptSingletonField<T, In, Chg = SingletonSignal<>> = {
+	read _val: T,
+	write _in: In,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type EntitySignal<T...> = {
+	read _on: (T...) -> (),
+}
+export type Column<T> = { [number]: T }
+export type ComponentField<T, Chg = EntitySignal<>> = {
+	read _val: T,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type TweenComponentField<T, Chg = EntitySignal<>> = {
+	read _val: T,
+	write _in: T,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type TweenOptComponentField<T, In, Chg = EntitySignal<>> = {
+	read _val: T,
+	write _in: In,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+}
+export type PresentationSingletonField<T, Chg = SingletonSignal<>> = {
+	read _val: T,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type TweenPresentationSingletonField<T, Chg = SingletonSignal<>> = {
+	read _val: T,
+	write _in: T,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type TweenOptPresentationSingletonField<T, In, Chg = SingletonSignal<>> = {
+	read _val: T,
+	write _in: In,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type PresentationComponentField<T, Chg = EntitySignal<>> = {
+	read _val: T,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type TweenPresentationComponentField<T, Chg = EntitySignal<>> = {
+	read _val: T,
+	write _in: T,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type TweenOptPresentationComponentField<T, In, Chg = EntitySignal<>> = {
+	read _val: T,
+	write _in: In,
+	read _tween: true,
+	read _col: Column<T>,
+	read Changed: Chg,
+	read _presentation: (T) -> (),
+}
+export type Component<T, Col = Column<T>, Chg = EntitySignal<>> = {
+	read _val: T,
+	read _col: Col,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: Chg,
+}
+export type TagComponent<Sig> = {
+	read _val: true,
+	read _col: Column<true>,
+	read Added: Sig,
+	read Removed: Sig,
+}
+export type EmptyServerMsg = { read _server_msg_empty: true }
+export type ServerMsg<T> = { read _server_msg: (T) -> (), read _server_msg_out: () -> T }
+export type EmptyClientMsg = { read _client_msg_empty: true }
+export type ClientMsg<T> = { read _client_msg: (T) -> (), read _client_msg_out: () -> T }
+export type ServerMessageOptions = {
+	[string]: never,
+	Reliable: boolean?,
+	Timing: ("Arrival" | "Input")?,
+}
+export type ClientMessageOptions = {
+	[string]: never,
+	Reliable: boolean?,
+}
+export type Pair<T = any> = {
+	read _pair: true,
+	read _val: T,
+}
+export type AnyPair<T = any> = {
+	read _pair: true,
+	read _any: T,
+}
+export type PairHandle = { read _pair: true }
+export type FlagHandle = { read _flag: true }
+export type QueryPair<T, U... = ()> = typeof(setmetatable({} :: {
+	Entities: (self: QueryPair<T, U...>) -> Column<Entity>,
+	With: (self: QueryPair<T, U...>, ...(ComponentHandle | PairHandle | FlagHandle)) -> QueryPair<T, U...>,
+	Without: (self: QueryPair<T, U...>, ...(ComponentHandle | PairHandle | FlagHandle)) -> QueryPair<T, U...>,
+	IncludeInactive: (self: QueryPair<T, U...>) -> QueryPair<T, U...>,
+	System: (self: QueryPair<T, U...>, name: string, fn: (q: QueryPair<T, U...>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: QueryPair<T, U...>) -> (() -> (Entity, Entity, T, U...)),
+	__len: (self: QueryPair<T, U...>) -> number,
+}))
+export type Tweenable<T> = { read _val: T, write _in: T, read _tween: true }
+export type TweenTarget<T> = { write _in: T, read _tween: true }
+export type Presentation<T> = { read _val: T, read _presentation: (T) -> () }
+
+export type Tween = {
+	read Finished: Signal<TweenEndReason>,
+	Play: (self: Tween) -> (),
+	Pause: (self: Tween) -> (),
+	Resume: (self: Tween) -> (),
+	Kill: (self: Tween) -> (),
+	IsRunning: (self: Tween) -> boolean,
+	IsValid: (self: Tween) -> boolean,
+}
+export type TweenOptions = {
+	[string]: never,
+	Transition: TweenTransition?,
+	Ease: TweenEase?,
+	Delay: number?,
+	Loops: number?,
+	LoopMode: ("Restart" | "PingPong")?,
+	Override: boolean?,
+}
+type TweenToFn = <T>(self: TweenBuilder, target: { write _in: T, read _tween: true }, to: T) -> TweenBuilder
+declare extern type TweenBuilder with
+	To: TweenToFn
+	function Play(self): Tween
+end
+type TweenPlayFn = <T>(e: Entity | WorldType, target: { write _in: T, read _tween: true }, to: T, seconds: number, options: TweenOptions?) -> Tween
+
+export type MoveOptions = { [string]: never, RelativeTo: ("World" | "Parent")? }
+export type AudioPlayOptions = {
+	[string]: never,
+	Volume: number?,
+	PlaybackSpeed: number?,
+	Bus: SoundBus?,
+}
+export type AudioPlayAtOptions = {
+	[string]: never,
+	Volume: number?,
+	PlaybackSpeed: number?,
+	Bus: SoundBus?,
+	RollOffMinDistance: number?,
+	RollOffMaxDistance: number?,
+	RollOffScale: number?,
+}
+export type QueryOptions = {
+	[string]: never,
+	Exclude: { Entity }?,
+	Include: { Entity }?,
+	CollisionGroup: string?,
+}
+export type AnimLayerRow = {
+	[string]: never,
+	read Clip: string,
+	read Time: number?,
+	read Weight: number?,
+	read Speed: number?,
+	read Mask: number?,
+	read Loop: boolean?,
+	read Additive: boolean?,
+}
+declare extern type AnimLayers with
+	[number]: AnimLayerRow?
+end
+export type AvatarAccessory = { read Asset: string, read Slot: string?, read Sha256: string }
+export type AvatarManifest = {
+	read UserId: number,
+	read Body: { [BodyPart]: string },
+	read BodyColors: { [BodyPart]: Color },
+	read Face: string?,
+	read Shirt: string?,
+	read Pants: string?,
+	read Accessories: { AvatarAccessory },
+}
+export type GizmoHandle = Face | "X" | "Y" | "Z"
+export type MaterialParams = { [string]: MaterialParamValue? }
+export type MaterialParamsInit = { [string]: MaterialParamValue }
+export type Styles = {
+	Set: (self: Styles, part: StylePart, state: StyleState, box: StyleBox) -> (),
+	Get: (self: Styles, part: StylePart, state: StyleState) -> StyleBox?,
+	Clear: (self: Styles, part: StylePart, state: StyleState) -> (),
+}
+export type StylesInit = { [string]: never }
+export type ExplodeOptions = {
+	[string]: never,
+	Exclude: { Entity }?,
+	Include: { Entity }?,
+	CollisionGroup: string?,
+	BreakJoints: boolean?,
+}
+export type RaycastHit = {
+	Entity: Entity?,
+	Position: Vector3,
+	Normal: Vector3,
+	Distance: number,
+	LocalPosition: Vector3,
+	LocalNormal: Vector3,
+	Material: string,
+}
+export type ShapecastHit = RaycastHit & { Fraction: number }
+export type FrameStats = {
+	read Interval: number,
+	read Sim: number,
+	read Script: number,
+	read Physics: number,
+	read Network: number,
+	read Render: number,
+	read Heap: number,
+	read HeapGrowth: number,
+}
+export type ScriptCost = {
+	read Path: string,
+	read Average: number,
+	read Calls: number,
+	read Last: number,
+	read Owner: Entity?,
+}
+export type SystemCost = {
+	read Name: string,
+	read Phase: SystemPhase,
+	read Owner: Entity?,
+	read Average: number,
+	read Last: number,
+	read Calls: number,
+}
+export type ScopeCost = {
+	read Label: string,
+	read Owner: Entity?,
+	read Average: number,
+	read Last: number,
+	read Calls: number,
+}
+export type FieldHint = {
+	[string]: never,
+	Min: number?,
+	Max: number?,
+	Step: number?,
+	Tooltip: string?,
+}
+export type FieldDesc<T> = { read _type: T }
+export type EntityFieldOptions = { [string]: never, OnTargetDestroyed: ("Keep" | "Clear")? }
+export type ComponentOptions = {
+	Scope: ("Replicated" | "Server" | "Client")?,
+	Saved: boolean?,
+	Singleton: boolean?,
+	Signals: { [string]: { any } }?,
+	PlayerList: (boolean | { Label: string?, Column: number?, Sort: ("Ascending" | "Descending")?, Hidden: boolean?, [string]: never })?,
+	Exclusive: boolean?,
+	OnDeleteTarget: ("Remove" | "Delete")?,
+	Hints: { [string]: FieldHint }?,
+	[string]: never,
+}
+export type Viewport = {
+	Camera: Entity?,
+	read DefaultCamera: Entity,
+	read Screen: Entity,
+	read Size: Vector2,
+	ScreenToRay: (self: Viewport, point: Vector2?) -> (Vector3?, Vector3?),
+	WorldToScreen: (self: Viewport, p: Vector3) -> (Vector2?, boolean),
+}
+export type ChatLocalAnnounceOptions = { [string]: never, Color: Color? }
+
+type EntityOnFn = <T...>(self: Entity, s: { read _on: (T...) -> () }, fn: (T...) -> ()) -> Connection
+type EntityWaitFn = <T...>(self: Entity, s: { read _on: (T...) -> () }, seconds: number?) -> (boolean, T...)
+type EntityAddFn = <T>(self: Entity, c: { read _val: T }) -> T
+type EntityFindAncestorFn = <T>(self: Entity, c: { read _val: T }) -> Entity?
+type EntityPairFn = <T>(self: Entity, r: { read _val: T }, target: Entity) -> T?
+type EntityPairsFn = <T>(self: Entity, rel: { read _val: T, read Added: unknown }) -> (() -> (Entity, T))
+type EntityOverrideFn = <T...>(self: Entity, target: { read _presentation: (T...) -> () }, T...) -> ()
+type EntityGetOverrideFn = <T>(self: Entity, target: { read _val: T, read _presentation: (T) -> () }) -> T?
+type EntityClearOverrideFn = <T>(self: Entity, target: { read _val: T, read _presentation: (T) -> () }) -> ()
+type WorldOverrideFn = <T...>(target: { read _presentation: (T...) -> () }, T...) -> ()
+type WorldGetOverrideFn = <T>(target: { read _val: T, read _presentation: (T) -> () }) -> T?
+type WorldClearOverrideFn = <T>(target: { read _val: T, read _presentation: (T) -> () }) -> ()
+type QueryColumnFn = <Col>(self: { read _query: true }, c: { read _col: Col }) -> Col
+
+export type SunData = {
+	read Azimuth: number,
+	read Elevation: number,
+	read Tint: Color,
+	read Intensity: number,
+}
+export type AmbientData = {
+	read Source: "FollowBackground" | "Color" | "Disabled",
+	read Tint: Color,
+	read Contribution: number,
+	read Intensity: number,
+}
+export type CloudsData = {
+	read Coverage: number,
+	read Density: number,
+	read Color: Color,
+	read BaseHeight: number,
+	read Thickness: number,
+	read WindX: number,
+	read WindZ: number,
+	read WindSpeed: number,
+	read EvolutionSpeed: number,
+	read Seed: number,
+	read Quality: number,
+	read Anisotropy: number,
+	read Erosion: number,
+	read MultipleScattering: number,
+	read PowderStrength: number,
+	read BottomDarkening: number,
+	read ShadowStrength: number,
+}
+export type FogData = {
+	read Color: Color,
+	read Mode: FogMode,
+	read Density: number,
+	read Start: number,
+	read End: number,
+}
+export type ExposureData = {
+	read MinEV: number,
+	read MaxEV: number,
+}
+export type FlareData = {
+	read Intensity: number,
+	read Scale: number,
+	read Tint: Color,
+	read Ghost: number,
+	read Rays: number,
+}
+export type Pivot = {
+	Position: Vector3,
+	Orientation: Rotation,
+}
+export type PivotInit = {
+	Position: Vector3?,
+	Orientation: Rotation?,
+}
+export type Collider = {
+	read Kind: ColliderKind,
+	read Trigger: boolean,
+	read Enabled: boolean,
+	read Density: number,
+	read Friction: number,
+	read Restitution: number,
+	read Root: Entity,
+	ClearMaterial: (self: Collider) -> (),
+	Members: (self: Collider) -> { Entity },
+}
+export type CsgCombiner = {
+	Operation: CsgOperation,
+	UsePartColor: boolean,
+	Collision: CsgCollision,
+}
+export type CsgCombinerInit = {
+	Operation: CsgOperation?,
+	UsePartColor: boolean?,
+	Collision: CsgCollision?,
+}
+export type Body = {
+	read Motion: BodyMotion,
+	read Enabled: boolean,
+	read GravityScale: number,
+	read LinearDamping: number,
+	read AngularDamping: number,
+	read LockPositionX: boolean,
+	read LockPositionY: boolean,
+	read LockPositionZ: boolean,
+	read LockRotationX: boolean,
+	read LockRotationY: boolean,
+	read LockRotationZ: boolean,
+	read Mass: number,
+	read Sleeping: boolean,
+	ApplyImpulse: (self: Body, v: Vector3, at: Vector3?) -> (),
+	ApplyForce: (self: Body, v: Vector3, at: Vector3?) -> (),
+	ApplyTorque: (self: Body, v: Vector3) -> (),
+	ApplyTorqueImpulse: (self: Body, v: Vector3) -> (),
+}
+export type PhysicalSurfaceOverride = {
+	Density: number,
+	Friction: number,
+	Restitution: number,
+}
+export type PhysicalSurfaceOverrideInit = {
+	Density: number?,
+	Friction: number?,
+	Restitution: number?,
+}
+export type AeroSurfaceData = {
+	read Area: number,
+	read CenterOfPressure: Vector3,
+	read LiftSlope: number,
+	read StallAngle: number,
+	read ZeroLiftDrag: number,
+	read InducedDragFactor: number,
+}
+export type Timer = {
+	WaitTime: number,
+	read TimeLeft: number,
+	Start: (self: Timer, seconds: number?) -> (),
+	Pause: (self: Timer) -> (),
+	Resume: (self: Timer) -> (),
+	Stop: (self: Timer) -> (),
+}
+export type TimerInit = {
+	WaitTime: number?,
+}
+export type Transparency = {
+	Transparency: number,
+}
+export type TransparencyInit = {
+	Transparency: number?,
+}
+export type SurfaceMaterial = {
+	Material: string,
+}
+export type SurfaceMaterialInit = {
+	Material: string?,
+}
+export type PbrMaterial = {
+	Albedo: string,
+	Normal: string,
+	MetallicRoughness: string,
+	Occlusion: string,
+	Emissive: string,
+	Underlay: string,
+	AlphaMode: "Inherit" | "Opaque" | "Cutout" | "Transparent",
+	AlphaCutoff: number,
+	DoubleSided: "Inherit" | "One" | "Both",
+}
+export type PbrMaterialInit = {
+	Albedo: string?,
+	Normal: string?,
+	MetallicRoughness: string?,
+	Occlusion: string?,
+	Emissive: string?,
+	Underlay: string?,
+	AlphaMode: ("Inherit" | "Opaque" | "Cutout" | "Transparent")?,
+	AlphaCutoff: number?,
+	DoubleSided: ("Inherit" | "One" | "Both")?,
+}
+export type Decal = {
+	Texture: string,
+	Side: Face,
+	Layer: number,
+}
+export type DecalInit = {
+	Texture: string?,
+	Side: Face?,
+	Layer: number?,
+}
+export type SurfaceView = {
+	ViewMode: SurfaceViewMode,
+	ViewTarget: Entity?,
+	ViewFace: Face,
+	ViewWidth: number,
+	ViewHeight: number,
+	ViewDistance: number,
+}
+export type SurfaceViewInit = {
+	ViewMode: SurfaceViewMode?,
+	ViewTarget: Entity?,
+	ViewFace: Face?,
+	ViewWidth: number?,
+	ViewHeight: number?,
+	ViewDistance: number?,
+}
+export type ParticleEffect = {
+	Seed: number,
+	TimeScale: number,
+	CullDistance: number,
+	Play: (self: ParticleEffect) -> (),
+	Stop: (self: ParticleEffect, mode: ("Finish" | "Clear")?) -> (),
+}
+export type ParticleEffectInit = {
+	Seed: number?,
+	TimeScale: number?,
+	CullDistance: number?,
+}
+export type ParticleEmitter = {
+	Capacity: number,
+	Space: "World" | "Local",
+	Lifetime: NumberRange,
+	Size: NumberRange,
+	Color: Vector3,
+	Play: (self: ParticleEmitter) -> (),
+	Stop: (self: ParticleEmitter, mode: ("Finish" | "Clear")?) -> (),
+	Emit: (self: ParticleEmitter, count: number) -> (),
+	Clear: (self: ParticleEmitter) -> (),
+}
+export type ParticleEmitterInit = {
+	Capacity: number?,
+	Space: ("World" | "Local")?,
+	Lifetime: NumberRange?,
+	Size: NumberRange?,
+	Color: Vector3?,
+}
+export type ParticleSpawnRate = {
+	Rate: number,
+}
+export type ParticleSpawnRateInit = {
+	Rate: number?,
+}
+export type ParticleSpawnBurst = {
+	Count: NumberRange,
+	Interval: number,
+}
+export type ParticleSpawnBurstInit = {
+	Count: NumberRange?,
+	Interval: number?,
+}
+export type ParticleSpawnDistance = {
+	Spacing: number,
+	MaxPerStep: number,
+}
+export type ParticleSpawnDistanceInit = {
+	Spacing: number?,
+	MaxPerStep: number?,
+}
+export type ParticleOnCollision = {
+	Source: Entity?,
+	Count: NumberRange,
+	InheritVelocity: number,
+}
+export type ParticleOnCollisionInit = {
+	Source: Entity?,
+	Count: NumberRange?,
+	InheritVelocity: number?,
+}
+export type ParticleOnDeath = {
+	Source: Entity?,
+	Count: NumberRange,
+	InheritVelocity: number,
+}
+export type ParticleOnDeathInit = {
+	Source: Entity?,
+	Count: NumberRange?,
+	InheritVelocity: number?,
+}
+export type ParticleTrail = {
+	Source: Entity?,
+	Spacing: number,
+}
+export type ParticleTrailInit = {
+	Source: Entity?,
+	Spacing: number?,
+}
+export type ParticleShapeSphere = {
+	Offset: Vector3,
+	Radius: number,
+	Thickness: number,
+}
+export type ParticleShapeSphereInit = {
+	Offset: Vector3?,
+	Radius: number?,
+	Thickness: number?,
+}
+export type ParticleShapeBox = {
+	Offset: Vector3,
+	Size: Vector3,
+}
+export type ParticleShapeBoxInit = {
+	Offset: Vector3?,
+	Size: Vector3?,
+}
+export type ParticleShapeCylinder = {
+	Offset: Vector3,
+	Radius: number,
+	Height: number,
+}
+export type ParticleShapeCylinderInit = {
+	Offset: Vector3?,
+	Radius: number?,
+	Height: number?,
+}
+export type ParticleVelocityCone = {
+	Direction: Vector3,
+	Angle: number,
+	Speed: NumberRange,
+}
+export type ParticleVelocityConeInit = {
+	Direction: Vector3?,
+	Angle: number?,
+	Speed: NumberRange?,
+}
+export type ParticleRotation = {
+	Angle: NumberRange,
+	Spin: NumberRange,
+}
+export type ParticleRotationInit = {
+	Angle: NumberRange?,
+	Spin: NumberRange?,
+}
+export type ParticleGravity = {
+	Scale: number,
+	Acceleration: Vector3,
+}
+export type ParticleGravityInit = {
+	Scale: number?,
+	Acceleration: Vector3?,
+}
+export type ParticleCurlNoise = {
+	Strength: number,
+	Frequency: number,
+	Scroll: Vector3,
+}
+export type ParticleCurlNoiseInit = {
+	Strength: number?,
+	Frequency: number?,
+	Scroll: Vector3?,
+}
+export type ParticleVortex = {
+	Axis: Vector3,
+	Strength: number,
+	Pull: number,
+}
+export type ParticleVortexInit = {
+	Axis: Vector3?,
+	Strength: number?,
+	Pull: number?,
+}
+export type ParticleColorRamp = {
+	Color: ColorCurve,
+	Opacity: NumberCurve,
+}
+export type ParticleColorRampInit = {
+	Color: ColorCurve?,
+	Opacity: NumberCurve?,
+}
+export type ParticleSizeCurve = {
+	Curve: NumberCurve,
+}
+export type ParticleSizeCurveInit = {
+	Curve: NumberCurve?,
+}
+export type ParticleStretch = {
+	SpeedScale: number,
+	MaxRatio: number,
+}
+export type ParticleStretchInit = {
+	SpeedScale: number?,
+	MaxRatio: number?,
+}
+export type ParticleCollision = {
+	Mask: number,
+	Bounce: number,
+	Friction: number,
+	LifetimeLoss: number,
+}
+export type ParticleCollisionInit = {
+	Mask: number?,
+	Bounce: number?,
+	Friction: number?,
+	LifetimeLoss: number?,
+}
+export type ParticleKillOnContact = {
+	Contacts: number,
+}
+export type ParticleKillOnContactInit = {
+	Contacts: number?,
+}
+export type ParticleDepthCollision = {
+	Thickness: number,
+	Bounce: number,
+	Friction: number,
+}
+export type ParticleDepthCollisionInit = {
+	Thickness: number?,
+	Bounce: number?,
+	Friction: number?,
+}
+export type ParticleSprite = {
+	Texture: string,
+	Facing: "Camera" | "CameraWorldUp" | "VelocityRoll" | "VelocityPerpendicular" | "Fixed",
+	Blend: "Additive" | "AlphaByDepth" | "AlphaBySpawnOrder" | "Cutout",
+	Emissive: number,
+}
+export type ParticleSpriteInit = {
+	Texture: string?,
+	Facing: ("Camera" | "CameraWorldUp" | "VelocityRoll" | "VelocityPerpendicular" | "Fixed")?,
+	Blend: ("Additive" | "AlphaByDepth" | "AlphaBySpawnOrder" | "Cutout")?,
+	Emissive: number?,
+}
+export type ParticleFlipbook = {
+	Columns: number,
+	Rows: number,
+	Cycles: number,
+	StartFrame: NumberRange,
+}
+export type ParticleFlipbookInit = {
+	Columns: number?,
+	Rows: number?,
+	Cycles: number?,
+	StartFrame: NumberRange?,
+}
+export type ParticleLit = {
+	Influence: number,
+}
+export type ParticleLitInit = {
+	Influence: number?,
+}
+export type ParticleRibbon = {
+	Texture: string,
+	Width: number,
+	TileLength: number,
+}
+export type ParticleRibbonInit = {
+	Texture: string?,
+	Width: number?,
+	TileLength: number?,
+}
+export type ParticleLight = {
+	MaxLights: number,
+	Radius: number,
+	Intensity: number,
+}
+export type ParticleLightInit = {
+	MaxLights: number?,
+	Radius: number?,
+	Intensity: number?,
+}
+export type ParticleDrag = {
+	Coefficient: number,
+}
+export type ParticleDragInit = {
+	Coefficient: number?,
+}
+export type ParticleWind = {
+	Velocity: Vector3,
+	Response: number,
+}
+export type ParticleWindInit = {
+	Velocity: Vector3?,
+	Response: number?,
+}
+export type ParticleSpawnOnce = {
+	Count: NumberRange,
+}
+export type ParticleSpawnOnceInit = {
+	Count: NumberRange?,
+}
+export type ParticleAttractors = {
+	Mask: number,
+}
+export type ParticleAttractorsInit = {
+	Mask: number?,
+}
+export type ParticleColliderPlane = {
+	Layers: number,
+}
+export type ParticleColliderPlaneInit = {
+	Layers: number?,
+}
+export type ParticleAttractorSphere = {
+	Layers: number,
+	Strength: number,
+	Radius: number,
+}
+export type ParticleAttractorSphereInit = {
+	Layers: number?,
+	Strength: number?,
+	Radius: number?,
+}
+export type UvTransform = {
+	Tiling: Vector2,
+	Offset: Vector2,
+	Angle: number,
+}
+export type UvTransformInit = {
+	Tiling: Vector2?,
+	Offset: Vector2?,
+	Angle: number?,
+}
+export type PrefabInstanceData = {
+	read PrefabId: number,
+}
+export type Character = {
+	read State: CharacterState?,
+	SetState: (self: Character, state: CharacterState) -> (),
+	GetStateEnabled: (self: Character, state: CharacterState) -> boolean,
+	SetStateEnabled: (self: Character, state: CharacterState, enabled: boolean) -> (),
+}
+export type CharacterInit = {
+}
+export type Locomotion = {
+	WalkSpeed: number,
+	JumpPower: number,
+	HipHeight: number,
+	MaxSlopeAngle: number,
+}
+export type LocomotionInit = {
+	WalkSpeed: number?,
+	JumpPower: number?,
+	HipHeight: number?,
+	MaxSlopeAngle: number?,
+}
+export type PathFollowerConfig = {
+	ReachRadius: number,
+	LookaheadDistance: number,
+	StuckTimeout: number,
+}
+export type PathFollowerConfigInit = {
+	ReachRadius: number?,
+	LookaheadDistance: number?,
+	StuckTimeout: number?,
+}
+export type SwingTwistJointData = {
+	read Target: Entity?,
+	read Anchor: Vector3,
+	read TwistAxis: Vector3,
+	read SwingLimit: number,
+	read MinTwist: number,
+	read MaxTwist: number,
+	read FrictionTorque: number,
+	read BreakForce: number,
+	read BreakTorque: number,
+	read Joined: boolean,
+}
+export type WeldData = {
+	read Target: Entity?,
+	read BreakForce: number,
+	read BreakTorque: number,
+	read Joined: boolean,
+}
+export type WeldBreak = {
+	BreakForce: number,
+	BreakTorque: number,
+}
+export type WeldBreakInit = {
+	BreakForce: number?,
+	BreakTorque: number?,
+}
+export type RopeJointData = {
+	read Target: Entity?,
+	read Anchor: Vector3,
+	read TargetAnchor: Vector3,
+	read Length: number,
+	read MinLength: number,
+	read MaxLength: number,
+	read MotorSpeed: number,
+	read MaxMotorForce: number,
+	read BreakForce: number,
+	read Joined: boolean,
+	read Tension: number,
+	read CurrentLength: number,
+}
+export type HingeJointData = {
+	read Target: Entity?,
+	read Anchor: Vector3,
+	read Axis: Vector3,
+	read MotorSpeed: number,
+	read MaxMotorTorque: number,
+	read LimitsEnabled: boolean,
+	read MinAngle: number,
+	read MaxAngle: number,
+	read BreakForce: number,
+	read BreakTorque: number,
+	read Joined: boolean,
+	read Angle: number,
+	read Speed: number,
+}
+export type TireData = {
+	read Radius: number?,
+	read RollingResistance: number,
+	read CorneringStiffness: number,
+	read LongitudinalStiffness: number,
+	read PeakFriction: number,
+	read Grounded: boolean,
+	read Load: number,
+	read SlipAngle: number,
+	read SlipRatio: number,
+}
+export type SuspensionData = {
+	read Target: Entity?,
+	read TargetAnchor: Vector3,
+	read Radius: number?,
+	read RestLength: number,
+	read MinLength: number,
+	read MaxLength: number,
+	read SpringFrequency: number,
+	read SpringDamping: number,
+	read Grounded: boolean,
+	read Compression: number,
+	read Ground: Entity?,
+}
+export type AirControl = {
+	AirAccelerate: number,
+	AirMaxWishSpeed: number,
+}
+export type AirControlInit = {
+	AirAccelerate: number?,
+	AirMaxWishSpeed: number?,
+}
+export type CharacterTuningOverride = {
+	MoveP: number,
+	MaxGroundForce: number,
+	MaxAirForce: number,
+	AirBrakeForce: number,
+	TurnSpeed: number,
+	MaxStepHeight: number,
+	LaunchInfluence: number,
+}
+export type CharacterTuningOverrideInit = {
+	MoveP: number?,
+	MaxGroundForce: number?,
+	MaxAirForce: number?,
+	AirBrakeForce: number?,
+	TurnSpeed: number?,
+	MaxStepHeight: number?,
+	LaunchInfluence: number?,
+}
+export type CharacterGravity = {
+	GravityVector: Vector3,
+	UpDirection: Vector3,
+}
+export type CharacterGravityInit = {
+	GravityVector: Vector3?,
+	UpDirection: Vector3?,
+}
+export type LimbPose = {
+	Rotation: Rotation,
+}
+export type LimbPoseInit = {
+	Rotation: Rotation?,
+}
+export type PoseWeight = {
+	Weight: number,
+}
+export type PoseWeightInit = {
+	Weight: number?,
+}
+export type DisplayName = {
+	DisplayName: string,
+}
+export type DisplayNameInit = {
+	DisplayName: string?,
+}
+export type UserData = {
+	read Id: number,
+	read DisplayName: string,
+	read RoundTrip: number,
+}
+export type UIRect = {
+	AnchorPoint: Vector2,
+	AspectRatio: number,
+	MaxSize: UIVector,
+	MinSize: Vector2,
+	SizeModeX: SizeMode,
+	SizeModeY: SizeMode,
+	Position: UIVector,
+	Size: UIVector,
+	read ScreenPosition: Vector2,
+	read ScreenSize: Vector2,
+}
+export type UIRectInit = {
+	AnchorPoint: Vector2?,
+	AspectRatio: number?,
+	MaxSize: UIVector?,
+	MinSize: Vector2?,
+	SizeModeX: SizeMode?,
+	SizeModeY: SizeMode?,
+	Position: UIVector?,
+	Size: UIVector?,
+}
+export type UIOrder = {
+	Layout: number,
+	ZIndex: number,
+}
+export type UIOrderInit = {
+	Layout: number?,
+	ZIndex: number?,
+}
+export type UIPanel = {
+	Opacity: number,
+	Color: Color,
+}
+export type UIPanelInit = {
+	Opacity: number?,
+	Color: Color?,
+}
+export type UIBorder = {
+	FocusOnly: boolean,
+	Width: number,
+	Opacity: number,
+	Color: Color,
+}
+export type UIBorderInit = {
+	FocusOnly: boolean?,
+	Width: number?,
+	Opacity: number?,
+	Color: Color?,
+}
+export type UICornerRadii = {
+	Radii: Insets,
+}
+export type UICornerRadiiInit = {
+	Radii: Insets?,
+}
+export type UIImage = {
+	Asset: string,
+	Color: Color,
+	Rotation: number,
+	Opacity: number,
+}
+export type UIImageInit = {
+	Asset: string?,
+	Color: Color?,
+	Rotation: number?,
+	Opacity: number?,
+}
+export type UIViewport = {
+	Camera: Entity?,
+	Color: Color,
+	Opacity: number,
+}
+export type UIViewportInit = {
+	Camera: Entity?,
+	Color: Color?,
+	Opacity: number?,
+}
+export type UITextStyle = {
+	FontFamily: LabelFont,
+	FontWeight: number,
+	Italic: boolean,
+	NoTranslate: boolean,
+	Color: Color,
+	Size: number,
+	OutlineColor: Color,
+	OutlineScale: number,
+	OutlineOpacity: number,
+	OutlineWidth: number,
+	Opacity: number,
+	HAlign: TextAlignX,
+	VAlign: TextAlignY,
+}
+export type UITextStyleInit = {
+	FontFamily: LabelFont?,
+	FontWeight: number?,
+	Italic: boolean?,
+	NoTranslate: boolean?,
+	Color: Color?,
+	Size: number?,
+	OutlineColor: Color?,
+	OutlineScale: number?,
+	OutlineOpacity: number?,
+	OutlineWidth: number?,
+	Opacity: number?,
+	HAlign: TextAlignX?,
+	VAlign: TextAlignY?,
+}
+export type UITextSource = {
+	Text: string,
+}
+export type UITextSourceInit = {
+	Text: string?,
+}
+export type UITextInput = {
+	CursorColor: Color,
+	CursorOpacity: number,
+	MaxLength: number,
+	Password: boolean,
+	Placeholder: string,
+	CursorPosition: number?,
+	SelectionStart: number?,
+	Focus: (self: UITextInput) -> (),
+	ReleaseFocus: (self: UITextInput, submitted: boolean?) -> (),
+}
+export type UITextInputInit = {
+	CursorColor: Color?,
+	CursorOpacity: number?,
+	MaxLength: number?,
+	Password: boolean?,
+	Placeholder: string?,
+	CursorPosition: number?,
+	SelectionStart: number?,
+}
+export type Billboard = {
+	Text: string,
+	Offset: Vector3,
+	WorldSize: number,
+	ScreenSize: number,
+	MaxDistance: number,
+	Color: Color,
+	ViewerDistance: number,
+}
+export type BillboardInit = {
+	Text: string?,
+	Offset: Vector3?,
+	WorldSize: number?,
+	ScreenSize: number?,
+	MaxDistance: number?,
+	Color: Color?,
+	ViewerDistance: number?,
+}
+export type OverheadStack = {
+	Order: number,
+}
+export type OverheadStackInit = {
+	Order: number?,
+}
+export type UISurface = {
+	CanvasSizeX: number,
+	CanvasSizeY: number,
+	PixelsPerUnit: number,
+	MaxDistance: number,
+	Face: Face,
+	LightInfluence: number,
+}
+export type UISurfaceInit = {
+	CanvasSizeX: number?,
+	CanvasSizeY: number?,
+	PixelsPerUnit: number?,
+	MaxDistance: number?,
+	Face: Face?,
+	LightInfluence: number?,
+}
+export type UIRepeat = {
+	Delay: number,
+	Interval: number,
+}
+export type UIRepeatInit = {
+	Delay: number?,
+	Interval: number?,
+}
+export type UIListLayout = {
+	Axis: FieldOfViewAxis,
+	Align: UIAlign,
+	Justify: UIAlign,
+	Spacing: number,
+	MarginLeft: number,
+	MarginTop: number,
+	MarginRight: number,
+	MarginBottom: number,
+}
+export type UIListLayoutInit = {
+	Axis: FieldOfViewAxis?,
+	Align: UIAlign?,
+	Justify: UIAlign?,
+	Spacing: number?,
+	MarginLeft: number?,
+	MarginTop: number?,
+	MarginRight: number?,
+	MarginBottom: number?,
+}
+export type UIGridLayout = {
+	CellPadding: number,
+	CellSize: Vector2,
+	Columns: number,
+	Margins: Insets,
+}
+export type UIGridLayoutInit = {
+	CellPadding: number?,
+	CellSize: Vector2?,
+	Columns: number?,
+	Margins: Insets?,
+}
+export type UITableHeader = {
+	SortColumn: number,
+	SortDescending: boolean,
+}
+export type UITableHeaderInit = {
+	SortColumn: number?,
+	SortDescending: boolean?,
+}
+export type UIArrowButton = {
+	Direction: "Left" | "Right" | "Up" | "Down",
+}
+export type UIArrowButtonInit = {
+	Direction: ("Left" | "Right" | "Up" | "Down")?,
+}
+export type UIListStripe = {
+	Color: Color,
+	Opacity: number,
+}
+export type UIListStripeInit = {
+	Color: Color?,
+	Opacity: number?,
+}
+export type UIScrollFrame = {
+	CanvasSize: UIVector,
+	CanvasPosition: Vector2,
+	read CanvasScreenSize: Vector2,
+}
+export type UIScrollFrameInit = {
+	CanvasSize: UIVector?,
+	CanvasPosition: Vector2?,
+}
+export type UISlider = {
+	FillColor: Color,
+	FillOpacity: number,
+	ThumbColor: Color,
+	ThumbCornerRadius: number,
+	ThumbSize: number,
+	ThumbOpacity: number,
+	TrackAxis: UIDirection,
+	TrackColor: Color,
+	TrackThickness: number,
+	TrackOpacity: number,
+}
+export type UISliderInit = {
+	FillColor: Color?,
+	FillOpacity: number?,
+	ThumbColor: Color?,
+	ThumbCornerRadius: number?,
+	ThumbSize: number?,
+	ThumbOpacity: number?,
+	TrackAxis: UIDirection?,
+	TrackColor: Color?,
+	TrackThickness: number?,
+	TrackOpacity: number?,
+}
+export type UISliderState = {
+	Steps: number,
+	Value: number,
+}
+export type UISliderStateInit = {
+	Steps: number?,
+	Value: number?,
+}
+export type UIFloatSlider = {
+	MaxValue: number,
+	MinValue: number,
+}
+export type UIFloatSliderInit = {
+	MaxValue: number?,
+	MinValue: number?,
+}
+export type UIFloatSliderValue = {
+	Value: number,
+}
+export type UIFloatSliderValueInit = {
+	Value: number?,
+}
+export type UISliderRange = {
+	HighValue: number,
+}
+export type UISliderRangeInit = {
+	HighValue: number?,
+}
+export type UIToggle = {
+	KnobColor: Color,
+	KnobInset: number,
+	KnobOpacity: number,
+	OffColor: Color,
+	OffOpacity: number,
+	OnColor: Color,
+	OnOpacity: number,
+	SwitchWidth: number,
+}
+export type UIToggleInit = {
+	KnobColor: Color?,
+	KnobInset: number?,
+	KnobOpacity: number?,
+	OffColor: Color?,
+	OffOpacity: number?,
+	OnColor: Color?,
+	OnOpacity: number?,
+	SwitchWidth: number?,
+}
+export type UICheckbox = {
+	BoxColor: Color,
+	BoxOpacity: number,
+	CheckColor: Color,
+	CheckOpacity: number,
+}
+export type UICheckboxInit = {
+	BoxColor: Color?,
+	BoxOpacity: number?,
+	CheckColor: Color?,
+	CheckOpacity: number?,
+}
+export type UIWindow = {
+	GripSize: number,
+	TitleHeight: number,
+}
+export type UIWindowInit = {
+	GripSize: number?,
+	TitleHeight: number?,
+}
+export type UIPlot = {
+	Color: Color,
+	Opacity: number,
+	Type: PlotKind,
+	SampleCount: number,
+	ScaleMax: number,
+	ScaleMin: number,
+	Push: (self: UIPlot, value: number) -> (),
+}
+export type UIPlotInit = {
+	Color: Color?,
+	Opacity: number?,
+	Type: PlotKind?,
+	SampleCount: number?,
+	ScaleMax: number?,
+	ScaleMin: number?,
+}
+export type UIRadialFill = {
+	Amount: number,
+	Mode: RadialFillDirection,
+}
+export type UIRadialFillInit = {
+	Amount: number?,
+	Mode: RadialFillDirection?,
+}
+export type UIGradient = {
+	StartColor: Color,
+	EndColor: Color,
+	Direction: "Down" | "Right" | "Up" | "Left",
+}
+export type UIGradientInit = {
+	StartColor: Color?,
+	EndColor: Color?,
+	Direction: ("Down" | "Right" | "Up" | "Left")?,
+}
+export type UISeparator = {
+	LabelText: string,
+	LineColor: Color,
+	LineThickness: number,
+	LineOpacity: number,
+}
+export type UISeparatorInit = {
+	LabelText: string?,
+	LineColor: Color?,
+	LineThickness: number?,
+	LineOpacity: number?,
+}
+export type UIMenu = {
+	HighlightColor: Color,
+	HighlightOpacity: number,
+	PanelColor: Color,
+	PanelOpacity: number,
+}
+export type UIMenuInit = {
+	HighlightColor: Color?,
+	HighlightOpacity: number?,
+	PanelColor: Color?,
+	PanelOpacity: number?,
+}
+export type UIShortcut = {
+	Text: string,
+}
+export type UIShortcutInit = {
+	Text: string?,
+}
+export type UIRadioButton = {
+	CircleColor: Color,
+	CircleOpacity: number,
+	DotColor: Color,
+	DotOpacity: number,
+}
+export type UIRadioButtonInit = {
+	CircleColor: Color?,
+	CircleOpacity: number?,
+	DotColor: Color?,
+	DotOpacity: number?,
+}
+export type UIRadioGroup = {
+	Group: number,
+}
+export type UIRadioGroupInit = {
+	Group: number?,
+}
+export type UIItemList = {
+	SelectionColor: Color,
+	SelectionOpacity: number,
+}
+export type UIItemListInit = {
+	SelectionColor: Color?,
+	SelectionOpacity: number?,
+}
+export type UIItemListState = {
+	SelectedIndex: number,
+}
+export type UIItemListStateInit = {
+	SelectedIndex: number?,
+}
+export type UIColorPicker = {
+	BarWidth: number,
+}
+export type UIColorPickerInit = {
+	BarWidth: number?,
+}
+export type UIColorPickerState = {
+	Brightness: number,
+	Hue: number,
+	Saturation: number,
+}
+export type UIColorPickerStateInit = {
+	Brightness: number?,
+	Hue: number?,
+	Saturation: number?,
+}
+export type UITreeView = {
+	BranchColor: Color,
+	BranchOpacity: number,
+	Indent: number,
+}
+export type UITreeViewInit = {
+	BranchColor: Color?,
+	BranchOpacity: number?,
+	Indent: number?,
+}
+export type UINumberField = {
+	Max: number,
+	Min: number,
+	Step: number,
+}
+export type UINumberFieldInit = {
+	Max: number?,
+	Min: number?,
+	Step: number?,
+}
+export type UINumberValue = {
+	Value: number,
+}
+export type UINumberValueInit = {
+	Value: number?,
+}
+export type UIScrollBar = {
+	Max: number,
+	Min: number,
+	Page: number,
+}
+export type UIScrollBarInit = {
+	Max: number?,
+	Min: number?,
+	Page: number?,
+}
+export type UIScrollBarValue = {
+	Value: number,
+}
+export type UIScrollBarValueInit = {
+	Value: number?,
+}
+export type UIProgressBar = {
+	Color: Color,
+	TrackColor: Color,
+	TrackOpacity: number,
+	Opacity: number,
+}
+export type UIProgressBarInit = {
+	Color: Color?,
+	TrackColor: Color?,
+	TrackOpacity: number?,
+	Opacity: number?,
+}
+export type UIProgressValue = {
+	Value: number,
+}
+export type UIProgressValueInit = {
+	Value: number?,
+}
+export type UIJoystick = {
+	Deadzone: number,
+	Mode: JoystickMode,
+	Radius: number,
+}
+export type UIJoystickInit = {
+	Deadzone: number?,
+	Mode: JoystickMode?,
+	Radius: number?,
+}
+export type UIJoystickState = {
+	Center: Vector2,
+	Direction: Vector2,
+	Tip: Vector2,
+}
+export type UIJoystickStateInit = {
+	Center: Vector2?,
+	Direction: Vector2?,
+	Tip: Vector2?,
+}
+export type UIFoldable = {
+	HeaderColor: Color,
+	HeaderHeight: number,
+	HeaderOpacity: number,
+}
+export type UIFoldableInit = {
+	HeaderColor: Color?,
+	HeaderHeight: number?,
+	HeaderOpacity: number?,
+}
+export type UIListClipper = {
+	ItemCount: number,
+	ItemHeight: number,
+}
+export type UIListClipperInit = {
+	ItemCount: number?,
+	ItemHeight: number?,
+}
+export type UIImageStates = {
+	Disabled: string,
+	Hover: string,
+	Pressed: string,
+}
+export type UIImageStatesInit = {
+	Disabled: string?,
+	Hover: string?,
+	Pressed: string?,
+}
+export type WheelJointData = {
+	read Target: Entity?,
+	read Axis: Vector3,
+	read TargetAnchor: Vector3,
+	read Travel: number,
+	read SpringFrequency: number,
+	read SpringDamping: number,
+	read MotorSpeed: number,
+	read MaxMotorTorque: number,
+	read Steers: boolean,
+	read SteerAngle: number,
+	read SteerLimit: number,
+	read MaxSteerTorque: number,
+	read BreakForce: number,
+	read BreakTorque: number,
+	read Joined: boolean,
+	read Speed: number,
+	read Compression: number,
+}
+export type UIImageScale = {
+	RectOffset: Vector2,
+	RectSize: Vector2,
+	ResampleMode: "Default" | "Pixelated",
+	ScaleType: ImageScaleMode,
+	SliceCenter: Insets,
+	SliceScale: number,
+	TileSize: UIVector,
+}
+export type UIImageScaleInit = {
+	RectOffset: Vector2?,
+	RectSize: Vector2?,
+	ResampleMode: ("Default" | "Pixelated")?,
+	ScaleType: ImageScaleMode?,
+	SliceCenter: Insets?,
+	SliceScale: number?,
+	TileSize: UIVector?,
+}
+export type UITransform = {
+	PivotPoint: Vector2,
+	Rotation: number,
+	Scale: Vector2,
+}
+export type UITransformInit = {
+	PivotPoint: Vector2?,
+	Rotation: number?,
+	Scale: Vector2?,
+}
+export type UITabs = {
+	SelectedTabColor: Color,
+	SelectedTabOpacity: number,
+	TabColor: Color,
+	TabOpacity: number,
+}
+export type UITabsInit = {
+	SelectedTabColor: Color?,
+	SelectedTabOpacity: number?,
+	TabColor: Color?,
+	TabOpacity: number?,
+}
+export type UIGraph = {
+	Offset: Vector2,
+	Zoom: number,
+	WireCurvature: number,
+}
+export type UIGraphInit = {
+	Offset: Vector2?,
+	Zoom: number?,
+	WireCurvature: number?,
+}
+export type UIGraphPort = {
+	Color: Color,
+	Opacity: number,
+}
+export type UIGraphPortInit = {
+	Color: Color?,
+	Opacity: number?,
+}
+export type UIGraphLink = {
+	From: Entity?,
+	To: Entity?,
+}
+export type UIGraphLinkInit = {
+	From: Entity?,
+	To: Entity?,
+}
+export type UIGraphConfig = {
+	ZoomMax: number,
+	ZoomMin: number,
+	ZoomStep: number,
+}
+export type UIGraphConfigInit = {
+	ZoomMax: number?,
+	ZoomMin: number?,
+	ZoomStep: number?,
+}
+export type UIBusyBar = {
+	Color: Color,
+	Speed: number,
+	Opacity: number,
+	Width: number,
+}
+export type UIBusyBarInit = {
+	Color: Color?,
+	Speed: number?,
+	Opacity: number?,
+	Width: number?,
+}
+export type UIIcon = {
+	Align: IconAlign,
+	Gap: number,
+	Size: number,
+}
+export type UIIconInit = {
+	Align: IconAlign?,
+	Gap: number?,
+	Size: number?,
+}
+export type UILinkButton = {
+	Url: string,
+}
+export type UILinkButtonInit = {
+	Url: string?,
+}
+export type UIColorButton = {
+	SwatchColor: Color,
+	SwatchPreview: "Opaque" | "Checker" | "Half",
+	SwatchOpacity: number,
+}
+export type UIColorButtonInit = {
+	SwatchColor: Color?,
+	SwatchPreview: ("Opaque" | "Checker" | "Half")?,
+	SwatchOpacity: number?,
+}
+export type UISliderTicks = {
+	Color: Color,
+	Length: number,
+	Opacity: number,
+}
+export type UISliderTicksInit = {
+	Color: Color?,
+	Length: number?,
+	Opacity: number?,
+}
+export type UISliderArt = {
+	FillImage: string,
+	ThumbImage: string,
+	TrackImage: string,
+}
+export type UISliderArtInit = {
+	FillImage: string?,
+	ThumbImage: string?,
+	TrackImage: string?,
+}
+export type UIMultiSelect = {
+	Color: Color,
+	Opacity: number,
+}
+export type UIMultiSelectInit = {
+	Color: Color?,
+	Opacity: number?,
+}
+export type UIVectorField = {
+	Count: number,
+	Max: number,
+	Min: number,
+	Speed: number,
+}
+export type UIVectorFieldInit = {
+	Count: number?,
+	Max: number?,
+	Min: number?,
+	Speed: number?,
+}
+export type UIVectorValue = {
+	Value: Vector3,
+}
+export type UIVectorValueInit = {
+	Value: Vector3?,
+}
+export type UIDialog = {
+	CancelText: string,
+	ConfirmText: string,
+	Title: string,
+}
+export type UIDialogInit = {
+	CancelText: string?,
+	ConfirmText: string?,
+	Title: string?,
+}
+export type UIColumnWidths = {
+	Widths: { number },
+}
+export type UIColumnWidthsInit = {
+	Widths: { number }?,
+}
+export type UISliderFormat = {
+	Format: string,
+}
+export type UISliderFormatInit = {
+	Format: string?,
+}
+export type UIFreezeRows = {
+	Rows: number,
+}
+export type UIFreezeRowsInit = {
+	Rows: number?,
+}
+export type UITableBorders = {
+	Color: Color,
+	Thickness: number,
+	Opacity: number,
+}
+export type UITableBordersInit = {
+	Color: Color?,
+	Thickness: number?,
+	Opacity: number?,
+}
+export type UIToggleArt = {
+	KnobImage: string,
+	OffImage: string,
+	OnImage: string,
+}
+export type UIToggleArtInit = {
+	KnobImage: string?,
+	OffImage: string?,
+	OnImage: string?,
+}
+export type UIDropdown = {
+	Options: string,
+}
+export type UIDropdownInit = {
+	Options: string?,
+}
+export type Handles = {
+	Color: Color,
+	Faces: number,
+	Style: "Resize" | "Movement",
+	Opacity: number,
+	Type: "Translation" | "Rotation",
+	Target: Entity?,
+}
+export type HandlesInit = {
+	Color: Color?,
+	Faces: number?,
+	Style: ("Resize" | "Movement")?,
+	Opacity: number?,
+	Type: ("Translation" | "Rotation")?,
+	Target: Entity?,
+}
+export type InputContext = {
+	Enabled: boolean,
+	Priority: number,
+	Sink: boolean,
+	SelectionScope: Entity?,
+}
+export type InputContextInit = {
+	Enabled: boolean?,
+	Priority: number?,
+	Sink: boolean?,
+	SelectionScope: Entity?,
+}
+export type InputAction = {
+	Kind: InputActionKind,
+	Enabled: boolean,
+	read Replicated: boolean,
+	Drives: InputActionDrives,
+	Deadzone: number?,
+	IsDown: (self: InputAction, player: Entity?) -> boolean,
+	WasPressed: (self: InputAction, player: Entity?) -> boolean,
+	WasReleased: (self: InputAction, player: Entity?) -> boolean,
+	GetAxis: (self: InputAction, player: Entity?) -> number,
+	GetVector: (self: InputAction, player: Entity?) -> Vector2,
+}
+export type InputActionInit = {
+	Kind: InputActionKind?,
+	Enabled: boolean?,
+	Drives: InputActionDrives?,
+	Deadzone: number?,
+}
+export type InputActionDrive = {
+	Drives: InputActionDrives,
+}
+export type InputActionDriveInit = {
+	Drives: InputActionDrives?,
+}
+export type InputBinding = {
+	Inputs: { InputName },
+	Negative: { InputName },
+	Up: { InputName },
+	Down: { InputName },
+	Left: { InputName },
+	Right: { InputName },
+	Stick: InputStick?,
+	UIButton: Entity?,
+	Keybind: PlayerAction?,
+}
+export type InputBindingInit = {
+	Inputs: { InputName }?,
+	Negative: { InputName }?,
+	Up: { InputName }?,
+	Down: { InputName }?,
+	Left: { InputName }?,
+	Right: { InputName }?,
+	Stick: InputStick?,
+	UIButton: Entity?,
+	Keybind: PlayerAction?,
+}
+export type InputBindingKeybind = {
+	Keybind: "None" | "MoveForward" | "MoveBack" | "MoveLeft" | "MoveRight" | "Jump" | "Chat" | "PlayerList" | "Screenshot" | "ResetCharacter" | "LeaveGame",
+}
+export type InputBindingKeybindInit = {
+	Keybind: ("None" | "MoveForward" | "MoveBack" | "MoveLeft" | "MoveRight" | "Jump" | "Chat" | "PlayerList" | "Screenshot" | "ResetCharacter" | "LeaveGame")?,
+}
+export type UICursor = {
+	Shape: CursorShape,
+}
+export type UICursorInit = {
+	Shape: CursorShape?,
+}
+export type UIScrollBarThickness = {
+	Thickness: number,
+}
+export type UIScrollBarThicknessInit = {
+	Thickness: number?,
+}
+export type UIHitSlop = {
+	Bottom: number,
+	Left: number,
+	Right: number,
+	Top: number,
+}
+export type UIHitSlopInit = {
+	Bottom: number?,
+	Left: number?,
+	Right: number?,
+	Top: number?,
+}
+export type UILineHeight = {
+	Value: number,
+}
+export type UILineHeightInit = {
+	Value: number?,
+}
+export type UIPlaceholderColor = {
+	Color: Color,
+}
+export type UIPlaceholderColorInit = {
+	Color: Color?,
+}
+export type UIDock = {
+	Prefab: string,
+}
+export type UIDockInit = {
+	Prefab: string?,
+}
+export type UIToggleTarget = {
+	Prefab: string,
+	read Target: Entity?,
+}
+export type UIToggleTargetInit = {
+	Prefab: string?,
+}
+export type UIInsetSource = {
+	Edge: "Top" | "Right" | "Bottom" | "Left",
+}
+export type UIInsetSourceInit = {
+	Edge: ("Top" | "Right" | "Bottom" | "Left")?,
+}
+export type UIScreenInsets = {
+	Mode: "None" | "CoreUISafeInsets" | "TopbarSafeInsets",
+}
+export type UIScreenInsetsInit = {
+	Mode: ("None" | "CoreUISafeInsets" | "TopbarSafeInsets")?,
+}
+export type Light = {
+	LightColor: Color,
+	Intensity: number,
+	Range: number,
+}
+export type LightInit = {
+	LightColor: Color?,
+	Intensity: number?,
+	Range: number?,
+}
+export type SpotCone = {
+	InnerAngle: number,
+	OuterAngle: number,
+}
+export type SpotConeInit = {
+	InnerAngle: number?,
+	OuterAngle: number?,
+}
+export type DirectionalLight = {
+	DirectionalColor: Color,
+	DirectionalEnergy: number,
+	DirectionalShadowMode: "None" | "Hard",
+	DirectionalShadowFill: number,
+	MaxDistance: number,
+}
+export type DirectionalLightInit = {
+	DirectionalColor: Color?,
+	DirectionalEnergy: number?,
+	DirectionalShadowMode: ("None" | "Hard")?,
+	DirectionalShadowFill: number?,
+	MaxDistance: number?,
+}
+export type SunDisk = {
+	SunDiskScale: number,
+}
+export type SunDiskInit = {
+	SunDiskScale: number?,
+}
+export type Background = {
+	BackgroundColor: Color,
+	BackgroundEnergyMultiplier: number,
+}
+export type BackgroundInit = {
+	BackgroundColor: Color?,
+	BackgroundEnergyMultiplier: number?,
+}
+export type PanoramaSky = {
+	Panorama: string,
+	PanoramaRotation: number,
+	PanoramaEnergyMultiplier: number,
+}
+export type PanoramaSkyInit = {
+	Panorama: string?,
+	PanoramaRotation: number?,
+	PanoramaEnergyMultiplier: number?,
+}
+export type SixSidedSky = {
+	SkyboxBk: string,
+	SkyboxDn: string,
+	SkyboxFt: string,
+	SkyboxLf: string,
+	SkyboxRt: string,
+	SkyboxUp: string,
+	SkyboxRotation: number,
+	SkyboxEnergyMultiplier: number,
+}
+export type SixSidedSkyInit = {
+	SkyboxBk: string?,
+	SkyboxDn: string?,
+	SkyboxFt: string?,
+	SkyboxLf: string?,
+	SkyboxRt: string?,
+	SkyboxUp: string?,
+	SkyboxRotation: number?,
+	SkyboxEnergyMultiplier: number?,
+}
+export type LensFlare = {
+	FlareIntensity: number,
+	FlareScale: number,
+	FlareColor: Color,
+	FlareGhostIntensity: number,
+	FlareRaysIntensity: number,
+}
+export type LensFlareInit = {
+	FlareIntensity: number?,
+	FlareScale: number?,
+	FlareColor: Color?,
+	FlareGhostIntensity: number?,
+	FlareRaysIntensity: number?,
+}
+export type WorldConfigData = {
+	read SleepVelocityThreshold: number,
+	read ViewRadius: number,
+	read PaintedUiPassesPointer: boolean,
+}
+export type WorldLimitsData = {
+	read MaxDynamicBodies: number,
+}
+export type StreamingConfigData = {
+	read Enabled: boolean,
+}
+export type SoundConfigData = {
+	read SurfaceSoundsVolume: number,
+	read MasterVolume: number,
+	read MusicVolume: number,
+	read SFXVolume: number,
+	read UIVolume: number,
+}
+export type NavigationSettingsData = {
+	read AgentRadius: number,
+	read AgentHeight: number,
+	read AgentMaxClimb: number,
+	read AgentMaxSlope: number,
+	read CellSize: number,
+	read CellHeight: number,
+	read TileSize: number,
+}
+export type Sound = {
+	SoundId: string,
+	Volume: number,
+	PlaybackSpeed: number,
+	read Playing: boolean,
+	Looped: boolean,
+	read Paused: boolean,
+	Play: (self: Sound) -> (),
+	Pause: (self: Sound) -> (),
+	Resume: (self: Sound) -> (),
+	Stop: (self: Sound) -> (),
+}
+export type SoundInit = {
+	SoundId: string?,
+	Volume: number?,
+	PlaybackSpeed: number?,
+	Looped: boolean?,
+}
+export type SoundAttenuation = {
+	RollOffMinDistance: number,
+	RollOffMaxDistance: number,
+	RollOffScale: number,
+}
+export type SoundAttenuationInit = {
+	RollOffMinDistance: number?,
+	RollOffMaxDistance: number?,
+	RollOffScale: number?,
+}
+export type SoundPolyphony = {
+	MaxPolyphony: number,
+}
+export type SoundPolyphonyInit = {
+	MaxPolyphony: number?,
+}
+export type SoundBusView = {
+	Bus: SoundBus,
+}
+export type SoundBusViewInit = {
+	Bus: SoundBus?,
+}
+export type SoundCone = {
+	ConeInnerAngle: number,
+	ConeOuterAngle: number,
+	ConeOuterGain: number,
+}
+export type SoundConeInit = {
+	ConeInnerAngle: number?,
+	ConeOuterAngle: number?,
+	ConeOuterGain: number?,
+}
+export type VisionData = {
+	read Enabled: boolean,
+	read Range: number,
+	read FieldOfView: number,
+	read EyeOffset: Vector3,
+	read Groups: { string }?,
+	read SightGroup: string?,
+}
+export type HearingData = {
+	read Enabled: boolean,
+	read Sensitivity: number,
+	read Groups: { string }?,
+}
+export type VisionTargetData = {
+	read Offset: Vector3,
+}
+export type CharacterTuningData = {
+	read MoveP: number,
+	read MaxGroundForce: number,
+	read MaxAirForce: number,
+	read AirBrakeForce: number,
+	read AltitudeP: number,
+	read AltitudeD: number,
+	read BalanceP: number,
+	read BalanceD: number,
+	read TurnSpeed: number,
+	read MaxStepHeight: number,
+	read BodyMass: number,
+	read GroundReactionScale: number,
+	read TurnEaseAngle: number,
+	read GetupP: number,
+	read GetupD: number,
+	read GetupMaxTorque: number,
+	read KnockdownImpulse: number,
+	read FallDownDuration: number,
+	read RagdollDuration: number,
+	read RagdollMinTime: number,
+	read RagdollRestSpeed: number,
+	read FloorHystGround: number,
+	read FloorHystAir: number,
+	read SteepSlopeSlide: boolean,
+	read LaunchInfluence: number,
+	read LaunchDecayK: number,
+	read LimbCollisionOnFall: boolean,
+	read SwimAlignP: number,
+	read SwimAlignD: number,
+	read SwimPitchRate: number,
+	read FloorRayScale: number,
+	read GroundTolerance: number,
+	read StepSearchDepth: number,
+	read StepLedgeNudge: number,
+	read StepSkin: number,
+	read LadderReachScale: number,
+	read LadderToe: number,
+	read LadderTopPerHip: number,
+	read LadderDownDot: number,
+	read ClimbSpeedScale: number,
+	read SwimSpeedScale: number,
+	read SwimFloatRate: number,
+	read SwimRiseSpeed: number,
+	read TiltDisableSpring: number,
+	read SurfaceAlignRate: number,
+	read SwimDragPerStud: number,
+	read RefFriction: number,
+}
+export type VisionCone = {
+	Range: number,
+	FieldOfView: number,
+	EyeOffsetY: number,
+	CollisionMask: number,
+}
+export type VisionConeInit = {
+	Range: number?,
+	FieldOfView: number?,
+	EyeOffsetY: number?,
+	CollisionMask: number?,
+}
+export type VisionPerception = {
+	NearestTarget: Entity?,
+	NearestDistance: number,
+	TargetCount: number,
+}
+export type VisionPerceptionInit = {
+	NearestTarget: Entity?,
+	NearestDistance: number?,
+	TargetCount: number?,
+}
+export type HearingSense = {
+	Sensitivity: number,
+	CollisionMask: number,
+}
+export type HearingSenseInit = {
+	Sensitivity: number?,
+	CollisionMask: number?,
+}
+export type AcousticPerception = {
+	LastEmitter: Entity?,
+	LastPosition: Vector3,
+	LastTime: number,
+	LastTag: number,
+	StimulusCount: number,
+}
+export type AcousticPerceptionInit = {
+	LastEmitter: Entity?,
+	LastPosition: Vector3?,
+	LastTime: number?,
+	LastTag: number?,
+	StimulusCount: number?,
+}
+export type AngularVelocity = {
+	AngularVelocity: Vector3,
+}
+export type AngularVelocityInit = {
+	AngularVelocity: Vector3?,
+}
+export type CharacterMoveIntent = {
+	read VelocityX: number,
+	read VelocityZ: number,
+	read VelocityY: number,
+	read JumpVelocityY: number,
+	read TargetYaw: number,
+	read HasInput: boolean,
+	read ShiftLock: boolean,
+	read JumpImpulsePending: boolean,
+	read MoveBits: number,
+	read ActionBits: number,
+}
+export type CharacterMoveIntentInit = {
+}
+export type FloorInfo = {
+	Part: Entity?,
+	HitY: number,
+	Normal: Vector3,
+	Friction: number,
+	FloorVelocity: Vector3,
+	OnGround: boolean,
+	Steep: boolean,
+	FacingClimbable: boolean,
+}
+export type FloorInfoInit = {
+	Part: Entity?,
+	HitY: number?,
+	Normal: Vector3?,
+	Friction: number?,
+	FloorVelocity: Vector3?,
+	OnGround: boolean?,
+	Steep: boolean?,
+	FacingClimbable: boolean?,
+}
+export type PathFollowerData = {
+	read ReachRadius: number,
+	read LookaheadDistance: number,
+	read StuckTimeout: number,
+}
+export type RootMotionDelta = {
+	DeltaX: number,
+	DeltaZ: number,
+}
+export type RootMotionDeltaInit = {
+	DeltaX: number?,
+	DeltaZ: number?,
+}
+export type Animator = {
+	read FadeOut: number,
+	read Layers: AnimLayers,
+	read ActiveClip: string?,
+	Play: (self: Animator, clip: string, fade: number?, speed: number?) -> (),
+	Stop: (self: Animator, fade: number?) -> (),
+	ClipWeight: (self: Animator, clip: string) -> number?,
+}
+export type TargetYaw = {
+	read Yaw: number,
+}
+export type TargetYawInit = {
+}
+export type TurnRequest = {
+	read Yaw: number,
+}
+export type TurnRequestInit = {
+}
+export type SensorEnvelopeData = {
+	read Padding: Vector3,
+	read Visitors: "All" | "Characters",
+}
+export type BodyPartView = {
+	Part: BodyPart,
+}
+export type BodyPartViewInit = {
+	Part: BodyPart?,
+}
+export type CharacterAppearance = {
+	BodyHead: string,
+	BodyTorso: string,
+	BodyLeftArm: string,
+	BodyRightArm: string,
+	BodyLeftLeg: string,
+	BodyRightLeg: string,
+	Face: string,
+	Shirt: string,
+	Pants: string,
+	HeadColor: Color?,
+	TorsoColor: Color?,
+	LeftArmColor: Color?,
+	RightArmColor: Color?,
+	LeftLegColor: Color?,
+	RightLegColor: Color?,
+}
+export type CharacterAppearanceInit = {
+	BodyHead: string?,
+	BodyTorso: string?,
+	BodyLeftArm: string?,
+	BodyRightArm: string?,
+	BodyLeftLeg: string?,
+	BodyRightLeg: string?,
+	Face: string?,
+	Shirt: string?,
+	Pants: string?,
+	HeadColor: Color?,
+	TorsoColor: Color?,
+	LeftArmColor: Color?,
+	RightArmColor: Color?,
+	LeftLegColor: Color?,
+	RightLegColor: Color?,
+}
+export type Attachment = {
+	Slot: AccessorySlot,
+	IsRoot: boolean,
+}
+export type AttachmentInit = {
+	Slot: AccessorySlot?,
+	IsRoot: boolean?,
+}
+export type Worn = {
+	read Asset: string,
+}
+export type WornInit = {
+}
+export type MultiJump = {
+	JumpPowerScale: number,
+	MaxJumps: number,
+}
+export type MultiJumpInit = {
+	JumpPowerScale: number?,
+	MaxJumps: number?,
+}
+export type CharacterAbilities = {
+	Action1: number,
+	Hold1: boolean,
+	Add1: boolean,
+	Velocity1: Vector3,
+	Cooldown1: number,
+	States1: number,
+	Action2: number,
+	Hold2: boolean,
+	Add2: boolean,
+	Velocity2: Vector3,
+	Cooldown2: number,
+	States2: number,
+	Action3: number,
+	Hold3: boolean,
+	Add3: boolean,
+	Velocity3: Vector3,
+	Cooldown3: number,
+	States3: number,
+	Action4: number,
+	Hold4: boolean,
+	Add4: boolean,
+	Velocity4: Vector3,
+	Cooldown4: number,
+	States4: number,
+}
+export type CharacterAbilitiesInit = {
+	Action1: number?,
+	Hold1: boolean?,
+	Add1: boolean?,
+	Velocity1: Vector3?,
+	Cooldown1: number?,
+	States1: number?,
+	Action2: number?,
+	Hold2: boolean?,
+	Add2: boolean?,
+	Velocity2: Vector3?,
+	Cooldown2: number?,
+	States2: number?,
+	Action3: number?,
+	Hold3: boolean?,
+	Add3: boolean?,
+	Velocity3: Vector3?,
+	Cooldown3: number?,
+	States3: number?,
+	Action4: number?,
+	Hold4: boolean?,
+	Add4: boolean?,
+	Velocity4: Vector3?,
+	Cooldown4: number?,
+	States4: number?,
+}
+export type CameraLens = {
+	FovY: number,
+	NearZ: number,
+	FarZ: number,
+	FovAxis: number,
+	ClipEnabled: boolean,
+	CullMask: number,
+	ClipNormal: Vector3,
+	ClipOffset: number,
+}
+export type CameraLensInit = {
+	FovY: number?,
+	NearZ: number?,
+	FarZ: number?,
+	FovAxis: number?,
+	ClipEnabled: boolean?,
+	CullMask: number?,
+	ClipNormal: Vector3?,
+	ClipOffset: number?,
+}
+export type OrthographicLens = {
+	Size: number,
+}
+export type OrthographicLensInit = {
+	Size: number?,
+}
+export type UIBillboard = {
+	Target: Entity?,
+	UnitsOffset: Vector3,
+	Width: number,
+	Height: number,
+	AnchorX: number,
+	AnchorY: number,
+	MaxDistance: number,
+	AlwaysOnTop: boolean,
+	ClampToScreen: boolean,
+	EdgeFadeStart: number,
+	EdgeFadeEnd: number,
+	ViewerDistance: number,
+}
+export type UIBillboardInit = {
+	Target: Entity?,
+	UnitsOffset: Vector3?,
+	Width: number?,
+	Height: number?,
+	AnchorX: number?,
+	AnchorY: number?,
+	MaxDistance: number?,
+	AlwaysOnTop: boolean?,
+	ClampToScreen: boolean?,
+	EdgeFadeStart: number?,
+	EdgeFadeEnd: number?,
+	ViewerDistance: number?,
+}
+export type UITail = {
+	Side: number,
+	Offset: number,
+	Length: number,
+	Width: number,
+	PointAtTarget: boolean,
+}
+export type UITailInit = {
+	Side: number?,
+	Offset: number?,
+	Length: number?,
+	Width: number?,
+	PointAtTarget: boolean?,
+}
+export type UINotch = {
+	Side: number,
+	TipWidth: number,
+	TipRadius: number,
+	BaseRadius: number,
+}
+export type UINotchInit = {
+	Side: number?,
+	TipWidth: number?,
+	TipRadius: number?,
+	BaseRadius: number?,
+}
+export type CameraTarget = {
+	Width: number,
+	Height: number,
+	Update: number,
+	Transparent: boolean,
+}
+export type CameraTargetInit = {
+	Width: number?,
+	Height: number?,
+	Update: number?,
+	Transparent: boolean?,
+}
+export type LocalTransparency = {
+	Value: number,
+}
+export type LocalTransparencyInit = {
+	Value: number?,
+}
+export type RenderMask = {
+	Mask: number,
+}
+export type RenderMaskInit = {
+	Mask: number?,
+}
+export type SteerInput = {
+	Yaw: number,
+	Pitch: number,
+	LookScale: number,
+	TouchScale: number,
+}
+export type SteerInputInit = {
+	Yaw: number?,
+	Pitch: number?,
+	LookScale: number?,
+	TouchScale: number?,
+}
+export type CameraPose = {
+	read PrevPos: Vector3,
+	read CurrPos: Vector3,
+	read PrevRotV: Vector3,
+	read PrevRotW: number,
+	read CurrRotV: Vector3,
+	read CurrRotW: number,
+	SnapEpoch: number,
+	read Initialized: boolean,
+}
+export type CameraPoseInit = {
+	SnapEpoch: number?,
+}
+export type CameraTransform = {
+	Position: Vector3,
+	Rotation: Vector3,
+}
+export type CameraTransformInit = {
+	Position: Vector3?,
+	Rotation: Vector3?,
+}
+export type CameraOrbit = {
+	Subject: Entity?,
+	Yaw: number,
+	Pitch: number,
+	Distance: number,
+	SideOffset: number,
+	Sensitivity: number,
+	read SmoothDistance: number,
+	read SmoothSideOffset: number,
+	read Fade: number,
+	read Clearance: number,
+	PitchLimit: number,
+	PitchEase: number,
+	FollowTime: number,
+	FollowLimit: number,
+	read FollowLift: number,
+	read FollowSpeed: number,
+	CollisionEase: number,
+	PitchPull: number,
+	TouchScale: number,
+	CollisionRadius: number,
+	ZoomSpeed: number,
+	Punch: Vector3,
+	PunchOffset: Vector3,
+	FadeStart: number,
+	FadeEnd: number,
+	MinDistance: number,
+	MaxDistance: number,
+	SnapDistance: number,
+	ZoomStep: number,
+	SmoothRate: number,
+	EyeHeight: number,
+	SpinSpeed: number,
+	CollisionSkin: number,
+	Active: boolean,
+	FadeEnabled: boolean,
+}
+export type CameraOrbitInit = {
+	Subject: Entity?,
+	Yaw: number?,
+	Pitch: number?,
+	Distance: number?,
+	SideOffset: number?,
+	Sensitivity: number?,
+	PitchLimit: number?,
+	PitchEase: number?,
+	FollowTime: number?,
+	FollowLimit: number?,
+	CollisionEase: number?,
+	PitchPull: number?,
+	TouchScale: number?,
+	CollisionRadius: number?,
+	ZoomSpeed: number?,
+	Punch: Vector3?,
+	PunchOffset: Vector3?,
+	FadeStart: number?,
+	FadeEnd: number?,
+	MinDistance: number?,
+	MaxDistance: number?,
+	SnapDistance: number?,
+	ZoomStep: number?,
+	SmoothRate: number?,
+	EyeHeight: number?,
+	SpinSpeed: number?,
+	CollisionSkin: number?,
+	Active: boolean?,
+	FadeEnabled: boolean?,
+}
+export type CameraFly = {
+	Yaw: number,
+	Pitch: number,
+	Speed: number,
+	Sensitivity: number,
+}
+export type CameraFlyInit = {
+	Yaw: number?,
+	Pitch: number?,
+	Speed: number?,
+	Sensitivity: number?,
+}
+export type ChatSettingsData = {
+	read Enabled: boolean,
+}
+export type BubbleChatSettingsData = {
+	read Enabled: boolean,
+	read MaxBubbles: number,
+	read Distance: number?,
+	read Duration: number?,
+}
+export type MenuRowData = {
+	read Kind: ("Toggle" | "Stepper" | "Slider" | "Keybind" | "Reserved" | "ResetKeys")?,
+	read Action: string,
+}
+export type MenuNodeData = {
+	read View: string,
+	read KeyboardOnly: boolean,
+	read Tile: boolean,
+	read Preview: boolean,
+}
+export type TeamInfoData = {
+	read Color: Color,
+	read AutoAssign: boolean,
+}
+export type SpawnPointData = {
+	read Team: Entity?,
+	read Enabled: boolean,
+}
+export type PlayerSpawnerData = {
+	read CharacterPrefab: string,
+	read RespawnDelay: number,
+	read AutoSpawn: boolean,
+}
+export type ChatBadge = {
+	Unread: number,
+}
+export type ChatBadgeInit = {
+	Unread: number?,
+}
+export type PlayerListState = {
+	Open: boolean,
+}
+export type PlayerListStateInit = {
+	Open: boolean?,
+}
+export type PlayerListBoardData = {
+	read Columns: { string },
+	read Cells: { number },
+	read RankSlots: { number },
+	read RankDesc: { boolean },
+	read Generation: number,
+}
+export type PlayerListStats = {
+	HasValue: { boolean },
+	HasNumber: { boolean },
+	Numbers: { number },
+	Text: { string },
+	TeamId: number,
+}
+export type PlayerListStatsInit = {
+	HasValue: { boolean }?,
+	HasNumber: { boolean }?,
+	Numbers: { number }?,
+	Text: { string }?,
+	TeamId: number?,
+}
+export type PlayerListTeamsData = {
+	read Ids: { number },
+	read Names: { string },
+	read Colors: { Color },
+}
+
+declare extern type Entity with
+	Name: string
+	Parent: Entity | WorldType
+	Visible: boolean
+	Active: boolean
+	LocalPosition: Vector3
+	LocalRotation: Rotation
+	Material: string
+	InputMove: boolean
+	InputSteer: boolean
+	ViewSource: Entity?
+	read Position: Vector3?
+	write Position: Vector3?
+	read Rotation: Rotation?
+	write Rotation: Rotation?
+	read Size: Vector3?
+	write Size: Vector3?
+	read Pivot: Pivot?
+	write Pivot: PivotInit?
+	read Velocity: Vector3?
+	write Velocity: Vector3?
+	read Shape: ShapeKind?
+	write Shape: ShapeKind?
+	read Collider: Collider?
+	read CsgCombiner: CsgCombiner?
+	write CsgCombiner: CsgCombinerInit?
+	read CsgNegative: true?
+	write CsgNegative: boolean?
+	read Body: Body?
+	read PhysicalSurfaceOverride: PhysicalSurfaceOverride?
+	write PhysicalSurfaceOverride: PhysicalSurfaceOverrideInit?
+	read AeroSurface: AeroSurfaceData?
+	read Anchored: true?
+	write Anchored: boolean?
+	read CollisionGroup: string?
+	write CollisionGroup: string?
+	read ContinuousCollision: true?
+	write ContinuousCollision: boolean?
+	read Climbable: true?
+	write Climbable: boolean?
+	read Trigger: true?
+	write Trigger: boolean?
+	read Detached: true?
+	write Detached: boolean?
+	read Lifetime: number?
+	write Lifetime: number?
+	read Timer: Timer?
+	write Timer: TimerInit?
+	read TimerPaused: true?
+	write TimerPaused: boolean?
+	read TimerAutostart: true?
+	write TimerAutostart: boolean?
+	read TimerOneShot: true?
+	write TimerOneShot: boolean?
+	read Color: Color?
+	write Color: Color?
+	read Transparency: Transparency?
+	write Transparency: TransparencyInit?
+	read ShadowOff: true?
+	write ShadowOff: boolean?
+	read SurfaceMaterial: SurfaceMaterial?
+	write SurfaceMaterial: SurfaceMaterialInit?
+	read Mesh: string?
+	write Mesh: string?
+	read PbrMaterial: PbrMaterial?
+	write PbrMaterial: PbrMaterialInit?
+	read Decal: Decal?
+	write Decal: DecalInit?
+	read SurfaceView: SurfaceView?
+	write SurfaceView: SurfaceViewInit?
+	read ParticleEffect: ParticleEffect?
+	write ParticleEffect: ParticleEffectInit?
+	read ParticleEmitter: ParticleEmitter?
+	write ParticleEmitter: ParticleEmitterInit?
+	read ParticleSpawnRate: ParticleSpawnRate?
+	write ParticleSpawnRate: ParticleSpawnRateInit?
+	read ParticleSpawnBurst: ParticleSpawnBurst?
+	write ParticleSpawnBurst: ParticleSpawnBurstInit?
+	read ParticleSpawnDistance: ParticleSpawnDistance?
+	write ParticleSpawnDistance: ParticleSpawnDistanceInit?
+	read ParticleOnCollision: ParticleOnCollision?
+	write ParticleOnCollision: ParticleOnCollisionInit?
+	read ParticleOnDeath: ParticleOnDeath?
+	write ParticleOnDeath: ParticleOnDeathInit?
+	read ParticleTrail: ParticleTrail?
+	write ParticleTrail: ParticleTrailInit?
+	read ParticleShapeSphere: ParticleShapeSphere?
+	write ParticleShapeSphere: ParticleShapeSphereInit?
+	read ParticleShapeBox: ParticleShapeBox?
+	write ParticleShapeBox: ParticleShapeBoxInit?
+	read ParticleShapeCylinder: ParticleShapeCylinder?
+	write ParticleShapeCylinder: ParticleShapeCylinderInit?
+	read ParticleVelocityCone: ParticleVelocityCone?
+	write ParticleVelocityCone: ParticleVelocityConeInit?
+	read ParticleRotation: ParticleRotation?
+	write ParticleRotation: ParticleRotationInit?
+	read ParticleGravity: ParticleGravity?
+	write ParticleGravity: ParticleGravityInit?
+	read ParticleCurlNoise: ParticleCurlNoise?
+	write ParticleCurlNoise: ParticleCurlNoiseInit?
+	read ParticleVortex: ParticleVortex?
+	write ParticleVortex: ParticleVortexInit?
+	read ParticleColorRamp: ParticleColorRamp?
+	write ParticleColorRamp: ParticleColorRampInit?
+	read ParticleSizeCurve: ParticleSizeCurve?
+	write ParticleSizeCurve: ParticleSizeCurveInit?
+	read ParticleStretch: ParticleStretch?
+	write ParticleStretch: ParticleStretchInit?
+	read ParticleCollision: ParticleCollision?
+	write ParticleCollision: ParticleCollisionInit?
+	read ParticleKillOnContact: ParticleKillOnContact?
+	write ParticleKillOnContact: ParticleKillOnContactInit?
+	read ParticleDepthCollision: ParticleDepthCollision?
+	write ParticleDepthCollision: ParticleDepthCollisionInit?
+	read ParticleSprite: ParticleSprite?
+	write ParticleSprite: ParticleSpriteInit?
+	read ParticleFlipbook: ParticleFlipbook?
+	write ParticleFlipbook: ParticleFlipbookInit?
+	read ParticleLit: ParticleLit?
+	write ParticleLit: ParticleLitInit?
+	read ParticleRibbon: ParticleRibbon?
+	write ParticleRibbon: ParticleRibbonInit?
+	read ParticleLight: ParticleLight?
+	write ParticleLight: ParticleLightInit?
+	read ParticleDrag: ParticleDrag?
+	write ParticleDrag: ParticleDragInit?
+	read ParticleWind: ParticleWind?
+	write ParticleWind: ParticleWindInit?
+	read ParticleSpawnOnce: ParticleSpawnOnce?
+	write ParticleSpawnOnce: ParticleSpawnOnceInit?
+	read ParticleAttractors: ParticleAttractors?
+	write ParticleAttractors: ParticleAttractorsInit?
+	read ParticleColliderPlane: ParticleColliderPlane?
+	write ParticleColliderPlane: ParticleColliderPlaneInit?
+	read ParticleAttractorSphere: ParticleAttractorSphere?
+	write ParticleAttractorSphere: ParticleAttractorSphereInit?
+	read UvTransform: UvTransform?
+	write UvTransform: UvTransformInit?
+	read PrefabInstance: PrefabInstanceData?
+	read Character: Character?
+	write Character: CharacterInit?
+	read CharacterPhysics: true?
+	write CharacterPhysics: boolean?
+	read CharacterAnimation: true?
+	write CharacterAnimation: boolean?
+	read Locomotion: Locomotion?
+	write Locomotion: LocomotionInit?
+	read PathFollowerConfig: PathFollowerConfig?
+	write PathFollowerConfig: PathFollowerConfigInit?
+	read AutoRotate: true?
+	write AutoRotate: boolean?
+	read NoContactFriction: true?
+	write NoContactFriction: boolean?
+	read CharacterRig: true?
+	write CharacterRig: boolean?
+	read AutoLocomotion: true?
+	write AutoLocomotion: boolean?
+	read SwingTwistJoint: SwingTwistJointData?
+	read Weld: WeldData?
+	read WeldBreak: WeldBreak?
+	write WeldBreak: WeldBreakInit?
+	read Assembly: true?
+	write Assembly: boolean?
+	read LocalSpin: Vector3?
+	write LocalSpin: Vector3?
+	read RopeJoint: RopeJointData?
+	read HingeJoint: HingeJointData?
+	read Tire: TireData?
+	read Suspension: SuspensionData?
+	read AirControl: AirControl?
+	write AirControl: AirControlInit?
+	read CharacterTuningOverride: CharacterTuningOverride?
+	write CharacterTuningOverride: CharacterTuningOverrideInit?
+	read CharacterGravity: CharacterGravity?
+	write CharacterGravity: CharacterGravityInit?
+	read CharacterSurfaceAlign: true?
+	write CharacterSurfaceAlign: boolean?
+	read RootMotion: true?
+	write RootMotion: boolean?
+	read LimbPose: LimbPose?
+	write LimbPose: LimbPoseInit?
+	read PoseWeight: PoseWeight?
+	write PoseWeight: PoseWeightInit?
+	read DisplayName: DisplayName?
+	write DisplayName: DisplayNameInit?
+	read User: UserData?
+	read RenderDisabled: true?
+	write RenderDisabled: boolean?
+	read UIRect: UIRect?
+	write UIRect: UIRectInit?
+	read UIOrder: UIOrder?
+	write UIOrder: UIOrderInit?
+	read UIHidden: true?
+	write UIHidden: boolean?
+	read UIPanel: UIPanel?
+	write UIPanel: UIPanelInit?
+	read UIBorder: UIBorder?
+	write UIBorder: UIBorderInit?
+	read UICorner: number?
+	write UICorner: number?
+	read UICornerRadii: UICornerRadii?
+	write UICornerRadii: UICornerRadiiInit?
+	read UIClips: true?
+	write UIClips: boolean?
+	read UIImage: UIImage?
+	write UIImage: UIImageInit?
+	read UIViewport: UIViewport?
+	write UIViewport: UIViewportInit?
+	read UITextStyle: UITextStyle?
+	write UITextStyle: UITextStyleInit?
+	read UITextSource: UITextSource?
+	write UITextSource: UITextSourceInit?
+	read UITextInput: UITextInput?
+	write UITextInput: UITextInputInit?
+	read Billboard: Billboard?
+	write Billboard: BillboardInit?
+	read BillboardOnTop: true?
+	write BillboardOnTop: boolean?
+	read Overhead: true?
+	write Overhead: boolean?
+	read OverheadStack: OverheadStack?
+	write OverheadStack: OverheadStackInit?
+	read UISurface: UISurface?
+	write UISurface: UISurfaceInit?
+	read UISurfaceAlwaysOnTop: true?
+	write UISurfaceAlwaysOnTop: boolean?
+	read UIRoot: true?
+	write UIRoot: boolean?
+	read UIButton: true?
+	write UIButton: boolean?
+	read UIRepeat: UIRepeat?
+	write UIRepeat: UIRepeatInit?
+	read UIListLayout: UIListLayout?
+	write UIListLayout: UIListLayoutInit?
+	read UIGridLayout: UIGridLayout?
+	write UIGridLayout: UIGridLayoutInit?
+	read UIFitColumns: true?
+	write UIFitColumns: boolean?
+	read UITableHeader: UITableHeader?
+	write UITableHeader: UITableHeaderInit?
+	read UIHeaderCell: true?
+	write UIHeaderCell: boolean?
+	read UIArrowButton: UIArrowButton?
+	write UIArrowButton: UIArrowButtonInit?
+	read UIListStripe: UIListStripe?
+	write UIListStripe: UIListStripeInit?
+	read UIScrollFrame: UIScrollFrame?
+	write UIScrollFrame: UIScrollFrameInit?
+	read UISlider: UISlider?
+	write UISlider: UISliderInit?
+	read UISliderState: UISliderState?
+	write UISliderState: UISliderStateInit?
+	read UIFloatSlider: UIFloatSlider?
+	write UIFloatSlider: UIFloatSliderInit?
+	read UIFloatSliderValue: UIFloatSliderValue?
+	write UIFloatSliderValue: UIFloatSliderValueInit?
+	read UISliderRange: UISliderRange?
+	write UISliderRange: UISliderRangeInit?
+	read UIToggle: UIToggle?
+	write UIToggle: UIToggleInit?
+	read UIToggleOn: true?
+	write UIToggleOn: boolean?
+	read UIToggleMixed: true?
+	write UIToggleMixed: boolean?
+	read UICheckbox: UICheckbox?
+	write UICheckbox: UICheckboxInit?
+	read UIChecked: true?
+	write UIChecked: boolean?
+	read UIWindow: UIWindow?
+	write UIWindow: UIWindowInit?
+	read UIPlot: UIPlot?
+	write UIPlot: UIPlotInit?
+	read UIRadialFill: UIRadialFill?
+	write UIRadialFill: UIRadialFillInit?
+	read UIGradient: UIGradient?
+	write UIGradient: UIGradientInit?
+	read UISeparator: UISeparator?
+	write UISeparator: UISeparatorInit?
+	read UIMenu: UIMenu?
+	write UIMenu: UIMenuInit?
+	read UIMenuOpen: true?
+	write UIMenuOpen: boolean?
+	read UIShortcut: UIShortcut?
+	write UIShortcut: UIShortcutInit?
+	read UIRadioButton: UIRadioButton?
+	write UIRadioButton: UIRadioButtonInit?
+	read UIRadioSelected: true?
+	write UIRadioSelected: boolean?
+	read UIRadioGroup: UIRadioGroup?
+	write UIRadioGroup: UIRadioGroupInit?
+	read UIItemList: UIItemList?
+	write UIItemList: UIItemListInit?
+	read UIItemListState: UIItemListState?
+	write UIItemListState: UIItemListStateInit?
+	read UIColorPicker: UIColorPicker?
+	write UIColorPicker: UIColorPickerInit?
+	read UIColorPickerState: UIColorPickerState?
+	write UIColorPickerState: UIColorPickerStateInit?
+	read UITreeView: UITreeView?
+	write UITreeView: UITreeViewInit?
+	read UITreeFolded: true?
+	write UITreeFolded: boolean?
+	read UINumberField: UINumberField?
+	write UINumberField: UINumberFieldInit?
+	read UINumberValue: UINumberValue?
+	write UINumberValue: UINumberValueInit?
+	read UIScrollBar: UIScrollBar?
+	write UIScrollBar: UIScrollBarInit?
+	read UIScrollBarValue: UIScrollBarValue?
+	write UIScrollBarValue: UIScrollBarValueInit?
+	read UIProgressBar: UIProgressBar?
+	write UIProgressBar: UIProgressBarInit?
+	read UIProgressValue: UIProgressValue?
+	write UIProgressValue: UIProgressValueInit?
+	read UIJoystick: UIJoystick?
+	write UIJoystick: UIJoystickInit?
+	read UIJoystickState: UIJoystickState?
+	write UIJoystickState: UIJoystickStateInit?
+	read UISearchBox: true?
+	write UISearchBox: boolean?
+	read UIFoldable: UIFoldable?
+	write UIFoldable: UIFoldableInit?
+	read UIListClipper: UIListClipper?
+	write UIListClipper: UIListClipperInit?
+	read UIImageStates: UIImageStates?
+	write UIImageStates: UIImageStatesInit?
+	read WheelJoint: WheelJointData?
+	read UIImageScale: UIImageScale?
+	write UIImageScale: UIImageScaleInit?
+	read UITransform: UITransform?
+	write UITransform: UITransformInit?
+	read UITabs: UITabs?
+	write UITabs: UITabsInit?
+	read UIGraph: UIGraph?
+	write UIGraph: UIGraphInit?
+	read UIGraphPort: UIGraphPort?
+	write UIGraphPort: UIGraphPortInit?
+	read UIGraphLink: UIGraphLink?
+	write UIGraphLink: UIGraphLinkInit?
+	read UIGraphConfig: UIGraphConfig?
+	write UIGraphConfig: UIGraphConfigInit?
+	read UIBusyBar: UIBusyBar?
+	write UIBusyBar: UIBusyBarInit?
+	read UIIcon: UIIcon?
+	write UIIcon: UIIconInit?
+	read UILinkButton: UILinkButton?
+	write UILinkButton: UILinkButtonInit?
+	read UIColorButton: UIColorButton?
+	write UIColorButton: UIColorButtonInit?
+	read UISliderTicks: UISliderTicks?
+	write UISliderTicks: UISliderTicksInit?
+	read UISliderArt: UISliderArt?
+	write UISliderArt: UISliderArtInit?
+	read UIMultiSelect: UIMultiSelect?
+	write UIMultiSelect: UIMultiSelectInit?
+	read UISelected: true?
+	write UISelected: boolean?
+	read UIVectorField: UIVectorField?
+	write UIVectorField: UIVectorFieldInit?
+	read UIVectorValue: UIVectorValue?
+	write UIVectorValue: UIVectorValueInit?
+	read UIToggleButton: true?
+	write UIToggleButton: boolean?
+	read UIDialog: UIDialog?
+	write UIDialog: UIDialogInit?
+	read UIColumnWidths: UIColumnWidths?
+	write UIColumnWidths: UIColumnWidthsInit?
+	read UIResizableColumns: true?
+	write UIResizableColumns: boolean?
+	read UISliderFormat: UISliderFormat?
+	write UISliderFormat: UISliderFormatInit?
+	read UIFreezeRows: UIFreezeRows?
+	write UIFreezeRows: UIFreezeRowsInit?
+	read UITableBorders: UITableBorders?
+	write UITableBorders: UITableBordersInit?
+	read UIToggleArt: UIToggleArt?
+	write UIToggleArt: UIToggleArtInit?
+	read UIMenuCheck: true?
+	write UIMenuCheck: boolean?
+	read UIMenuRadio: true?
+	write UIMenuRadio: boolean?
+	read UIPopup: true?
+	write UIPopup: boolean?
+	read UIPopupOpen: true?
+	write UIPopupOpen: boolean?
+	read UIDropdown: UIDropdown?
+	write UIDropdown: UIDropdownInit?
+	read UITextWrapped: true?
+	write UITextWrapped: boolean?
+	read Handles: Handles?
+	write Handles: HandlesInit?
+	read UIDisabled: true?
+	write UIDisabled: boolean?
+	read UIScrollFollowing: true?
+	write UIScrollFollowing: boolean?
+	read UIFillColumns: true?
+	write UIFillColumns: boolean?
+	read UISelectionGroup: true?
+	write UISelectionGroup: boolean?
+	read InputContext: InputContext?
+	write InputContext: InputContextInit?
+	read InputAction: InputAction?
+	write InputAction: InputActionInit?
+	read InputActionDrive: InputActionDrive?
+	write InputActionDrive: InputActionDriveInit?
+	read InputBinding: InputBinding?
+	write InputBinding: InputBindingInit?
+	read InputBindingKeybind: InputBindingKeybind?
+	write InputBindingKeybind: InputBindingKeybindInit?
+	read UIShadeFill: true?
+	write UIShadeFill: boolean?
+	read UITextTruncate: true?
+	write UITextTruncate: boolean?
+	read UIGroupOpacity: number?
+	write UIGroupOpacity: number?
+	read UICursor: UICursor?
+	write UICursor: UICursorInit?
+	read UIFloating: true?
+	write UIFloating: boolean?
+	read UIUnselectable: true?
+	write UIUnselectable: boolean?
+	read UISelectionRingOff: true?
+	write UISelectionRingOff: boolean?
+	read UIScrollBarThickness: UIScrollBarThickness?
+	write UIScrollBarThickness: UIScrollBarThicknessInit?
+	read UIHitSlop: UIHitSlop?
+	write UIHitSlop: UIHitSlopInit?
+	read UIRichText: true?
+	write UIRichText: boolean?
+	read UILineHeight: UILineHeight?
+	write UILineHeight: UILineHeightInit?
+	read UIPlaceholderColor: UIPlaceholderColor?
+	write UIPlaceholderColor: UIPlaceholderColorInit?
+	read UIDock: UIDock?
+	write UIDock: UIDockInit?
+	read UIToggleTarget: UIToggleTarget?
+	write UIToggleTarget: UIToggleTargetInit?
+	read UIInsetSource: UIInsetSource?
+	write UIInsetSource: UIInsetSourceInit?
+	read UIScreenInsets: UIScreenInsets?
+	write UIScreenInsets: UIScreenInsetsInit?
+	read Light: Light?
+	write Light: LightInit?
+	read SpotCone: SpotCone?
+	write SpotCone: SpotConeInit?
+	read LightShadowOff: true?
+	write LightShadowOff: boolean?
+	read DirectionalLight: DirectionalLight?
+	write DirectionalLight: DirectionalLightInit?
+	read SunDisk: SunDisk?
+	write SunDisk: SunDiskInit?
+	read Background: Background?
+	write Background: BackgroundInit?
+	read Atmosphere: true?
+	write Atmosphere: boolean?
+	read AerialPerspective: true?
+	write AerialPerspective: boolean?
+	read PlanetGround: true?
+	write PlanetGround: boolean?
+	read PanoramaSky: PanoramaSky?
+	write PanoramaSky: PanoramaSkyInit?
+	read SixSidedSky: SixSidedSky?
+	write SixSidedSky: SixSidedSkyInit?
+	read LensFlare: LensFlare?
+	write LensFlare: LensFlareInit?
+	read Sound: Sound?
+	write Sound: SoundInit?
+	read SoundAttenuation: SoundAttenuation?
+	write SoundAttenuation: SoundAttenuationInit?
+	read SoundPolyphony: SoundPolyphony?
+	write SoundPolyphony: SoundPolyphonyInit?
+	read SoundBus: SoundBusView?
+	write SoundBus: SoundBusViewInit?
+	read SoundCone: SoundCone?
+	write SoundCone: SoundConeInit?
+	read Vision: VisionData?
+	read Hearing: HearingData?
+	read VisionTarget: VisionTargetData?
+	read VisionCone: VisionCone?
+	write VisionCone: VisionConeInit?
+	read VisionPerception: VisionPerception?
+	write VisionPerception: VisionPerceptionInit?
+	read HearingSense: HearingSense?
+	write HearingSense: HearingSenseInit?
+	read AcousticPerception: AcousticPerception?
+	write AcousticPerception: AcousticPerceptionInit?
+	read PerceptionTarget: true?
+	write PerceptionTarget: boolean?
+	read AngularVelocity: AngularVelocity?
+	write AngularVelocity: AngularVelocityInit?
+	read CharacterMoveIntent: CharacterMoveIntent?
+	write CharacterMoveIntent: CharacterMoveIntentInit?
+	read FloorInfo: FloorInfo?
+	write FloorInfo: FloorInfoInit?
+	read TimerRunning: true?
+	write TimerRunning: boolean?
+	read PathFollower: PathFollowerData?
+	read PathFollowActive: true?
+	write PathFollowActive: boolean?
+	read RootMotionDelta: RootMotionDelta?
+	write RootMotionDelta: RootMotionDeltaInit?
+	read Animator: Animator?
+	read TargetYaw: TargetYaw?
+	write TargetYaw: TargetYawInit?
+	read TurnRequest: TurnRequest?
+	write TurnRequest: TurnRequestInit?
+	read TurnSnap: true?
+	write TurnSnap: boolean?
+	read SoundLoading: true?
+	write SoundLoading: boolean?
+	read SensorEnvelope: SensorEnvelopeData?
+	read BodyPart: BodyPartView?
+	write BodyPart: BodyPartViewInit?
+	read CharacterAppearance: CharacterAppearance?
+	write CharacterAppearance: CharacterAppearanceInit?
+	read Attachment: Attachment?
+	write Attachment: AttachmentInit?
+	read Worn: Worn?
+	write Worn: WornInit?
+	read MultiJump: MultiJump?
+	write MultiJump: MultiJumpInit?
+	read CharacterAbilities: CharacterAbilities?
+	write CharacterAbilities: CharacterAbilitiesInit?
+	read CameraLens: CameraLens?
+	write CameraLens: CameraLensInit?
+	read OrthographicLens: OrthographicLens?
+	write OrthographicLens: OrthographicLensInit?
+	read UIBillboard: UIBillboard?
+	write UIBillboard: UIBillboardInit?
+	read UITail: UITail?
+	write UITail: UITailInit?
+	read UINotch: UINotch?
+	write UINotch: UINotchInit?
+	read CameraTarget: CameraTarget?
+	write CameraTarget: CameraTargetInit?
+	read LocalTransparency: LocalTransparency?
+	write LocalTransparency: LocalTransparencyInit?
+	read RenderMask: RenderMask?
+	write RenderMask: RenderMaskInit?
+	read SteerInput: SteerInput?
+	write SteerInput: SteerInputInit?
+	read CameraPose: CameraPose?
+	write CameraPose: CameraPoseInit?
+	read CameraTransform: CameraTransform?
+	write CameraTransform: CameraTransformInit?
+	read CameraOrbit: CameraOrbit?
+	write CameraOrbit: CameraOrbitInit?
+	read CameraFly: CameraFly?
+	write CameraFly: CameraFlyInit?
+	read Avatar: Entity?
+	read MenuRow: MenuRowData?
+	read MenuNode: MenuNodeData?
+	read AvatarPending: true?
+	read TeamInfo: TeamInfoData?
+	read Team: Entity?
+	read SpawnPoint: SpawnPointData?
+	read ChatBadge: ChatBadge?
+	write ChatBadge: ChatBadgeInit?
+	read PlayerListState: PlayerListState?
+	write PlayerListState: PlayerListStateInit?
+	read PlayerListStats: PlayerListStats?
+	write PlayerListStats: PlayerListStatsInit?
+	function IsAlive(self): boolean
+	function Destroy(self): ()
+	function Clone(self, init: SpawnInit?): Entity
+	function Set(self, init: SpawnInit): ()
+	function Remove(self, ...: ComponentHandle | PairHandle): ()
+	function Has(self, ...: ComponentHandle | PairHandle | string): boolean
+	function GetColor(self): Color?
+	function GetComponents(self): { ComponentHandle }
+	function Target(self, rel: ComponentHandle, index: number?): Entity?
+	function Targets(self, rel: ComponentHandle): { Entity }
+	function Children(self): { Entity }
+	function Descendants(self): { Entity }
+	function Find(self, path: string): Entity?
+	function FindDescendant(self, name: string): Entity?
+	function GetHandle(self, name: string): Entity?
+	function WaitFor(self, path: string, seconds: number?): Entity?
+	function IsDescendantOf(self, other: Entity | WorldType): boolean
+	function ToGlobal(self, localPoint: Vector3): Vector3
+	function ToLocal(self, worldPoint: Vector3): Vector3
+	function ToGlobalDirection(self, dir: Vector3): Vector3
+	function ToLocalDirection(self, dir: Vector3): Vector3
+	function MoveTo(self, position: Vector3, rotation: Rotation?, options: MoveOptions?): ()
+	function Emit(self, name: string, ...: any): ()
+	function GetSignal(self, name: string): Signal<...any>
+	On: EntityOnFn
+	Once: EntityOnFn
+	Wait: EntityWaitFn
+	Add: EntityAddFn
+	FindAncestor: EntityFindAncestorFn
+	Pair: EntityPairFn
+	Pairs: EntityPairsFn
+	Override: EntityOverrideFn
+	GetOverride: EntityGetOverrideFn
+	ClearOverride: EntityClearOverrideFn
+end
+
+declare Entity: {
+	read Visible: ComponentField<boolean> & Presentation<boolean>,
+	read LocalPosition: TweenTarget<Vector3>,
+	read LocalRotation: TweenTarget<Rotation>,
+	read NameChanged: ComponentSignal<>,
+	read ParentChanged: ComponentSignal<>,
+	read VisibleChanged: ComponentSignal<>,
+	read ActiveChanged: ComponentSignal<>,
+	read ChildAdded: ComponentSignal<Entity>,
+	read ChildRemoved: ComponentSignal<Entity>,
+	read Destroyed: ComponentSignal<>,
+}
+
+export type Query = {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query) -> Column<Entity>,
+	With: (self: Query, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query,
+	Without: (self: Query, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query,
+	IncludeInactive: (self: Query) -> Query,
+	System: (self: Query, name: string, fn: (q: Query, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}
+export type Query1<A> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query1<A>) -> Column<Entity>,
+	With: (self: Query1<A>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query1<A>,
+	Without: (self: Query1<A>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query1<A>,
+	IncludeInactive: (self: Query1<A>) -> Query1<A>,
+	Optional: <B>(self: Query1<A>, next: { read _val: B }) -> Query2<A, B?>,
+	System: (self: Query1<A>, name: string, fn: (q: Query1<A>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query1<A>) -> (() -> (Entity, A)),
+	__len: (self: Query1<A>) -> number,
+}))
+export type Query2<A, B> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query2<A, B>) -> Column<Entity>,
+	With: (self: Query2<A, B>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query2<A, B>,
+	Without: (self: Query2<A, B>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query2<A, B>,
+	IncludeInactive: (self: Query2<A, B>) -> Query2<A, B>,
+	Optional: <C>(self: Query2<A, B>, next: { read _val: C }) -> Query3<A, B, C?>,
+	System: (self: Query2<A, B>, name: string, fn: (q: Query2<A, B>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query2<A, B>) -> (() -> (Entity, A, B)),
+	__len: (self: Query2<A, B>) -> number,
+}))
+export type Query3<A, B, C> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query3<A, B, C>) -> Column<Entity>,
+	With: (self: Query3<A, B, C>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query3<A, B, C>,
+	Without: (self: Query3<A, B, C>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query3<A, B, C>,
+	IncludeInactive: (self: Query3<A, B, C>) -> Query3<A, B, C>,
+	Optional: <D>(self: Query3<A, B, C>, next: { read _val: D }) -> Query4<A, B, C, D?>,
+	System: (self: Query3<A, B, C>, name: string, fn: (q: Query3<A, B, C>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query3<A, B, C>) -> (() -> (Entity, A, B, C)),
+	__len: (self: Query3<A, B, C>) -> number,
+}))
+export type Query4<A, B, C, D> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query4<A, B, C, D>) -> Column<Entity>,
+	With: (self: Query4<A, B, C, D>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query4<A, B, C, D>,
+	Without: (self: Query4<A, B, C, D>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query4<A, B, C, D>,
+	IncludeInactive: (self: Query4<A, B, C, D>) -> Query4<A, B, C, D>,
+	Optional: <E>(self: Query4<A, B, C, D>, next: { read _val: E }) -> Query5<A, B, C, D, E?>,
+	System: (self: Query4<A, B, C, D>, name: string, fn: (q: Query4<A, B, C, D>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query4<A, B, C, D>) -> (() -> (Entity, A, B, C, D)),
+	__len: (self: Query4<A, B, C, D>) -> number,
+}))
+export type Query5<A, B, C, D, E> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query5<A, B, C, D, E>) -> Column<Entity>,
+	With: (self: Query5<A, B, C, D, E>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query5<A, B, C, D, E>,
+	Without: (self: Query5<A, B, C, D, E>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query5<A, B, C, D, E>,
+	IncludeInactive: (self: Query5<A, B, C, D, E>) -> Query5<A, B, C, D, E>,
+	Optional: <F>(self: Query5<A, B, C, D, E>, next: { read _val: F }) -> Query6<A, B, C, D, E, F?>,
+	System: (self: Query5<A, B, C, D, E>, name: string, fn: (q: Query5<A, B, C, D, E>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query5<A, B, C, D, E>) -> (() -> (Entity, A, B, C, D, E)),
+	__len: (self: Query5<A, B, C, D, E>) -> number,
+}))
+export type Query6<A, B, C, D, E, F> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query6<A, B, C, D, E, F>) -> Column<Entity>,
+	With: (self: Query6<A, B, C, D, E, F>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query6<A, B, C, D, E, F>,
+	Without: (self: Query6<A, B, C, D, E, F>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query6<A, B, C, D, E, F>,
+	IncludeInactive: (self: Query6<A, B, C, D, E, F>) -> Query6<A, B, C, D, E, F>,
+	Optional: <G>(self: Query6<A, B, C, D, E, F>, next: { read _val: G }) -> Query7<A, B, C, D, E, F, G?>,
+	System: (self: Query6<A, B, C, D, E, F>, name: string, fn: (q: Query6<A, B, C, D, E, F>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query6<A, B, C, D, E, F>) -> (() -> (Entity, A, B, C, D, E, F)),
+	__len: (self: Query6<A, B, C, D, E, F>) -> number,
+}))
+export type Query7<A, B, C, D, E, F, G> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query7<A, B, C, D, E, F, G>) -> Column<Entity>,
+	With: (self: Query7<A, B, C, D, E, F, G>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query7<A, B, C, D, E, F, G>,
+	Without: (self: Query7<A, B, C, D, E, F, G>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query7<A, B, C, D, E, F, G>,
+	IncludeInactive: (self: Query7<A, B, C, D, E, F, G>) -> Query7<A, B, C, D, E, F, G>,
+	Optional: <H>(self: Query7<A, B, C, D, E, F, G>, next: { read _val: H }) -> Query8<A, B, C, D, E, F, G, H?>,
+	System: (self: Query7<A, B, C, D, E, F, G>, name: string, fn: (q: Query7<A, B, C, D, E, F, G>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query7<A, B, C, D, E, F, G>) -> (() -> (Entity, A, B, C, D, E, F, G)),
+	__len: (self: Query7<A, B, C, D, E, F, G>) -> number,
+}))
+export type Query8<A, B, C, D, E, F, G, H> = typeof(setmetatable({} :: {
+	read _query: true,
+	Column: QueryColumnFn,
+	Entities: (self: Query8<A, B, C, D, E, F, G, H>) -> Column<Entity>,
+	With: (self: Query8<A, B, C, D, E, F, G, H>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query8<A, B, C, D, E, F, G, H>,
+	Without: (self: Query8<A, B, C, D, E, F, G, H>, ...(ComponentHandle | PairHandle | FlagHandle)) -> Query8<A, B, C, D, E, F, G, H>,
+	IncludeInactive: (self: Query8<A, B, C, D, E, F, G, H>) -> Query8<A, B, C, D, E, F, G, H>,
+	System: (self: Query8<A, B, C, D, E, F, G, H>, name: string, fn: (q: Query8<A, B, C, D, E, F, G, H>, dt: number) -> (), phase: SystemPhase?, after: string?) -> (),
+}, {} :: {
+	__iter: (self: Query8<A, B, C, D, E, F, G, H>) -> (() -> (Entity, A, B, C, D, E, F, G, H)),
+	__len: (self: Query8<A, B, C, D, E, F, G, H>) -> number,
+}))
+
+export type SpawnInit = {
+	Name: string?,
+	Parent: (Entity | WorldType)?,
+	Visible: boolean?,
+	Active: boolean?,
+	LocalPosition: Vector3?,
+	LocalRotation: Rotation?,
+	Material: string?,
+	Children: { SpawnInit }?,
+	Position: Vector3?,
+	Rotation: Rotation?,
+	Size: Vector3?,
+	Pivot: PivotInit?,
+	Velocity: Vector3?,
+	Shape: ShapeKind?,
+	CsgCombiner: CsgCombinerInit?,
+	CsgNegative: boolean?,
+	PhysicalSurfaceOverride: PhysicalSurfaceOverrideInit?,
+	Anchored: boolean?,
+	CollisionGroup: string?,
+	ContinuousCollision: boolean?,
+	Climbable: boolean?,
+	Trigger: boolean?,
+	Detached: boolean?,
+	Lifetime: number?,
+	Timer: TimerInit?,
+	TimerPaused: boolean?,
+	TimerAutostart: boolean?,
+	TimerOneShot: boolean?,
+	Color: Color?,
+	Transparency: TransparencyInit?,
+	ShadowOff: boolean?,
+	SurfaceMaterial: SurfaceMaterialInit?,
+	Mesh: string?,
+	PbrMaterial: PbrMaterialInit?,
+	Decal: DecalInit?,
+	SurfaceView: SurfaceViewInit?,
+	ParticleEffect: ParticleEffectInit?,
+	ParticleEmitter: ParticleEmitterInit?,
+	ParticleSpawnRate: ParticleSpawnRateInit?,
+	ParticleSpawnBurst: ParticleSpawnBurstInit?,
+	ParticleSpawnDistance: ParticleSpawnDistanceInit?,
+	ParticleOnCollision: ParticleOnCollisionInit?,
+	ParticleOnDeath: ParticleOnDeathInit?,
+	ParticleTrail: ParticleTrailInit?,
+	ParticleShapeSphere: ParticleShapeSphereInit?,
+	ParticleShapeBox: ParticleShapeBoxInit?,
+	ParticleShapeCylinder: ParticleShapeCylinderInit?,
+	ParticleVelocityCone: ParticleVelocityConeInit?,
+	ParticleRotation: ParticleRotationInit?,
+	ParticleGravity: ParticleGravityInit?,
+	ParticleCurlNoise: ParticleCurlNoiseInit?,
+	ParticleVortex: ParticleVortexInit?,
+	ParticleColorRamp: ParticleColorRampInit?,
+	ParticleSizeCurve: ParticleSizeCurveInit?,
+	ParticleStretch: ParticleStretchInit?,
+	ParticleCollision: ParticleCollisionInit?,
+	ParticleKillOnContact: ParticleKillOnContactInit?,
+	ParticleDepthCollision: ParticleDepthCollisionInit?,
+	ParticleSprite: ParticleSpriteInit?,
+	ParticleFlipbook: ParticleFlipbookInit?,
+	ParticleLit: ParticleLitInit?,
+	ParticleRibbon: ParticleRibbonInit?,
+	ParticleLight: ParticleLightInit?,
+	ParticleDrag: ParticleDragInit?,
+	ParticleWind: ParticleWindInit?,
+	ParticleSpawnOnce: ParticleSpawnOnceInit?,
+	ParticleAttractors: ParticleAttractorsInit?,
+	ParticleColliderPlane: ParticleColliderPlaneInit?,
+	ParticleAttractorSphere: ParticleAttractorSphereInit?,
+	UvTransform: UvTransformInit?,
+	Character: CharacterInit?,
+	CharacterPhysics: boolean?,
+	CharacterAnimation: boolean?,
+	Locomotion: LocomotionInit?,
+	PathFollowerConfig: PathFollowerConfigInit?,
+	AutoRotate: boolean?,
+	NoContactFriction: boolean?,
+	CharacterRig: boolean?,
+	AutoLocomotion: boolean?,
+	WeldBreak: WeldBreakInit?,
+	Assembly: boolean?,
+	LocalSpin: Vector3?,
+	AirControl: AirControlInit?,
+	CharacterTuningOverride: CharacterTuningOverrideInit?,
+	CharacterGravity: CharacterGravityInit?,
+	CharacterSurfaceAlign: boolean?,
+	RootMotion: boolean?,
+	LimbPose: LimbPoseInit?,
+	PoseWeight: PoseWeightInit?,
+	DisplayName: DisplayNameInit?,
+	RenderDisabled: boolean?,
+	UIRect: UIRectInit?,
+	UIOrder: UIOrderInit?,
+	UIHidden: boolean?,
+	UIPanel: UIPanelInit?,
+	UIBorder: UIBorderInit?,
+	UICorner: number?,
+	UICornerRadii: UICornerRadiiInit?,
+	UIClips: boolean?,
+	UIImage: UIImageInit?,
+	UIViewport: UIViewportInit?,
+	UITextStyle: UITextStyleInit?,
+	UITextSource: UITextSourceInit?,
+	UITextInput: UITextInputInit?,
+	Billboard: BillboardInit?,
+	BillboardOnTop: boolean?,
+	Overhead: boolean?,
+	OverheadStack: OverheadStackInit?,
+	UISurface: UISurfaceInit?,
+	UISurfaceAlwaysOnTop: boolean?,
+	UIRoot: boolean?,
+	UIButton: boolean?,
+	UIRepeat: UIRepeatInit?,
+	UIListLayout: UIListLayoutInit?,
+	UIGridLayout: UIGridLayoutInit?,
+	UIFitColumns: boolean?,
+	UITableHeader: UITableHeaderInit?,
+	UIHeaderCell: boolean?,
+	UIArrowButton: UIArrowButtonInit?,
+	UIListStripe: UIListStripeInit?,
+	UIScrollFrame: UIScrollFrameInit?,
+	UISlider: UISliderInit?,
+	UISliderState: UISliderStateInit?,
+	UIFloatSlider: UIFloatSliderInit?,
+	UIFloatSliderValue: UIFloatSliderValueInit?,
+	UISliderRange: UISliderRangeInit?,
+	UIToggle: UIToggleInit?,
+	UIToggleOn: boolean?,
+	UIToggleMixed: boolean?,
+	UICheckbox: UICheckboxInit?,
+	UIChecked: boolean?,
+	UIWindow: UIWindowInit?,
+	UIPlot: UIPlotInit?,
+	UIRadialFill: UIRadialFillInit?,
+	UIGradient: UIGradientInit?,
+	UISeparator: UISeparatorInit?,
+	UIMenu: UIMenuInit?,
+	UIMenuOpen: boolean?,
+	UIShortcut: UIShortcutInit?,
+	UIRadioButton: UIRadioButtonInit?,
+	UIRadioSelected: boolean?,
+	UIRadioGroup: UIRadioGroupInit?,
+	UIItemList: UIItemListInit?,
+	UIItemListState: UIItemListStateInit?,
+	UIColorPicker: UIColorPickerInit?,
+	UIColorPickerState: UIColorPickerStateInit?,
+	UITreeView: UITreeViewInit?,
+	UITreeFolded: boolean?,
+	UINumberField: UINumberFieldInit?,
+	UINumberValue: UINumberValueInit?,
+	UIScrollBar: UIScrollBarInit?,
+	UIScrollBarValue: UIScrollBarValueInit?,
+	UIProgressBar: UIProgressBarInit?,
+	UIProgressValue: UIProgressValueInit?,
+	UIJoystick: UIJoystickInit?,
+	UIJoystickState: UIJoystickStateInit?,
+	UISearchBox: boolean?,
+	UIFoldable: UIFoldableInit?,
+	UIListClipper: UIListClipperInit?,
+	UIImageStates: UIImageStatesInit?,
+	UIImageScale: UIImageScaleInit?,
+	UITransform: UITransformInit?,
+	UITabs: UITabsInit?,
+	UIGraph: UIGraphInit?,
+	UIGraphPort: UIGraphPortInit?,
+	UIGraphLink: UIGraphLinkInit?,
+	UIGraphConfig: UIGraphConfigInit?,
+	UIBusyBar: UIBusyBarInit?,
+	UIIcon: UIIconInit?,
+	UILinkButton: UILinkButtonInit?,
+	UIColorButton: UIColorButtonInit?,
+	UISliderTicks: UISliderTicksInit?,
+	UISliderArt: UISliderArtInit?,
+	UIMultiSelect: UIMultiSelectInit?,
+	UISelected: boolean?,
+	UIVectorField: UIVectorFieldInit?,
+	UIVectorValue: UIVectorValueInit?,
+	UIToggleButton: boolean?,
+	UIDialog: UIDialogInit?,
+	UIColumnWidths: UIColumnWidthsInit?,
+	UIResizableColumns: boolean?,
+	UISliderFormat: UISliderFormatInit?,
+	UIFreezeRows: UIFreezeRowsInit?,
+	UITableBorders: UITableBordersInit?,
+	UIToggleArt: UIToggleArtInit?,
+	UIMenuCheck: boolean?,
+	UIMenuRadio: boolean?,
+	UIPopup: boolean?,
+	UIPopupOpen: boolean?,
+	UIDropdown: UIDropdownInit?,
+	UITextWrapped: boolean?,
+	Handles: HandlesInit?,
+	UIDisabled: boolean?,
+	UIScrollFollowing: boolean?,
+	UIFillColumns: boolean?,
+	UISelectionGroup: boolean?,
+	InputContext: InputContextInit?,
+	InputAction: InputActionInit?,
+	InputActionDrive: InputActionDriveInit?,
+	InputBinding: InputBindingInit?,
+	InputBindingKeybind: InputBindingKeybindInit?,
+	UIShadeFill: boolean?,
+	UITextTruncate: boolean?,
+	UIGroupOpacity: number?,
+	UICursor: UICursorInit?,
+	UIFloating: boolean?,
+	UIUnselectable: boolean?,
+	UISelectionRingOff: boolean?,
+	UIScrollBarThickness: UIScrollBarThicknessInit?,
+	UIHitSlop: UIHitSlopInit?,
+	UIRichText: boolean?,
+	UILineHeight: UILineHeightInit?,
+	UIPlaceholderColor: UIPlaceholderColorInit?,
+	UIDock: UIDockInit?,
+	UIToggleTarget: UIToggleTargetInit?,
+	UIInsetSource: UIInsetSourceInit?,
+	UIScreenInsets: UIScreenInsetsInit?,
+	Light: LightInit?,
+	SpotCone: SpotConeInit?,
+	LightShadowOff: boolean?,
+	DirectionalLight: DirectionalLightInit?,
+	SunDisk: SunDiskInit?,
+	Background: BackgroundInit?,
+	Atmosphere: boolean?,
+	AerialPerspective: boolean?,
+	PlanetGround: boolean?,
+	PanoramaSky: PanoramaSkyInit?,
+	SixSidedSky: SixSidedSkyInit?,
+	LensFlare: LensFlareInit?,
+	Sound: SoundInit?,
+	SoundAttenuation: SoundAttenuationInit?,
+	SoundPolyphony: SoundPolyphonyInit?,
+	SoundBus: SoundBusViewInit?,
+	SoundCone: SoundConeInit?,
+	VisionCone: VisionConeInit?,
+	VisionPerception: VisionPerceptionInit?,
+	HearingSense: HearingSenseInit?,
+	AcousticPerception: AcousticPerceptionInit?,
+	PerceptionTarget: boolean?,
+	AngularVelocity: AngularVelocityInit?,
+	CharacterMoveIntent: CharacterMoveIntentInit?,
+	FloorInfo: FloorInfoInit?,
+	TimerRunning: boolean?,
+	PathFollowActive: boolean?,
+	RootMotionDelta: RootMotionDeltaInit?,
+	TargetYaw: TargetYawInit?,
+	TurnRequest: TurnRequestInit?,
+	TurnSnap: boolean?,
+	SoundLoading: boolean?,
+	BodyPart: BodyPartViewInit?,
+	CharacterAppearance: CharacterAppearanceInit?,
+	Attachment: AttachmentInit?,
+	Worn: WornInit?,
+	MultiJump: MultiJumpInit?,
+	CharacterAbilities: CharacterAbilitiesInit?,
+	CameraLens: CameraLensInit?,
+	OrthographicLens: OrthographicLensInit?,
+	UIBillboard: UIBillboardInit?,
+	UITail: UITailInit?,
+	UINotch: UINotchInit?,
+	CameraTarget: CameraTargetInit?,
+	LocalTransparency: LocalTransparencyInit?,
+	RenderMask: RenderMaskInit?,
+	SteerInput: SteerInputInit?,
+	CameraPose: CameraPoseInit?,
+	CameraTransform: CameraTransformInit?,
+	CameraOrbit: CameraOrbitInit?,
+	CameraFly: CameraFlyInit?,
+	ChatBadge: ChatBadgeInit?,
+	PlayerListState: PlayerListStateInit?,
+	PlayerListStats: PlayerListStatsInit?,
+	[PairHandle]: { [string]: any } | true,
+}
+
+declare Physics: {
+	Collides: (a: string, b: string) -> boolean,
+	CollisionGroups: () -> {string},
+	Raycast: (origin: Vector3, direction: Vector3, maxDistance: number, options: QueryOptions?) -> RaycastHit?,
+	RaycastAll: (origin: Vector3, direction: Vector3, maxDistance: number, options: QueryOptions?, out: {RaycastHit}?) -> {RaycastHit},
+	Spherecast: (origin: Vector3, radius: number, direction: Vector3, maxDistance: number, options: QueryOptions?) -> ShapecastHit?,
+	SpherecastAll: (origin: Vector3, radius: number, direction: Vector3, maxDistance: number, options: QueryOptions?, out: {ShapecastHit}?) -> {ShapecastHit},
+	Boxcast: (origin: Vector3, size: Vector3, rotation: Rotation, direction: Vector3, maxDistance: number, options: QueryOptions?) -> ShapecastHit?,
+	BoxcastAll: (origin: Vector3, size: Vector3, rotation: Rotation, direction: Vector3, maxDistance: number, options: QueryOptions?, out: {ShapecastHit}?) -> {ShapecastHit},
+	Capsulecast: (origin: Vector3, radius: number, height: number, rotation: Rotation, direction: Vector3, maxDistance: number, options: QueryOptions?) -> ShapecastHit?,
+	CapsulecastAll: (origin: Vector3, radius: number, height: number, rotation: Rotation, direction: Vector3, maxDistance: number, options: QueryOptions?, out: {ShapecastHit}?) -> {ShapecastHit},
+	OverlapSphere: (center: Vector3, radius: number, options: QueryOptions?, out: {Entity}?) -> {Entity},
+	OverlapBox: (center: Vector3, size: Vector3, rotation: Rotation, options: QueryOptions?, out: {Entity}?) -> {Entity},
+	OverlapCapsule: (center: Vector3, radius: number, height: number, rotation: Rotation, options: QueryOptions?, out: {Entity}?) -> {Entity},
+	read Replaying: boolean,
+	read MaxRewindTicks: number,
+}
+declare Prefabs: {
+	Spawn: (name: string, init: SpawnInit?) -> Entity,
+	Exists: (name: string) -> boolean,
+	Of: (entity: Entity) -> string?,
+	RevertAddedComponent: (entity: Entity, component: ComponentHandle) -> (),
+	RevertEntityOverride: (entity: Entity, component: ComponentHandle?) -> (),
+}
+declare Profiler: {
+	Frame: () -> FrameStats?,
+	Scripts: () -> {ScriptCost},
+	Systems: () -> { SystemCost },
+	Scopes: () -> { ScopeCost },
+	Begin: (label: string) -> (),
+	End: () -> (),
+	Scope: <R...>(label: string, fn: () -> R...) -> R...,
+}
+declare Animation: {
+	read FirstScriptLayer: number,
+	GetJoints: () -> {{Name: string, Parent: string?, Pivot: vector}},
+	read Part: {Head: number, Torso: number, LeftArm: number, RightArm: number, LeftLeg: number, RightLeg: number},
+}
+declare Tween: {
+	Create: (e: Entity | WorldType, seconds: number, options: TweenOptions?) -> TweenBuilder,
+	Play: TweenPlayFn,
+}
+declare Audio: {
+	GetBusVolume: (bus: SoundBus) -> number,
+	GetPlaceBusVolume: (bus: SoundBus) -> number,
+	Play: (asset: string, options: AudioPlayOptions?) -> boolean,
+	PlayAt: (asset: string, position: Vector3, options: AudioPlayAtOptions?) -> boolean,
+	SetBusVolume: (bus: SoundBus, volume: number) -> (),
+	read SurfaceSoundsVolume: number,
+}
+declare Particles: {
+	PlayAt: (source: Entity | SpawnInit, position: Vector3, lifetime: number?, options: PlayAtOptions?) -> Entity,
+	read Textures: { read Spark: string, read FireLoop: string, read SmokePuff: string },
+	read Sparks: SpawnInit,
+}
+declare Trails: {
+	Add: (from: Vector3, to: Vector3, width: number, color: Color, life: number) -> (),
+}
+declare Locale: {
+	Get: () -> string,
+	System: () -> string,
+	Set: (tag: string) -> (),
+	AddTranslations: (translations: {[string]: {[string]: string}}) -> (),
+	Translate: (key: string, params: {[string]: string | number}?) -> string,
+	read Changed: Signal<string>,
+}
+declare Players: {
+	All: () -> {Entity},
+	Get: (userId: number) -> Entity?,
+	read Local: Entity?,
+	Of: (e: Entity) -> Entity?,
+	IsAdmin: (player: Entity) -> boolean,
+	FriendStatus: (player: Entity) -> FriendStatus,
+	Badge: (player: Entity) -> string?,
+	BadgeIcon: (badge: string) -> string?,
+	read FriendStatusChanged: Signal<Entity, FriendStatus>,
+	read BadgeChanged: Signal<Entity, string?>,
+}
+declare Input: {
+	IsDown: (input: InputName) -> boolean,
+	WasPressed: (input: InputName) -> boolean,
+	WasReleased: (input: InputName) -> boolean,
+	GetHeld: () -> {InputName},
+	read MousePosition: Vector2,
+	read MouseDelta: Vector2,
+	read LookDelta: Vector2,
+	read Scroll: number,
+	MouseBehavior: MouseBehavior,
+	RotationType: RotationType,
+	Selected: Entity?,
+	read PreferredInput: InputDevice,
+	read PreferredInputChanged: Signal<InputDevice>,
+	read Pressed: Signal<InputName, boolean>,
+	read Released: Signal<InputName, boolean>,
+	MouseCursor: CursorShape,
+	MoveCharacter: boolean,
+	CaptureText: boolean,
+	TextCursor: Vector2?,
+	Stick: (name: InputStick, deadzone: number?) -> Vector2,
+	Trigger: (name: InputTrigger, deadzone: number?) -> number,
+	Vibrate: (low: number, high: number, seconds: number) -> (),
+	Touches: () -> {Touch},
+	read TouchBegan: Signal<Touch, boolean>,
+	read TouchMoved: Signal<Touch, boolean>,
+	read TouchEnded: Signal<Touch, boolean>,
+	read TextInput: Signal<string>,
+	SetCustomCursor: (shape: CustomCursorShape, image: string?, hotspot: Vector2?) -> (),
+}
+declare VR: {
+	read Enabled: boolean,
+	read SessionState: VRState,
+	HeadScale: number,
+	Pose: (device: VRDevice) -> (Vector3, Rotation, boolean),
+	IsTracked: (device: VRDevice) -> boolean,
+	Thumbstick: (hand: VRHand, deadzone: number?) -> Vector2,
+	Trigger: (hand: VRHand, deadzone: number?) -> number,
+	Squeeze: (hand: VRHand, deadzone: number?) -> number,
+	Velocity: (device: VRDevice) -> Vector3?,
+	AngularVelocity: (device: VRDevice) -> Vector3?,
+	Recenter: () -> (),
+	Vibrate: (hand: VRHand, amplitude: number, seconds: number?, hertz: number?) -> (),
+	read StateChanged: Signal<VRState>,
+	read TrackingChanged: Signal<VRDevice, boolean>,
+	read Recentered: Signal<>,
+}
+declare Json: {
+	Encode: (value: any) -> (string?, string?),
+	Decode: (text: string) -> (any, string?),
+}
+declare Content: {
+	Fetch: (asset: string, options: FetchOptions?) -> (ContentStatus, ContentAsset?),
+	ReadData: (path: string) -> buffer?,
+	Headshot: (user: Entity | number) -> string?,
+}
+declare Materials: {
+	GetMaterials: () -> {MaterialEntry},
+	GetMaterial: (name: string) -> MaterialSpec?,
+	GetParam: (material: string, field: string) -> MaterialParamValue?,
+	Override: (material: string, field: string, value: MaterialParamValue) -> (),
+	ClearOverride: (material: string, field: string) -> (),
+	GetOverride: (material: string, field: string) -> MaterialParamValue?,
+}
+declare Rect: {
+	new: (minX: number?, minY: number?, maxX: number?, maxY: number?) -> Rect,
+}
+declare NumberRange: {
+	new: (min: number, max: number?) -> NumberRange,
+}
+declare task: {
+	cancel: (thread: thread) -> (),
+	defer: <A..., R...>(f: thread | (A...) -> R..., A...) -> thread,
+	delay: <A..., R...>(seconds: number, f: thread | (A...) -> R..., A...) -> thread,
+	spawn: <A..., R...>(f: thread | (A...) -> R..., A...) -> thread,
+	wait: (seconds: number?) -> number,
+}
+declare DynamicMesh: {
+	new: () -> DynamicMesh,
+}
+declare DynamicImage: {
+	new: (size: Vector2) -> DynamicImage,
+}
+declare Field: {
+	read Entity: (options: EntityFieldOptions?) -> Entity?,
+	List: <T>(item: T) -> { T },
+	Enum: (values: { string }, default: string) -> string,
+	Optional: <T>(item: T) -> T?,
+	Buffer: (maxBytes: number) -> buffer,
+	Arg: <T>(name: string, item: T) -> T,
+}
+declare Script: {
+	State: <T>(initial: T) -> T,
+}
+declare Vector2: {
+	new: (x: number, y: number) -> Vector2,
+	read Zero: Vector2,
+	read One: Vector2,
+	read XAxis: Vector2,
+	read YAxis: Vector2,
+}
+declare Vector3: {
+	new: (x: number, y: number, z: number) -> Vector3,
+	read Zero: Vector3,
+	read One: Vector3,
+	read XAxis: Vector3,
+	read YAxis: Vector3,
+	read ZAxis: Vector3,
+}
+declare Color: {
+	new: (r: number, g: number, b: number, a: number?) -> Color,
+	fromRGB: (r: number, g: number, b: number, a: number?) -> Color,
+	fromHex: (hex: string) -> Color,
+	fromHSV: (h: number, s: number, v: number, a: number?) -> Color,
+	read White: Color,
+	read Black: Color,
+	read Transparent: Color,
+}
+declare Rotation: {
+	fromEuler: (degrees: Vector3) -> Rotation,
+	fromAxisAngle: (axis: Vector3, degrees: number) -> Rotation,
+	lookAt: (forward: Vector3, up: Vector3?) -> Rotation,
+	read Identity: Rotation,
+}
+declare UIVector: {
+	new: (scaleX: number, scaleY: number, pointsX: number, pointsY: number) -> UIVector,
+	fromScale: (x: number, y: number) -> UIVector,
+	fromPoints: (x: number, y: number) -> UIVector,
+	read Zero: UIVector,
+}
+declare Insets: {
+	new: (left: number, top: number, right: number, bottom: number) -> Insets,
+	all: (n: number) -> Insets,
+	read Zero: Insets,
+}
+declare StyleBox: {
+	new: (init: StyleBoxInit) -> StyleBox,
+}
+declare NumberCurve: {
+	new: (points: { { Time: number, Value: number, Envelope: number? } }) -> NumberCurve,
+	linear: (a: number, b: number?) -> NumberCurve,
+}
+declare ColorCurve: {
+	new: (points: { { Time: number, Color: Color } }) -> ColorCurve,
+	linear: (c0: Color, c1: Color?) -> ColorCurve,
+}
+declare Net: {
+	ToServer: ((name: string) -> EmptyServerMsg) & (<T>(name: string, fields: T, options: ServerMessageOptions?) -> ServerMsg<T>),
+	ToClients: ((name: string) -> EmptyClientMsg) & (<T>(name: string, fields: T, options: ClientMessageOptions?) -> ClientMsg<T>),
+	Send: ((msg: EmptyServerMsg | ServerMsg<nil>) -> boolean) & (<T>(msg: ServerMsg<T>, data: T) -> boolean),
+	Budget: () -> number,
+	On: ((msg: EmptyClientMsg | ClientMsg<nil>, fn: () -> ()) -> Connection) & (<T>(msg: ClientMsg<T>, fn: (data: T) -> ()) -> Connection),
+	Once: ((msg: EmptyClientMsg | ClientMsg<nil>, fn: () -> ()) -> Connection) & (<T>(msg: ClientMsg<T>, fn: (data: T) -> ()) -> Connection),
+}
+declare Geometry: {
+	Triangulate: (points: { Vector2 }) -> { number }?,
+}
+declare Emoji: {
+	Categories: () -> {{Id: string, Name: string, Count: number}},
+	CategoryAt: (category: string, index: number) -> string?,
+	FrequentDefaults: () -> {string},
+	Info: (id: string, skinTone: string?) -> {Glyph: string, Name: string, HasTones: boolean}?,
+	Search: (query: string, limit: number?) -> {string},
+	read SkinTones: { string },
+}
+declare Marketplace: {
+	PromptPurchase: (player: Entity, productId: number, productType: ProductType?) -> (),
+	OwnsProduct: (player: Entity, productId: number, options: MarketOptions?) -> (MarketStatus, boolean?),
+	GetSubscriptionStatus: (player: Entity, productId: number, options: MarketOptions?) -> (MarketStatus, SubscriptionStatus?),
+	read PurchaseFinished: Signal<Entity, number, boolean>,
+}
+declare Settings: {
+	read Quality: number,
+	read Fullscreen: boolean,
+	read VerticalSync: boolean,
+	read FieldOfView: number,
+	read Sensitivity: number,
+	read ShiftLock: boolean,
+	read UiScale: number,
+	read Diagnostics: boolean,
+	read AaMethod: "Off" | "SMAA" | "MSAA",
+	read AaQuality: "Low" | "Medium" | "High" | "Ultra" | "2x" | "4x" | "8x",
+	read Bloom: boolean,
+	read Saturation: number,
+	read Nametags: boolean,
+	read FrameLimit: number?,
+	read RenderScale: number,
+	read Shadows: "Off" | "Hard" | "Soft",
+	read Textures: "Low" | "Medium" | "High" | "Ultra",
+	read GraphicsPreset: "Low" | "Medium" | "High" | "Ultra" | "Custom",
+	read InvertLook: boolean,
+	read CameraMode: "Classic" | "SmoothFollow",
+	read Changed: Signal<string>,
+	read MenuOpen: boolean,
+	read MenuOpenChanged: Signal<boolean>,
+	Keybind: (action: PlayerAction) -> InputName?,
+	KeybindLabel: (action: PlayerAction) -> string?,
+	KeybindPressed: (action: PlayerAction) -> boolean,
+	read KeybindChanged: Signal<KeybindChange>,
+}
+declare Chat: {
+	read MaxLength: number,
+	Send: (text: string) -> (),
+	Announce: (text: string, options: ChatLocalAnnounceOptions?) -> (),
+	read Announced: Signal<string, Color?>,
+	read MessageSent: Signal<Entity, string, Color>,
+	ShowBubble: (entity: Entity, text: string) -> (),
+	read BubbleShown: Signal<Entity, string>,
+}
+declare function warn(...: any): ()
+declare self: Entity
+declare handles: { [string]: Entity }
+
+export type AmbientComponent = {
+	read _val: AmbientData,
+	read _col: Column<AmbientData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Source: PresentationSingletonField<"FollowBackground" | "Color" | "Disabled">,
+	read Contribution: TweenPresentationSingletonField<number>,
+	read Intensity: TweenPresentationSingletonField<number>,
+}
+export type CloudsComponent = {
+	read _val: CloudsData,
+	read _col: Column<CloudsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Coverage: TweenPresentationSingletonField<number>,
+	read Density: TweenPresentationSingletonField<number>,
+	read BaseHeight: TweenPresentationSingletonField<number>,
+	read Thickness: TweenPresentationSingletonField<number>,
+	read WindX: TweenPresentationSingletonField<number>,
+	read WindZ: TweenPresentationSingletonField<number>,
+	read WindSpeed: TweenPresentationSingletonField<number>,
+	read EvolutionSpeed: TweenPresentationSingletonField<number>,
+	read Seed: PresentationSingletonField<number>,
+	read Quality: PresentationSingletonField<number>,
+	read Anisotropy: TweenPresentationSingletonField<number>,
+	read Erosion: TweenPresentationSingletonField<number>,
+	read MultipleScattering: TweenPresentationSingletonField<number>,
+	read PowderStrength: TweenPresentationSingletonField<number>,
+	read BottomDarkening: TweenPresentationSingletonField<number>,
+	read ShadowStrength: TweenPresentationSingletonField<number>,
+}
+export type FogComponent = {
+	read _val: FogData,
+	read _col: Column<FogData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Mode: PresentationSingletonField<FogMode>,
+	read Density: TweenPresentationSingletonField<number>,
+	read Start: TweenPresentationSingletonField<number>,
+	read End: TweenPresentationSingletonField<number>,
+}
+export type ExposureComponent = {
+	read _val: ExposureData,
+	read _col: Column<ExposureData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read MinEV: TweenPresentationSingletonField<number>,
+	read MaxEV: TweenPresentationSingletonField<number>,
+}
+export type PositionComponent = {
+	read _val: Vector3,
+	read _col: Column<Vector3>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: Vector3,
+	read _tween: true,
+}
+export type RotationComponent = {
+	read _val: Rotation,
+	read _col: RotationColumn,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: Rotation,
+	read _tween: true,
+}
+export type SizeComponent = {
+	read _val: Vector3,
+	read _col: Column<Vector3>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: Vector3,
+	read _tween: true,
+}
+export type NameComponent = {
+	read _val: string,
+	read _col: Column<string>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type PivotComponent = {
+	read _val: Pivot,
+	read _col: Column<Pivot>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Position: TweenComponentField<Vector3>,
+}
+export type VelocityComponent = {
+	read _val: Vector3,
+	read _col: Column<Vector3>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	write _in: Vector3,
+	read _tween: true,
+}
+export type ShapeComponent = {
+	read _val: ShapeKind,
+	read _col: Column<ShapeKind>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type ColliderComponent = {
+	read _val: Collider,
+	read _col: Column<Collider>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Touched: ComponentSignal<Entity>,
+	read TouchEnded: ComponentSignal<Entity>,
+	read Hit: ComponentSignal<Entity, Vector3, Vector3, number>,
+}
+export type CsgCombinerComponent = {
+	read _val: CsgCombiner,
+	read _col: Column<CsgCombiner>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read UsePartColor: ComponentField<boolean>,
+	read Collision: ComponentField<CsgCollision>,
+}
+export type CsgNegativeComponent = TagComponent<ComponentSignal<>>
+export type BodyComponent = {
+	read _val: Body,
+	read _col: Column<Body>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read GravityScale: TweenComponentField<number>,
+	read LinearDamping: TweenComponentField<number>,
+	read AngularDamping: TweenComponentField<number>,
+}
+export type PhysicalSurfaceOverrideComponent = {
+	read _val: PhysicalSurfaceOverride,
+	read _col: Column<PhysicalSurfaceOverride>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Density: TweenComponentField<number>,
+	read Friction: TweenComponentField<number>,
+	read Restitution: TweenComponentField<number>,
+}
+export type AeroSurfaceComponent = {
+	read _val: AeroSurfaceData,
+	read _col: Column<AeroSurfaceData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Area: TweenComponentField<number>,
+	read CenterOfPressure: TweenComponentField<Vector3>,
+	read ZeroLiftDrag: TweenComponentField<number>,
+	read InducedDragFactor: TweenComponentField<number>,
+}
+export type AnchoredComponent = TagComponent<ComponentSignal<>>
+export type CollisionGroupComponent = {
+	read _val: string,
+	read _col: Column<string>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type ContinuousCollisionComponent = TagComponent<ComponentSignal<>>
+export type ClimbableComponent = TagComponent<ComponentSignal<>>
+export type TriggerComponent = TagComponent<ComponentSignal<>>
+export type DetachedComponent = TagComponent<ComponentSignal<>>
+export type LifetimeComponent = {
+	read _val: number,
+	read _col: Column<number>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: number,
+	read _tween: true,
+}
+export type TimerComponent = {
+	read _val: Timer,
+	read _col: Column<Timer>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read WaitTime: TweenComponentField<number>,
+	read Finished: ComponentSignal<>,
+}
+export type TimerPausedComponent = TagComponent<ComponentSignal<>>
+export type TimerAutostartComponent = TagComponent<ComponentSignal<>>
+export type TimerOneShotComponent = TagComponent<ComponentSignal<>>
+export type ColorComponent = {
+	read _val: Color,
+	read _col: Column<Color>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: Color,
+	read _tween: true,
+	read _presentation: (Color) -> (),
+}
+export type TransparencyComponent = {
+	read _val: Transparency,
+	read _col: Column<Transparency>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Transparency: TweenPresentationComponentField<number>,
+}
+export type ShadowOffComponent = TagComponent<ComponentSignal<>>
+export type SurfaceMaterialComponent = {
+	read _val: SurfaceMaterial,
+	read _col: Column<SurfaceMaterial>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Material: PresentationComponentField<string>,
+}
+export type MeshComponent = {
+	read _val: string,
+	read _col: Column<string>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type PbrMaterialComponent = {
+	read _val: PbrMaterial,
+	read _col: Column<PbrMaterial>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Albedo: PresentationComponentField<string>,
+	read Normal: PresentationComponentField<string>,
+	read MetallicRoughness: PresentationComponentField<string>,
+	read Occlusion: PresentationComponentField<string>,
+	read Emissive: PresentationComponentField<string>,
+	read Underlay: PresentationComponentField<string>,
+	read AlphaMode: PresentationComponentField<"Inherit" | "Opaque" | "Cutout" | "Transparent">,
+	read AlphaCutoff: PresentationComponentField<number>,
+	read DoubleSided: PresentationComponentField<"Inherit" | "One" | "Both">,
+}
+export type DecalComponent = {
+	read _val: Decal,
+	read _col: Column<Decal>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Texture: PresentationComponentField<string>,
+	read Side: PresentationComponentField<Face>,
+	read Layer: PresentationComponentField<number>,
+}
+export type SurfaceViewComponent = {
+	read _val: SurfaceView,
+	read _col: Column<SurfaceView>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read ViewMode: ComponentField<SurfaceViewMode>,
+	read ViewTarget: ComponentField<Entity?>,
+	read ViewFace: ComponentField<Face>,
+	read ViewWidth: ComponentField<number>,
+	read ViewHeight: ComponentField<number>,
+	read ViewDistance: TweenComponentField<number>,
+}
+export type ParticleEffectComponent = {
+	read _val: ParticleEffect,
+	read _col: Column<ParticleEffect>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Seed: ComponentField<number>,
+	read TimeScale: TweenComponentField<number>,
+	read CullDistance: TweenComponentField<number>,
+}
+export type ParticleEmitterComponent = {
+	read _val: ParticleEmitter,
+	read _col: Column<ParticleEmitter>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Capacity: ComponentField<number>,
+	read Space: ComponentField<"World" | "Local">,
+	read Lifetime: ComponentField<NumberRange>,
+	read Size: ComponentField<NumberRange>,
+}
+export type ParticleSpawnRateComponent = {
+	read _val: ParticleSpawnRate,
+	read _col: Column<ParticleSpawnRate>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Rate: TweenPresentationComponentField<number>,
+}
+export type ParticleSpawnBurstComponent = {
+	read _val: ParticleSpawnBurst,
+	read _col: Column<ParticleSpawnBurst>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Count: ComponentField<NumberRange>,
+	read Interval: TweenComponentField<number>,
+}
+export type ParticleSpawnDistanceComponent = {
+	read _val: ParticleSpawnDistance,
+	read _col: Column<ParticleSpawnDistance>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Spacing: TweenComponentField<number>,
+	read MaxPerStep: ComponentField<number>,
+}
+export type ParticleOnCollisionComponent = {
+	read _val: ParticleOnCollision,
+	read _col: Column<ParticleOnCollision>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Source: ComponentField<Entity?>,
+	read Count: ComponentField<NumberRange>,
+	read InheritVelocity: TweenComponentField<number>,
+}
+export type ParticleOnDeathComponent = {
+	read _val: ParticleOnDeath,
+	read _col: Column<ParticleOnDeath>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Source: ComponentField<Entity?>,
+	read Count: ComponentField<NumberRange>,
+	read InheritVelocity: TweenComponentField<number>,
+}
+export type ParticleTrailComponent = {
+	read _val: ParticleTrail,
+	read _col: Column<ParticleTrail>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Source: ComponentField<Entity?>,
+	read Spacing: TweenComponentField<number>,
+}
+export type ParticleShapeSphereComponent = {
+	read _val: ParticleShapeSphere,
+	read _col: Column<ParticleShapeSphere>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Radius: TweenComponentField<number>,
+	read Thickness: TweenComponentField<number>,
+}
+export type ParticleShapeBoxComponent = {
+	read _val: ParticleShapeBox,
+	read _col: Column<ParticleShapeBox>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type ParticleShapeCylinderComponent = {
+	read _val: ParticleShapeCylinder,
+	read _col: Column<ParticleShapeCylinder>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Radius: TweenComponentField<number>,
+	read Height: TweenComponentField<number>,
+}
+export type ParticleVelocityConeComponent = {
+	read _val: ParticleVelocityCone,
+	read _col: Column<ParticleVelocityCone>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Angle: TweenComponentField<number>,
+	read Speed: ComponentField<NumberRange>,
+}
+export type ParticleRotationComponent = {
+	read _val: ParticleRotation,
+	read _col: Column<ParticleRotation>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Angle: ComponentField<NumberRange>,
+	read Spin: ComponentField<NumberRange>,
+}
+export type ParticleGravityComponent = {
+	read _val: ParticleGravity,
+	read _col: Column<ParticleGravity>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Scale: TweenComponentField<number>,
+}
+export type ParticleCurlNoiseComponent = {
+	read _val: ParticleCurlNoise,
+	read _col: Column<ParticleCurlNoise>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Strength: TweenComponentField<number>,
+	read Frequency: TweenComponentField<number>,
+}
+export type ParticleVortexComponent = {
+	read _val: ParticleVortex,
+	read _col: Column<ParticleVortex>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Strength: TweenComponentField<number>,
+	read Pull: TweenComponentField<number>,
+}
+export type ParticleColorRampComponent = {
+	read _val: ParticleColorRamp,
+	read _col: Column<ParticleColorRamp>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Color: ComponentField<ColorCurve>,
+	read Opacity: ComponentField<NumberCurve>,
+}
+export type ParticleSizeCurveComponent = {
+	read _val: ParticleSizeCurve,
+	read _col: Column<ParticleSizeCurve>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Curve: ComponentField<NumberCurve>,
+}
+export type ParticleStretchComponent = {
+	read _val: ParticleStretch,
+	read _col: Column<ParticleStretch>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SpeedScale: TweenComponentField<number>,
+	read MaxRatio: TweenComponentField<number>,
+}
+export type ParticleCollisionComponent = {
+	read _val: ParticleCollision,
+	read _col: Column<ParticleCollision>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Mask: ComponentField<number>,
+	read Bounce: TweenComponentField<number>,
+	read Friction: TweenComponentField<number>,
+	read LifetimeLoss: TweenComponentField<number>,
+}
+export type ParticleKillOnContactComponent = {
+	read _val: ParticleKillOnContact,
+	read _col: Column<ParticleKillOnContact>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Contacts: ComponentField<number>,
+}
+export type ParticleDepthCollisionComponent = {
+	read _val: ParticleDepthCollision,
+	read _col: Column<ParticleDepthCollision>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Thickness: TweenComponentField<number>,
+	read Bounce: TweenComponentField<number>,
+	read Friction: TweenComponentField<number>,
+}
+export type ParticleSpriteComponent = {
+	read _val: ParticleSprite,
+	read _col: Column<ParticleSprite>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Texture: ComponentField<string>,
+	read Facing: ComponentField<"Camera" | "CameraWorldUp" | "VelocityRoll" | "VelocityPerpendicular" | "Fixed">,
+	read Blend: ComponentField<"Additive" | "AlphaByDepth" | "AlphaBySpawnOrder" | "Cutout">,
+	read Emissive: TweenComponentField<number>,
+}
+export type ParticleFlipbookComponent = {
+	read _val: ParticleFlipbook,
+	read _col: Column<ParticleFlipbook>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Columns: ComponentField<number>,
+	read Rows: ComponentField<number>,
+	read Cycles: TweenComponentField<number>,
+	read StartFrame: ComponentField<NumberRange>,
+}
+export type ParticleLitComponent = {
+	read _val: ParticleLit,
+	read _col: Column<ParticleLit>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Influence: TweenComponentField<number>,
+}
+export type ParticleRibbonComponent = {
+	read _val: ParticleRibbon,
+	read _col: Column<ParticleRibbon>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Texture: ComponentField<string>,
+	read Width: TweenComponentField<number>,
+	read TileLength: TweenComponentField<number>,
+}
+export type ParticleLightComponent = {
+	read _val: ParticleLight,
+	read _col: Column<ParticleLight>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read MaxLights: ComponentField<number>,
+	read Radius: TweenComponentField<number>,
+	read Intensity: TweenComponentField<number>,
+}
+export type ParticleDragComponent = {
+	read _val: ParticleDrag,
+	read _col: Column<ParticleDrag>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Coefficient: TweenComponentField<number>,
+}
+export type ParticleWindComponent = {
+	read _val: ParticleWind,
+	read _col: Column<ParticleWind>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Response: TweenComponentField<number>,
+}
+export type ParticleSpawnOnceComponent = {
+	read _val: ParticleSpawnOnce,
+	read _col: Column<ParticleSpawnOnce>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Count: ComponentField<NumberRange>,
+}
+export type ParticleAttractorsComponent = {
+	read _val: ParticleAttractors,
+	read _col: Column<ParticleAttractors>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Mask: ComponentField<number>,
+}
+export type ParticleColliderPlaneComponent = {
+	read _val: ParticleColliderPlane,
+	read _col: Column<ParticleColliderPlane>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Layers: ComponentField<number>,
+}
+export type ParticleAttractorSphereComponent = {
+	read _val: ParticleAttractorSphere,
+	read _col: Column<ParticleAttractorSphere>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Layers: ComponentField<number>,
+	read Strength: TweenComponentField<number>,
+	read Radius: TweenComponentField<number>,
+}
+export type UvTransformComponent = {
+	read _val: UvTransform,
+	read _col: Column<UvTransform>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Tiling: TweenPresentationComponentField<Vector2>,
+	read Offset: TweenPresentationComponentField<Vector2>,
+	read Angle: TweenPresentationComponentField<number>,
+}
+export type PrefabInstanceComponent = {
+	read _val: PrefabInstanceData,
+	read _col: Column<PrefabInstanceData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read PrefabId: ComponentField<number>,
+}
+export type CharacterComponent = {
+	read _val: Character,
+	read _col: Column<Character>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read State: ComponentField<CharacterState?>,
+}
+export type CharacterPhysicsComponent = TagComponent<ComponentSignal<>>
+export type CharacterAnimationComponent = TagComponent<ComponentSignal<>>
+export type LocomotionComponent = {
+	read _val: Locomotion,
+	read _col: Column<Locomotion>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read WalkSpeed: TweenComponentField<number>,
+	read JumpPower: TweenComponentField<number>,
+	read HipHeight: TweenComponentField<number>,
+	read MaxSlopeAngle: TweenComponentField<number>,
+}
+export type PathFollowerConfigComponent = {
+	read _val: PathFollowerConfig,
+	read _col: Column<PathFollowerConfig>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read ReachRadius: ComponentField<number>,
+	read LookaheadDistance: ComponentField<number>,
+	read StuckTimeout: ComponentField<number>,
+}
+export type AutoRotateComponent = TagComponent<ComponentSignal<>>
+export type NoContactFrictionComponent = TagComponent<ComponentSignal<>>
+export type CharacterRigComponent = TagComponent<ComponentSignal<>>
+export type AutoLocomotionComponent = TagComponent<ComponentSignal<>>
+export type SwingTwistJointComponent = {
+	read _val: SwingTwistJointData,
+	read _col: Column<SwingTwistJointData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FrictionTorque: TweenComponentField<number>,
+}
+export type WeldComponent = {
+	read _val: WeldData,
+	read _col: Column<WeldData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Target: ComponentField<Entity?>,
+}
+export type WeldBreakComponent = {
+	read _val: WeldBreak,
+	read _col: Column<WeldBreak>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BreakForce: TweenComponentField<number>,
+	read BreakTorque: TweenComponentField<number>,
+}
+export type AssemblyComponent = TagComponent<ComponentSignal<>>
+export type LocalSpinComponent = {
+	read _val: Vector3,
+	read _col: Column<Vector3>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: Vector3,
+	read _tween: true,
+}
+export type RopeJointComponent = {
+	read _val: RopeJointData,
+	read _col: Column<RopeJointData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Target: ComponentField<Entity?>,
+	read Anchor: TweenComponentField<Vector3>,
+	read TargetAnchor: TweenComponentField<Vector3>,
+	read Length: TweenComponentField<number>,
+	read MotorSpeed: TweenComponentField<number>,
+	read MaxMotorForce: TweenComponentField<number>,
+}
+export type HingeJointComponent = {
+	read _val: HingeJointData,
+	read _col: Column<HingeJointData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read MotorSpeed: TweenComponentField<number>,
+	read LimitsEnabled: ComponentField<boolean>,
+}
+export type TireComponent = {
+	read _val: TireData,
+	read _col: Column<TireData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read RollingResistance: TweenComponentField<number>,
+	read LongitudinalStiffness: TweenComponentField<number>,
+	read PeakFriction: TweenComponentField<number>,
+}
+export type SuspensionComponent = {
+	read _val: SuspensionData,
+	read _col: Column<SuspensionData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Target: ComponentField<Entity?>,
+	read TargetAnchor: TweenComponentField<Vector3>,
+}
+export type AirControlComponent = {
+	read _val: AirControl,
+	read _col: Column<AirControl>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read AirAccelerate: TweenComponentField<number>,
+	read AirMaxWishSpeed: TweenComponentField<number>,
+}
+export type CharacterTuningOverrideComponent = {
+	read _val: CharacterTuningOverride,
+	read _col: Column<CharacterTuningOverride>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read MoveP: TweenComponentField<number>,
+	read MaxGroundForce: TweenComponentField<number>,
+	read MaxAirForce: TweenComponentField<number>,
+	read AirBrakeForce: TweenComponentField<number>,
+	read TurnSpeed: TweenComponentField<number>,
+	read MaxStepHeight: TweenComponentField<number>,
+	read LaunchInfluence: TweenComponentField<number>,
+}
+export type CharacterGravityComponent = {
+	read _val: CharacterGravity,
+	read _col: Column<CharacterGravity>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read GravityVector: TweenComponentField<Vector3>,
+	read UpDirection: TweenComponentField<Vector3>,
+}
+export type CharacterSurfaceAlignComponent = TagComponent<ComponentSignal<>>
+export type RootMotionComponent = TagComponent<ComponentSignal<>>
+export type LimbPoseComponent = {
+	read _val: LimbPose,
+	read _col: Column<LimbPose>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type PoseWeightComponent = {
+	read _val: PoseWeight,
+	read _col: Column<PoseWeight>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Weight: TweenComponentField<number>,
+}
+export type DisplayNameComponent = {
+	read _val: DisplayName,
+	read _col: Column<DisplayName>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read DisplayName: ComponentField<string>,
+}
+export type UserComponent = {
+	read _val: UserData,
+	read _col: Column<UserData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read DisplayName: ComponentField<string>,
+}
+export type RenderDisabledComponent = TagComponent<ComponentSignal<>>
+export type UIRectComponent = {
+	read _val: UIRect,
+	read _col: Column<UIRect>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read AspectRatio: TweenPresentationComponentField<number>,
+	read SizeModeX: PresentationComponentField<SizeMode>,
+	read SizeModeY: PresentationComponentField<SizeMode>,
+	read Position: TweenPresentationComponentField<UIVector>,
+	read Size: TweenPresentationComponentField<UIVector>,
+	read ScreenPosition: PresentationComponentField<Vector2>,
+	read ScreenSize: PresentationComponentField<Vector2>,
+	read SelectionChanged: ComponentSignal<boolean>,
+}
+export type UIOrderComponent = {
+	read _val: UIOrder,
+	read _col: Column<UIOrder>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Layout: ComponentField<number>,
+	read ZIndex: ComponentField<number>,
+}
+export type UIHiddenComponent = TagComponent<ComponentSignal<>>
+export type UIPanelComponent = {
+	read _val: UIPanel,
+	read _col: Column<UIPanel>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Opacity: TweenPresentationComponentField<number>,
+	read Color: TweenPresentationComponentField<Color>,
+}
+export type UIBorderComponent = {
+	read _val: UIBorder,
+	read _col: Column<UIBorder>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FocusOnly: PresentationComponentField<boolean>,
+	read Width: TweenPresentationComponentField<number>,
+	read Opacity: TweenPresentationComponentField<number>,
+	read Color: TweenPresentationComponentField<Color>,
+}
+export type UICornerComponent = {
+	read _val: number,
+	read _col: Column<number>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: number,
+	read _tween: true,
+	read _presentation: (number) -> (),
+}
+export type UICornerRadiiComponent = {
+	read _val: UICornerRadii,
+	read _col: Column<UICornerRadii>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type UIClipsComponent = TagComponent<ComponentSignal<>>
+export type UIImageComponent = {
+	read _val: UIImage,
+	read _col: Column<UIImage>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Asset: PresentationComponentField<string>,
+	read Rotation: TweenPresentationComponentField<number>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UIViewportComponent = {
+	read _val: UIViewport,
+	read _col: Column<UIViewport>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Camera: ComponentField<Entity?>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UITextStyleComponent = {
+	read _val: UITextStyle,
+	read _col: Column<UITextStyle>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FontFamily: PresentationComponentField<LabelFont>,
+	read FontWeight: PresentationComponentField<number>,
+	read Italic: PresentationComponentField<boolean>,
+	read NoTranslate: PresentationComponentField<boolean>,
+	read Size: TweenPresentationComponentField<number>,
+	read OutlineScale: TweenPresentationComponentField<number>,
+	read OutlineOpacity: TweenPresentationComponentField<number>,
+	read OutlineWidth: TweenPresentationComponentField<number>,
+	read Opacity: TweenPresentationComponentField<number>,
+	read HAlign: PresentationComponentField<TextAlignX>,
+	read VAlign: PresentationComponentField<TextAlignY>,
+}
+export type UITextSourceComponent = {
+	read _val: UITextSource,
+	read _col: Column<UITextSource>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Text: ComponentField<string>,
+}
+export type UITextInputComponent = {
+	read _val: UITextInput,
+	read _col: Column<UITextInput>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CursorOpacity: TweenComponentField<number>,
+	read MaxLength: ComponentField<number>,
+	read Password: ComponentField<boolean>,
+	read Placeholder: ComponentField<string>,
+	read Focused: ComponentSignal<>,
+	read FocusLost: ComponentSignal<boolean>,
+}
+export type BillboardComponent = {
+	read _val: Billboard,
+	read _col: Column<Billboard>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Text: ComponentField<string>,
+	read Offset: TweenComponentField<Vector3>,
+	read WorldSize: TweenComponentField<number>,
+	read ScreenSize: TweenComponentField<number>,
+	read MaxDistance: TweenComponentField<number>,
+	read ViewerDistance: TweenComponentField<number>,
+}
+export type BillboardOnTopComponent = TagComponent<ComponentSignal<>>
+export type OverheadComponent = TagComponent<ComponentSignal<>>
+export type OverheadStackComponent = {
+	read _val: OverheadStack,
+	read _col: Column<OverheadStack>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Order: ComponentField<number>,
+}
+export type UISurfaceComponent = {
+	read _val: UISurface,
+	read _col: Column<UISurface>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CanvasSizeX: TweenComponentField<number>,
+	read CanvasSizeY: TweenComponentField<number>,
+	read PixelsPerUnit: TweenComponentField<number>,
+	read MaxDistance: TweenComponentField<number>,
+	read Face: ComponentField<Face>,
+	read LightInfluence: ComponentField<number>,
+}
+export type UISurfaceAlwaysOnTopComponent = TagComponent<ComponentSignal<>>
+export type UIRootComponent = TagComponent<ComponentSignal<>>
+export type UIButtonComponent = {
+	read _val: true,
+	read _col: Column<true>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Clicked: ComponentSignal<Entity>,
+	read Pressed: ComponentSignal<Entity>,
+	read Released: ComponentSignal<Entity>,
+	read HoverChanged: ComponentSignal<boolean>,
+	read Dragged: ComponentSignal<number, number>,
+	read DragEnded: ComponentSignal<boolean>,
+	read WheelMoved: ComponentSignal<number>,
+}
+export type UIRepeatComponent = {
+	read _val: UIRepeat,
+	read _col: Column<UIRepeat>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Delay: TweenComponentField<number>,
+	read Interval: TweenComponentField<number>,
+}
+export type UIListLayoutComponent = {
+	read _val: UIListLayout,
+	read _col: Column<UIListLayout>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Axis: PresentationComponentField<FieldOfViewAxis>,
+	read Align: PresentationComponentField<UIAlign>,
+	read Justify: PresentationComponentField<UIAlign>,
+	read Spacing: TweenPresentationComponentField<number>,
+	read MarginLeft: TweenPresentationComponentField<number>,
+	read MarginTop: TweenPresentationComponentField<number>,
+	read MarginRight: TweenPresentationComponentField<number>,
+	read MarginBottom: TweenPresentationComponentField<number>,
+}
+export type UIGridLayoutComponent = {
+	read _val: UIGridLayout,
+	read _col: Column<UIGridLayout>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CellPadding: TweenComponentField<number>,
+	read Columns: ComponentField<number>,
+}
+export type UIFitColumnsComponent = TagComponent<ComponentSignal<>>
+export type UITableHeaderComponent = {
+	read _val: UITableHeader,
+	read _col: Column<UITableHeader>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SortColumn: ComponentField<number>,
+	read SortDescending: ComponentField<boolean>,
+}
+export type UIHeaderCellComponent = TagComponent<ComponentSignal<>>
+export type UIArrowButtonComponent = {
+	read _val: UIArrowButton,
+	read _col: Column<UIArrowButton>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Direction: ComponentField<"Left" | "Right" | "Up" | "Down">,
+}
+export type UIListStripeComponent = {
+	read _val: UIListStripe,
+	read _col: Column<UIListStripe>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UIScrollFrameComponent = {
+	read _val: UIScrollFrame,
+	read _col: Column<UIScrollFrame>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CanvasPosition: ComponentField<Vector2>,
+	read CanvasScreenSize: ComponentField<Vector2>,
+}
+export type UISliderComponent = {
+	read _val: UISlider,
+	read _col: Column<UISlider>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FillOpacity: TweenComponentField<number>,
+	read ThumbCornerRadius: TweenComponentField<number>,
+	read ThumbSize: TweenComponentField<number>,
+	read ThumbOpacity: TweenComponentField<number>,
+	read TrackAxis: ComponentField<UIDirection>,
+	read TrackThickness: TweenComponentField<number>,
+	read TrackOpacity: TweenComponentField<number>,
+}
+export type UISliderStateComponent = {
+	read _val: UISliderState,
+	read _col: Column<UISliderState>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Steps: ComponentField<number>,
+	read Value: ComponentField<number>,
+}
+export type UIFloatSliderComponent = {
+	read _val: UIFloatSlider,
+	read _col: Column<UIFloatSlider>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read MaxValue: TweenComponentField<number>,
+	read MinValue: TweenComponentField<number>,
+}
+export type UIFloatSliderValueComponent = {
+	read _val: UIFloatSliderValue,
+	read _col: Column<UIFloatSliderValue>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type UISliderRangeComponent = {
+	read _val: UISliderRange,
+	read _col: Column<UISliderRange>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read HighValue: ComponentField<number>,
+}
+export type UIToggleComponent = {
+	read _val: UIToggle,
+	read _col: Column<UIToggle>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read KnobInset: TweenComponentField<number>,
+	read KnobOpacity: TweenComponentField<number>,
+	read OffOpacity: TweenComponentField<number>,
+	read OnOpacity: TweenComponentField<number>,
+	read SwitchWidth: TweenComponentField<number>,
+}
+export type UIToggleOnComponent = TagComponent<ComponentSignal<>>
+export type UIToggleMixedComponent = TagComponent<ComponentSignal<>>
+export type UICheckboxComponent = {
+	read _val: UICheckbox,
+	read _col: Column<UICheckbox>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BoxOpacity: TweenComponentField<number>,
+	read CheckOpacity: TweenComponentField<number>,
+}
+export type UICheckedComponent = TagComponent<ComponentSignal<>>
+export type UIWindowComponent = {
+	read _val: UIWindow,
+	read _col: Column<UIWindow>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read GripSize: TweenComponentField<number>,
+	read TitleHeight: TweenComponentField<number>,
+}
+export type UIPlotComponent = {
+	read _val: UIPlot,
+	read _col: Column<UIPlot>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Opacity: TweenComponentField<number>,
+	read Type: ComponentField<PlotKind>,
+	read SampleCount: ComponentField<number>,
+	read ScaleMax: TweenComponentField<number>,
+	read ScaleMin: TweenComponentField<number>,
+}
+export type UIRadialFillComponent = {
+	read _val: UIRadialFill,
+	read _col: Column<UIRadialFill>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Amount: TweenComponentField<number>,
+	read Mode: ComponentField<RadialFillDirection>,
+}
+export type UIGradientComponent = {
+	read _val: UIGradient,
+	read _col: Column<UIGradient>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Direction: ComponentField<"Down" | "Right" | "Up" | "Left">,
+}
+export type UISeparatorComponent = {
+	read _val: UISeparator,
+	read _col: Column<UISeparator>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read LabelText: ComponentField<string>,
+	read LineThickness: TweenComponentField<number>,
+	read LineOpacity: TweenComponentField<number>,
+}
+export type UIMenuComponent = {
+	read _val: UIMenu,
+	read _col: Column<UIMenu>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read HighlightOpacity: TweenComponentField<number>,
+	read PanelOpacity: TweenComponentField<number>,
+}
+export type UIMenuOpenComponent = TagComponent<ComponentSignal<>>
+export type UIShortcutComponent = {
+	read _val: UIShortcut,
+	read _col: Column<UIShortcut>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Text: ComponentField<string>,
+}
+export type UIRadioButtonComponent = {
+	read _val: UIRadioButton,
+	read _col: Column<UIRadioButton>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CircleOpacity: TweenComponentField<number>,
+	read DotOpacity: TweenComponentField<number>,
+}
+export type UIRadioSelectedComponent = TagComponent<ComponentSignal<>>
+export type UIRadioGroupComponent = {
+	read _val: UIRadioGroup,
+	read _col: Column<UIRadioGroup>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Group: ComponentField<number>,
+}
+export type UIItemListComponent = {
+	read _val: UIItemList,
+	read _col: Column<UIItemList>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SelectionOpacity: TweenComponentField<number>,
+}
+export type UIItemListStateComponent = {
+	read _val: UIItemListState,
+	read _col: Column<UIItemListState>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SelectedIndex: ComponentField<number>,
+}
+export type UIColorPickerComponent = {
+	read _val: UIColorPicker,
+	read _col: Column<UIColorPicker>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BarWidth: TweenComponentField<number>,
+}
+export type UIColorPickerStateComponent = {
+	read _val: UIColorPickerState,
+	read _col: Column<UIColorPickerState>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Brightness: TweenComponentField<number>,
+	read Hue: TweenComponentField<number>,
+	read Saturation: TweenComponentField<number>,
+}
+export type UITreeViewComponent = {
+	read _val: UITreeView,
+	read _col: Column<UITreeView>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BranchOpacity: TweenComponentField<number>,
+	read Indent: TweenComponentField<number>,
+}
+export type UITreeFoldedComponent = TagComponent<ComponentSignal<>>
+export type UINumberFieldComponent = {
+	read _val: UINumberField,
+	read _col: Column<UINumberField>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Max: TweenComponentField<number>,
+	read Min: TweenComponentField<number>,
+	read Step: TweenComponentField<number>,
+}
+export type UINumberValueComponent = {
+	read _val: UINumberValue,
+	read _col: Column<UINumberValue>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type UIScrollBarComponent = {
+	read _val: UIScrollBar,
+	read _col: Column<UIScrollBar>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Max: TweenComponentField<number>,
+	read Min: TweenComponentField<number>,
+	read Page: TweenComponentField<number>,
+}
+export type UIScrollBarValueComponent = {
+	read _val: UIScrollBarValue,
+	read _col: Column<UIScrollBarValue>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type UIProgressBarComponent = {
+	read _val: UIProgressBar,
+	read _col: Column<UIProgressBar>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read TrackOpacity: TweenComponentField<number>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UIProgressValueComponent = {
+	read _val: UIProgressValue,
+	read _col: Column<UIProgressValue>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type UIJoystickComponent = {
+	read _val: UIJoystick,
+	read _col: Column<UIJoystick>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Deadzone: TweenComponentField<number>,
+	read Mode: ComponentField<JoystickMode>,
+	read Radius: TweenComponentField<number>,
+}
+export type UIJoystickStateComponent = {
+	read _val: UIJoystickState,
+	read _col: Column<UIJoystickState>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type UISearchBoxComponent = TagComponent<ComponentSignal<>>
+export type UIFoldableComponent = {
+	read _val: UIFoldable,
+	read _col: Column<UIFoldable>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read HeaderHeight: TweenComponentField<number>,
+	read HeaderOpacity: TweenComponentField<number>,
+}
+export type UIListClipperComponent = {
+	read _val: UIListClipper,
+	read _col: Column<UIListClipper>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read ItemCount: ComponentField<number>,
+	read ItemHeight: TweenComponentField<number>,
+	read ItemShown: ComponentSignal<Entity, number>,
+}
+export type UIImageStatesComponent = {
+	read _val: UIImageStates,
+	read _col: Column<UIImageStates>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Disabled: ComponentField<string>,
+	read Hover: ComponentField<string>,
+	read Pressed: ComponentField<string>,
+}
+export type WheelJointComponent = {
+	read _val: WheelJointData,
+	read _col: Column<WheelJointData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Travel: TweenComponentField<number>,
+	read SpringFrequency: TweenComponentField<number>,
+	read SpringDamping: TweenComponentField<number>,
+	read MaxMotorTorque: TweenComponentField<number>,
+	read Steers: ComponentField<boolean>,
+	read SteerAngle: TweenComponentField<number>,
+	read SteerLimit: TweenComponentField<number>,
+	read MaxSteerTorque: TweenComponentField<number>,
+}
+export type UIImageScaleComponent = {
+	read _val: UIImageScale,
+	read _col: Column<UIImageScale>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read RectOffset: TweenPresentationComponentField<Vector2>,
+	read RectSize: TweenPresentationComponentField<Vector2>,
+	read ResampleMode: PresentationComponentField<"Default" | "Pixelated">,
+	read ScaleType: PresentationComponentField<ImageScaleMode>,
+	read SliceScale: TweenPresentationComponentField<number>,
+}
+export type UITransformComponent = {
+	read _val: UITransform,
+	read _col: Column<UITransform>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read PivotPoint: TweenPresentationComponentField<Vector2>,
+	read Rotation: TweenPresentationComponentField<number>,
+	read Scale: TweenPresentationComponentField<Vector2>,
+}
+export type UITabsComponent = {
+	read _val: UITabs,
+	read _col: Column<UITabs>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SelectedTabOpacity: TweenComponentField<number>,
+	read TabOpacity: TweenComponentField<number>,
+}
+export type UIGraphComponent = {
+	read _val: UIGraph,
+	read _col: Column<UIGraph>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Zoom: TweenComponentField<number>,
+	read WireCurvature: TweenComponentField<number>,
+	read LinkRequested: ComponentSignal<Entity, Entity>,
+}
+export type UIGraphPortComponent = {
+	read _val: UIGraphPort,
+	read _col: Column<UIGraphPort>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UIGraphLinkComponent = {
+	read _val: UIGraphLink,
+	read _col: Column<UIGraphLink>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read From: ComponentField<Entity?>,
+	read To: ComponentField<Entity?>,
+}
+export type UIGraphConfigComponent = {
+	read _val: UIGraphConfig,
+	read _col: Column<UIGraphConfig>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read ZoomMax: TweenComponentField<number>,
+	read ZoomMin: TweenComponentField<number>,
+	read ZoomStep: TweenComponentField<number>,
+}
+export type UIBusyBarComponent = {
+	read _val: UIBusyBar,
+	read _col: Column<UIBusyBar>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Speed: TweenComponentField<number>,
+	read Opacity: TweenComponentField<number>,
+	read Width: TweenComponentField<number>,
+}
+export type UIIconComponent = {
+	read _val: UIIcon,
+	read _col: Column<UIIcon>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Align: ComponentField<IconAlign>,
+	read Gap: TweenComponentField<number>,
+	read Size: TweenComponentField<number>,
+}
+export type UILinkButtonComponent = {
+	read _val: UILinkButton,
+	read _col: Column<UILinkButton>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Url: ComponentField<string>,
+}
+export type UIColorButtonComponent = {
+	read _val: UIColorButton,
+	read _col: Column<UIColorButton>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SwatchPreview: ComponentField<"Opaque" | "Checker" | "Half">,
+	read SwatchOpacity: TweenComponentField<number>,
+}
+export type UISliderTicksComponent = {
+	read _val: UISliderTicks,
+	read _col: Column<UISliderTicks>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Length: TweenComponentField<number>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UISliderArtComponent = {
+	read _val: UISliderArt,
+	read _col: Column<UISliderArt>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FillImage: ComponentField<string>,
+	read ThumbImage: ComponentField<string>,
+	read TrackImage: ComponentField<string>,
+}
+export type UIMultiSelectComponent = {
+	read _val: UIMultiSelect,
+	read _col: Column<UIMultiSelect>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UISelectedComponent = TagComponent<ComponentSignal<>>
+export type UIVectorFieldComponent = {
+	read _val: UIVectorField,
+	read _col: Column<UIVectorField>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Count: ComponentField<number>,
+	read Max: TweenComponentField<number>,
+	read Min: TweenComponentField<number>,
+	read Speed: TweenComponentField<number>,
+}
+export type UIVectorValueComponent = {
+	read _val: UIVectorValue,
+	read _col: Column<UIVectorValue>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type UIToggleButtonComponent = TagComponent<ComponentSignal<>>
+export type UIDialogComponent = {
+	read _val: UIDialog,
+	read _col: Column<UIDialog>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read CancelText: ComponentField<string>,
+	read ConfirmText: ComponentField<string>,
+	read Title: ComponentField<string>,
+	read Confirmed: ComponentSignal<>,
+	read Canceled: ComponentSignal<>,
+}
+export type UIColumnWidthsComponent = {
+	read _val: UIColumnWidths,
+	read _col: Column<UIColumnWidths>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type UIResizableColumnsComponent = TagComponent<ComponentSignal<>>
+export type UISliderFormatComponent = {
+	read _val: UISliderFormat,
+	read _col: Column<UISliderFormat>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Format: ComponentField<string>,
+}
+export type UIFreezeRowsComponent = {
+	read _val: UIFreezeRows,
+	read _col: Column<UIFreezeRows>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Rows: ComponentField<number>,
+}
+export type UITableBordersComponent = {
+	read _val: UITableBorders,
+	read _col: Column<UITableBorders>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Thickness: TweenComponentField<number>,
+	read Opacity: TweenComponentField<number>,
+}
+export type UIToggleArtComponent = {
+	read _val: UIToggleArt,
+	read _col: Column<UIToggleArt>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read KnobImage: ComponentField<string>,
+	read OffImage: ComponentField<string>,
+	read OnImage: ComponentField<string>,
+}
+export type UIMenuCheckComponent = TagComponent<ComponentSignal<>>
+export type UIMenuRadioComponent = TagComponent<ComponentSignal<>>
+export type UIPopupComponent = {
+	read _val: true,
+	read _col: Column<true>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Open: ComponentField<boolean>,
+}
+export type UIPopupOpenComponent = TagComponent<ComponentSignal<>>
+export type UIDropdownComponent = {
+	read _val: UIDropdown,
+	read _col: Column<UIDropdown>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Options: ComponentField<string>,
+}
+export type UITextWrappedComponent = TagComponent<ComponentSignal<>>
+export type HandlesComponent = {
+	read _val: Handles,
+	read _col: Column<Handles>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Faces: ComponentField<number>,
+	read Style: ComponentField<"Resize" | "Movement">,
+	read Opacity: TweenComponentField<number>,
+	read Type: ComponentField<"Translation" | "Rotation">,
+	read Target: ComponentField<Entity?>,
+}
+export type UIDisabledComponent = TagComponent<ComponentSignal<>>
+export type UIScrollFollowingComponent = TagComponent<ComponentSignal<>>
+export type UIFillColumnsComponent = TagComponent<ComponentSignal<>>
+export type UISelectionGroupComponent = TagComponent<ComponentSignal<>>
+export type InputContextComponent = {
+	read _val: InputContext,
+	read _col: Column<InputContext>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Enabled: PresentationComponentField<boolean>,
+	read Priority: ComponentField<number>,
+	read Sink: ComponentField<boolean>,
+	read SelectionScope: ComponentField<Entity?>,
+}
+export type InputActionComponent = {
+	read _val: InputAction,
+	read _col: Column<InputAction>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Kind: ComponentField<InputActionKind, nil>,
+	read Enabled: PresentationComponentField<boolean>,
+	read Replicated: ComponentField<boolean, nil>,
+	read Deadzone: PresentationComponentField<number?, nil>,
+	read Pressed: ComponentSignal<Entity>,
+	read Released: ComponentSignal<Entity>,
+}
+export type InputActionDriveComponent = {
+	read _val: InputActionDrive,
+	read _col: Column<InputActionDrive>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Drives: ComponentField<InputActionDrives>,
+}
+export type InputBindingComponent = {
+	read _val: InputBinding,
+	read _col: Column<InputBinding>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Inputs: PresentationComponentField<{ InputName }, nil>,
+	read Negative: PresentationComponentField<{ InputName }, nil>,
+	read Up: PresentationComponentField<{ InputName }>,
+	read Down: PresentationComponentField<{ InputName }>,
+	read Left: PresentationComponentField<{ InputName }>,
+	read Right: PresentationComponentField<{ InputName }>,
+	read Stick: PresentationComponentField<InputStick?, nil>,
+	read UIButton: PresentationComponentField<Entity?>,
+	read Keybind: PresentationComponentField<PlayerAction?>,
+}
+export type InputBindingKeybindComponent = {
+	read _val: InputBindingKeybind,
+	read _col: Column<InputBindingKeybind>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Keybind: PresentationComponentField<"None" | "MoveForward" | "MoveBack" | "MoveLeft" | "MoveRight" | "Jump" | "Chat" | "PlayerList" | "Screenshot" | "ResetCharacter" | "LeaveGame">,
+}
+export type UIShadeFillComponent = TagComponent<ComponentSignal<>>
+export type UITextTruncateComponent = TagComponent<ComponentSignal<>>
+export type UIGroupOpacityComponent = {
+	read _val: number,
+	read _col: Column<number>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	write _in: number,
+	read _tween: true,
+	read _presentation: (number) -> (),
+}
+export type UICursorComponent = {
+	read _val: UICursor,
+	read _col: Column<UICursor>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Shape: ComponentField<CursorShape>,
+}
+export type UIFloatingComponent = TagComponent<ComponentSignal<>>
+export type UIUnselectableComponent = TagComponent<ComponentSignal<>>
+export type UISelectionRingOffComponent = TagComponent<ComponentSignal<>>
+export type UIScrollBarThicknessComponent = {
+	read _val: UIScrollBarThickness,
+	read _col: Column<UIScrollBarThickness>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Thickness: TweenComponentField<number>,
+}
+export type UIHitSlopComponent = {
+	read _val: UIHitSlop,
+	read _col: Column<UIHitSlop>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Bottom: TweenComponentField<number>,
+	read Left: TweenComponentField<number>,
+	read Right: TweenComponentField<number>,
+	read Top: TweenComponentField<number>,
+}
+export type UIRichTextComponent = TagComponent<ComponentSignal<>>
+export type UILineHeightComponent = {
+	read _val: UILineHeight,
+	read _col: Column<UILineHeight>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type UIPlaceholderColorComponent = {
+	read _val: UIPlaceholderColor,
+	read _col: Column<UIPlaceholderColor>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type UIDockComponent = {
+	read _val: UIDock,
+	read _col: Column<UIDock>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Prefab: ComponentField<string>,
+}
+export type UIToggleTargetComponent = {
+	read _val: UIToggleTarget,
+	read _col: Column<UIToggleTarget>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Prefab: ComponentField<string>,
+	read Target: ComponentField<Entity?>,
+}
+export type UIInsetSourceComponent = {
+	read _val: UIInsetSource,
+	read _col: Column<UIInsetSource>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Edge: ComponentField<"Top" | "Right" | "Bottom" | "Left">,
+}
+export type UIScreenInsetsComponent = {
+	read _val: UIScreenInsets,
+	read _col: Column<UIScreenInsets>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Mode: ComponentField<"None" | "CoreUISafeInsets" | "TopbarSafeInsets">,
+}
+export type LightComponent = {
+	read _val: Light,
+	read _col: Column<Light>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Intensity: TweenPresentationComponentField<number>,
+	read Range: TweenPresentationComponentField<number>,
+}
+export type SpotConeComponent = {
+	read _val: SpotCone,
+	read _col: Column<SpotCone>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read InnerAngle: TweenPresentationComponentField<number>,
+	read OuterAngle: TweenPresentationComponentField<number>,
+}
+export type LightShadowOffComponent = TagComponent<ComponentSignal<>>
+export type DirectionalLightComponent = {
+	read _val: DirectionalLight,
+	read _col: Column<DirectionalLight>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read DirectionalEnergy: TweenPresentationComponentField<number>,
+	read DirectionalShadowMode: PresentationComponentField<"None" | "Hard">,
+	read DirectionalShadowFill: TweenPresentationComponentField<number>,
+	read MaxDistance: TweenPresentationComponentField<number>,
+}
+export type SunDiskComponent = {
+	read _val: SunDisk,
+	read _col: Column<SunDisk>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SunDiskScale: TweenComponentField<number>,
+}
+export type BackgroundComponent = {
+	read _val: Background,
+	read _col: Column<Background>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BackgroundEnergyMultiplier: TweenPresentationComponentField<number>,
+}
+export type AtmosphereComponent = TagComponent<ComponentSignal<>>
+export type AerialPerspectiveComponent = TagComponent<ComponentSignal<>>
+export type PlanetGroundComponent = TagComponent<ComponentSignal<>>
+export type PanoramaSkyComponent = {
+	read _val: PanoramaSky,
+	read _col: Column<PanoramaSky>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Panorama: PresentationComponentField<string>,
+	read PanoramaRotation: TweenPresentationComponentField<number>,
+	read PanoramaEnergyMultiplier: TweenPresentationComponentField<number>,
+}
+export type SixSidedSkyComponent = {
+	read _val: SixSidedSky,
+	read _col: Column<SixSidedSky>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SkyboxBk: PresentationComponentField<string>,
+	read SkyboxDn: PresentationComponentField<string>,
+	read SkyboxFt: PresentationComponentField<string>,
+	read SkyboxLf: PresentationComponentField<string>,
+	read SkyboxRt: PresentationComponentField<string>,
+	read SkyboxUp: PresentationComponentField<string>,
+	read SkyboxRotation: TweenPresentationComponentField<number>,
+	read SkyboxEnergyMultiplier: TweenPresentationComponentField<number>,
+}
+export type LensFlareComponent = {
+	read _val: LensFlare,
+	read _col: Column<LensFlare>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FlareIntensity: TweenPresentationComponentField<number>,
+	read FlareScale: TweenPresentationComponentField<number>,
+	read FlareGhostIntensity: TweenPresentationComponentField<number>,
+	read FlareRaysIntensity: TweenPresentationComponentField<number>,
+}
+export type WorldConfigComponent = {
+	read _val: WorldConfigData,
+	read _col: Column<WorldConfigData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read SleepVelocityThreshold: TweenSingletonField<number>,
+	read ViewRadius: TweenSingletonField<number>,
+	read PaintedUiPassesPointer: SingletonField<boolean>,
+}
+export type GravityComponent = {
+	read _val: Vector3,
+	read _col: Column<Vector3>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	write _in: Vector3,
+	read _tween: true,
+}
+export type WorldLimitsComponent = {
+	read _val: WorldLimitsData,
+	read _col: Column<WorldLimitsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read MaxDynamicBodies: SingletonField<number>,
+}
+export type StreamingConfigComponent = {
+	read _val: StreamingConfigData,
+	read _col: Column<StreamingConfigData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Enabled: SingletonField<boolean>,
+}
+export type CollisionMatrixComponent = {
+	read _val: true,
+	read _col: Column<true>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+}
+export type SoundConfigComponent = {
+	read _val: SoundConfigData,
+	read _col: Column<SoundConfigData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read SurfaceSoundsVolume: TweenSingletonField<number>,
+	read MasterVolume: TweenSingletonField<number>,
+	read MusicVolume: TweenSingletonField<number>,
+	read SFXVolume: TweenSingletonField<number>,
+	read UIVolume: TweenSingletonField<number>,
+}
+export type NavigationSettingsComponent = {
+	read _val: NavigationSettingsData,
+	read _col: Column<NavigationSettingsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read AgentRadius: TweenSingletonField<number>,
+	read AgentHeight: TweenSingletonField<number>,
+	read AgentMaxClimb: TweenSingletonField<number>,
+	read AgentMaxSlope: TweenSingletonField<number>,
+	read CellSize: TweenSingletonField<number>,
+	read CellHeight: TweenSingletonField<number>,
+	read TileSize: SingletonField<number>,
+}
+export type SoundComponent = {
+	read _val: Sound,
+	read _col: Column<Sound>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read SoundId: ComponentField<string>,
+	read Volume: TweenPresentationComponentField<number>,
+	read PlaybackSpeed: TweenPresentationComponentField<number>,
+	read Playing: ComponentField<boolean>,
+	read Looped: ComponentField<boolean>,
+	read Finished: ComponentSignal<>,
+	read Failed: ComponentSignal<SoundFailReason>,
+}
+export type SoundAttenuationComponent = {
+	read _val: SoundAttenuation,
+	read _col: Column<SoundAttenuation>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read RollOffMinDistance: TweenComponentField<number>,
+	read RollOffMaxDistance: TweenComponentField<number>,
+	read RollOffScale: TweenComponentField<number>,
+}
+export type SoundPolyphonyComponent = {
+	read _val: SoundPolyphony,
+	read _col: Column<SoundPolyphony>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read MaxPolyphony: ComponentField<number>,
+}
+export type SoundBusComponent = {
+	read _val: SoundBusView,
+	read _col: Column<SoundBusView>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Bus: ComponentField<SoundBus>,
+}
+export type SoundConeComponent = {
+	read _val: SoundCone,
+	read _col: Column<SoundCone>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read ConeInnerAngle: TweenComponentField<number>,
+	read ConeOuterAngle: TweenComponentField<number>,
+	read ConeOuterGain: TweenComponentField<number>,
+}
+export type VisionComponent = {
+	read _val: VisionData,
+	read _col: Column<VisionData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Range: ComponentField<number>,
+	read FieldOfView: ComponentField<number>,
+	read EyeOffset: ComponentField<Vector3>,
+}
+export type HearingComponent = {
+	read _val: HearingData,
+	read _col: Column<HearingData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Sensitivity: ComponentField<number>,
+}
+export type VisionTargetComponent = {
+	read _val: VisionTargetData,
+	read _col: Column<VisionTargetData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Offset: ComponentField<Vector3>,
+}
+export type CharacterTuningComponent = {
+	read _val: CharacterTuningData,
+	read _col: Column<CharacterTuningData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read MoveP: TweenSingletonField<number>,
+	read MaxGroundForce: TweenSingletonField<number>,
+	read MaxAirForce: TweenSingletonField<number>,
+	read AirBrakeForce: TweenSingletonField<number>,
+	read AltitudeP: TweenSingletonField<number>,
+	read AltitudeD: TweenSingletonField<number>,
+	read BalanceP: TweenSingletonField<number>,
+	read BalanceD: TweenSingletonField<number>,
+	read TurnSpeed: TweenSingletonField<number>,
+	read MaxStepHeight: TweenSingletonField<number>,
+	read BodyMass: TweenSingletonField<number>,
+	read GroundReactionScale: TweenSingletonField<number>,
+	read TurnEaseAngle: TweenSingletonField<number>,
+	read GetupP: TweenSingletonField<number>,
+	read GetupD: TweenSingletonField<number>,
+	read GetupMaxTorque: TweenSingletonField<number>,
+	read KnockdownImpulse: TweenSingletonField<number>,
+	read FallDownDuration: TweenSingletonField<number>,
+	read RagdollDuration: TweenSingletonField<number>,
+	read RagdollMinTime: TweenSingletonField<number>,
+	read RagdollRestSpeed: TweenSingletonField<number>,
+	read FloorHystGround: TweenSingletonField<number>,
+	read FloorHystAir: TweenSingletonField<number>,
+	read SteepSlopeSlide: SingletonField<boolean>,
+	read LaunchInfluence: TweenSingletonField<number>,
+	read LaunchDecayK: TweenSingletonField<number>,
+	read LimbCollisionOnFall: SingletonField<boolean>,
+	read SwimAlignP: TweenSingletonField<number>,
+	read SwimAlignD: TweenSingletonField<number>,
+	read SwimPitchRate: TweenSingletonField<number>,
+	read FloorRayScale: TweenSingletonField<number>,
+	read GroundTolerance: TweenSingletonField<number>,
+	read StepSearchDepth: TweenSingletonField<number>,
+	read StepLedgeNudge: TweenSingletonField<number>,
+	read StepSkin: TweenSingletonField<number>,
+	read LadderReachScale: TweenSingletonField<number>,
+	read LadderToe: TweenSingletonField<number>,
+	read LadderTopPerHip: TweenSingletonField<number>,
+	read LadderDownDot: TweenSingletonField<number>,
+	read ClimbSpeedScale: TweenSingletonField<number>,
+	read SwimSpeedScale: TweenSingletonField<number>,
+	read SwimFloatRate: TweenSingletonField<number>,
+	read SwimRiseSpeed: TweenSingletonField<number>,
+	read TiltDisableSpring: TweenSingletonField<number>,
+	read SurfaceAlignRate: TweenSingletonField<number>,
+	read SwimDragPerStud: TweenSingletonField<number>,
+	read RefFriction: TweenSingletonField<number>,
+}
+export type VisionConeComponent = {
+	read _val: VisionCone,
+	read _col: Column<VisionCone>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Range: TweenComponentField<number>,
+	read FieldOfView: TweenComponentField<number>,
+	read EyeOffsetY: TweenComponentField<number>,
+	read CollisionMask: ComponentField<number>,
+}
+export type VisionPerceptionComponent = {
+	read _val: VisionPerception,
+	read _col: Column<VisionPerception>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read NearestTarget: ComponentField<Entity?>,
+	read NearestDistance: TweenComponentField<number>,
+	read TargetCount: ComponentField<number>,
+}
+export type HearingSenseComponent = {
+	read _val: HearingSense,
+	read _col: Column<HearingSense>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Sensitivity: TweenComponentField<number>,
+	read CollisionMask: ComponentField<number>,
+}
+export type AcousticPerceptionComponent = {
+	read _val: AcousticPerception,
+	read _col: Column<AcousticPerception>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read LastEmitter: ComponentField<Entity?>,
+	read LastPosition: TweenComponentField<Vector3>,
+	read LastTime: TweenComponentField<number>,
+	read LastTag: ComponentField<number>,
+	read StimulusCount: ComponentField<number>,
+}
+export type PerceptionTargetComponent = TagComponent<ComponentSignal<>>
+export type AngularVelocityComponent = {
+	read _val: AngularVelocity,
+	read _col: Column<AngularVelocity>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read AngularVelocity: TweenComponentField<Vector3>,
+}
+export type CharacterMoveIntentComponent = {
+	read _val: CharacterMoveIntent,
+	read _col: Column<CharacterMoveIntent>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read VelocityX: ComponentField<number>,
+	read VelocityZ: ComponentField<number>,
+	read VelocityY: ComponentField<number>,
+	read JumpVelocityY: ComponentField<number>,
+	read TargetYaw: ComponentField<number>,
+	read HasInput: ComponentField<boolean>,
+	read ShiftLock: ComponentField<boolean>,
+	read JumpImpulsePending: ComponentField<boolean>,
+	read MoveBits: ComponentField<number>,
+	read ActionBits: ComponentField<number>,
+}
+export type FloorInfoComponent = {
+	read _val: FloorInfo,
+	read _col: Column<FloorInfo>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Part: ComponentField<Entity?>,
+	read HitY: TweenComponentField<number>,
+	read Normal: TweenComponentField<Vector3>,
+	read Friction: TweenComponentField<number>,
+	read FloorVelocity: TweenComponentField<Vector3>,
+	read OnGround: ComponentField<boolean>,
+	read Steep: ComponentField<boolean>,
+	read FacingClimbable: ComponentField<boolean>,
+}
+export type TimerRunningComponent = TagComponent<ComponentSignal<>>
+export type PathFollowerComponent = {
+	read _val: PathFollowerData,
+	read _col: Column<PathFollowerData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type PathFollowActiveComponent = TagComponent<ComponentSignal<>>
+export type RootMotionDeltaComponent = {
+	read _val: RootMotionDelta,
+	read _col: Column<RootMotionDelta>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read DeltaX: TweenComponentField<number>,
+	read DeltaZ: TweenComponentField<number>,
+}
+export type AnimatorComponent = {
+	read _val: Animator,
+	read _col: Column<Animator>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FadeOut: TweenComponentField<number>,
+	read MarkerReached: ComponentSignal<string, string>,
+}
+export type TargetYawComponent = {
+	read _val: TargetYaw,
+	read _col: Column<TargetYaw>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Yaw: ComponentField<number>,
+}
+export type TurnRequestComponent = {
+	read _val: TurnRequest,
+	read _col: Column<TurnRequest>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Yaw: ComponentField<number>,
+}
+export type TurnSnapComponent = TagComponent<ComponentSignal<>>
+export type SoundLoadingComponent = TagComponent<ComponentSignal<>>
+export type SensorEnvelopeComponent = {
+	read _val: SensorEnvelopeData,
+	read _col: Column<SensorEnvelopeData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Visitors: ComponentField<"All" | "Characters">,
+}
+export type BodyPartComponent = {
+	read _val: BodyPartView,
+	read _col: Column<BodyPartView>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Part: ComponentField<BodyPart>,
+}
+export type CharacterAppearanceComponent = {
+	read _val: CharacterAppearance,
+	read _col: Column<CharacterAppearance>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read BodyHead: ComponentField<string>,
+	read BodyTorso: ComponentField<string>,
+	read BodyLeftArm: ComponentField<string>,
+	read BodyRightArm: ComponentField<string>,
+	read BodyLeftLeg: ComponentField<string>,
+	read BodyRightLeg: ComponentField<string>,
+	read Face: ComponentField<string>,
+	read Shirt: ComponentField<string>,
+	read Pants: ComponentField<string>,
+}
+export type AttachmentComponent = {
+	read _val: Attachment,
+	read _col: Column<Attachment>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Slot: ComponentField<AccessorySlot>,
+	read IsRoot: ComponentField<boolean>,
+}
+export type WornComponent = {
+	read _val: Worn,
+	read _col: Column<Worn>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Asset: ComponentField<string>,
+}
+export type MultiJumpComponent = {
+	read _val: MultiJump,
+	read _col: Column<MultiJump>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read JumpPowerScale: TweenComponentField<number>,
+	read MaxJumps: ComponentField<number>,
+}
+export type CharacterAbilitiesComponent = {
+	read _val: CharacterAbilities,
+	read _col: Column<CharacterAbilities>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Action1: ComponentField<number>,
+	read Hold1: ComponentField<boolean>,
+	read Add1: ComponentField<boolean>,
+	read Velocity1: TweenComponentField<Vector3>,
+	read Cooldown1: ComponentField<number>,
+	read States1: ComponentField<number>,
+	read Action2: ComponentField<number>,
+	read Hold2: ComponentField<boolean>,
+	read Add2: ComponentField<boolean>,
+	read Velocity2: TweenComponentField<Vector3>,
+	read Cooldown2: ComponentField<number>,
+	read States2: ComponentField<number>,
+	read Action3: ComponentField<number>,
+	read Hold3: ComponentField<boolean>,
+	read Add3: ComponentField<boolean>,
+	read Velocity3: TweenComponentField<Vector3>,
+	read Cooldown3: ComponentField<number>,
+	read States3: ComponentField<number>,
+	read Action4: ComponentField<number>,
+	read Hold4: ComponentField<boolean>,
+	read Add4: ComponentField<boolean>,
+	read Velocity4: TweenComponentField<Vector3>,
+	read Cooldown4: ComponentField<number>,
+	read States4: ComponentField<number>,
+}
+export type CameraLensComponent = {
+	read _val: CameraLens,
+	read _col: Column<CameraLens>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read FovY: TweenComponentField<number>,
+	read NearZ: TweenComponentField<number>,
+	read FarZ: TweenComponentField<number>,
+	read FovAxis: TweenComponentField<number>,
+	read ClipEnabled: ComponentField<boolean>,
+	read CullMask: TweenComponentField<number>,
+	read ClipNormal: TweenComponentField<Vector3>,
+	read ClipOffset: TweenComponentField<number>,
+}
+export type OrthographicLensComponent = {
+	read _val: OrthographicLens,
+	read _col: Column<OrthographicLens>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Size: TweenComponentField<number>,
+}
+export type UIBillboardComponent = {
+	read _val: UIBillboard,
+	read _col: Column<UIBillboard>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Target: ComponentField<Entity?>,
+	read UnitsOffset: TweenComponentField<Vector3>,
+	read Width: TweenComponentField<number>,
+	read Height: TweenComponentField<number>,
+	read AnchorX: TweenComponentField<number>,
+	read AnchorY: TweenComponentField<number>,
+	read MaxDistance: TweenComponentField<number>,
+	read AlwaysOnTop: ComponentField<boolean>,
+	read ClampToScreen: ComponentField<boolean>,
+	read EdgeFadeStart: TweenComponentField<number>,
+	read EdgeFadeEnd: TweenComponentField<number>,
+	read ViewerDistance: TweenComponentField<number>,
+}
+export type UITailComponent = {
+	read _val: UITail,
+	read _col: Column<UITail>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Side: TweenComponentField<number>,
+	read Offset: TweenComponentField<number>,
+	read Length: TweenComponentField<number>,
+	read Width: TweenComponentField<number>,
+	read PointAtTarget: ComponentField<boolean>,
+}
+export type UINotchComponent = {
+	read _val: UINotch,
+	read _col: Column<UINotch>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Side: TweenComponentField<number>,
+	read TipWidth: TweenComponentField<number>,
+	read TipRadius: TweenComponentField<number>,
+	read BaseRadius: TweenComponentField<number>,
+}
+export type CameraTargetComponent = {
+	read _val: CameraTarget,
+	read _col: Column<CameraTarget>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Width: TweenComponentField<number>,
+	read Height: TweenComponentField<number>,
+	read Update: TweenComponentField<number>,
+	read Transparent: ComponentField<boolean>,
+}
+export type LocalTransparencyComponent = {
+	read _val: LocalTransparency,
+	read _col: Column<LocalTransparency>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Value: TweenComponentField<number>,
+}
+export type RenderMaskComponent = {
+	read _val: RenderMask,
+	read _col: Column<RenderMask>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Mask: TweenComponentField<number>,
+}
+export type SteerInputComponent = {
+	read _val: SteerInput,
+	read _col: Column<SteerInput>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Yaw: TweenComponentField<number>,
+	read Pitch: TweenComponentField<number>,
+	read LookScale: TweenComponentField<number>,
+	read TouchScale: TweenComponentField<number>,
+}
+export type CameraPoseComponent = {
+	read _val: CameraPose,
+	read _col: Column<CameraPose>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read PrevPos: ComponentField<Vector3>,
+	read CurrPos: ComponentField<Vector3>,
+	read PrevRotV: ComponentField<Vector3>,
+	read PrevRotW: ComponentField<number>,
+	read CurrRotV: ComponentField<Vector3>,
+	read CurrRotW: ComponentField<number>,
+	read SnapEpoch: TweenComponentField<number>,
+	read Initialized: ComponentField<boolean>,
+}
+export type CameraTransformComponent = {
+	read _val: CameraTransform,
+	read _col: Column<CameraTransform>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Position: TweenComponentField<Vector3>,
+	read Rotation: TweenComponentField<Vector3>,
+}
+export type CameraOrbitComponent = {
+	read _val: CameraOrbit,
+	read _col: Column<CameraOrbit>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Subject: ComponentField<Entity?>,
+	read Yaw: TweenComponentField<number>,
+	read Pitch: TweenComponentField<number>,
+	read Distance: TweenComponentField<number>,
+	read SideOffset: TweenComponentField<number>,
+	read Sensitivity: TweenComponentField<number>,
+	read SmoothDistance: ComponentField<number>,
+	read SmoothSideOffset: ComponentField<number>,
+	read Fade: ComponentField<number>,
+	read Clearance: ComponentField<number>,
+	read PitchLimit: TweenComponentField<number>,
+	read PitchEase: TweenComponentField<number>,
+	read FollowTime: TweenComponentField<number>,
+	read FollowLimit: TweenComponentField<number>,
+	read FollowLift: ComponentField<number>,
+	read FollowSpeed: ComponentField<number>,
+	read CollisionEase: TweenComponentField<number>,
+	read PitchPull: TweenComponentField<number>,
+	read TouchScale: TweenComponentField<number>,
+	read CollisionRadius: TweenComponentField<number>,
+	read ZoomSpeed: TweenComponentField<number>,
+	read Punch: TweenComponentField<Vector3>,
+	read PunchOffset: TweenComponentField<Vector3>,
+	read FadeStart: TweenComponentField<number>,
+	read FadeEnd: TweenComponentField<number>,
+	read MinDistance: TweenComponentField<number>,
+	read MaxDistance: TweenComponentField<number>,
+	read SnapDistance: TweenComponentField<number>,
+	read ZoomStep: TweenComponentField<number>,
+	read SmoothRate: TweenComponentField<number>,
+	read EyeHeight: TweenComponentField<number>,
+	read SpinSpeed: TweenComponentField<number>,
+	read CollisionSkin: TweenComponentField<number>,
+	read Active: ComponentField<boolean>,
+	read FadeEnabled: ComponentField<boolean>,
+}
+export type CameraFlyComponent = {
+	read _val: CameraFly,
+	read _col: Column<CameraFly>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Yaw: TweenComponentField<number>,
+	read Pitch: TweenComponentField<number>,
+	read Speed: TweenComponentField<number>,
+	read Sensitivity: TweenComponentField<number>,
+}
+export type AvatarComponent = {
+	read _val: Entity,
+	read _col: Column<Entity>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type ChatSettingsComponent = {
+	read _val: ChatSettingsData,
+	read _col: Column<ChatSettingsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Enabled: PresentationSingletonField<boolean>,
+}
+export type BubbleChatSettingsComponent = {
+	read _val: BubbleChatSettingsData,
+	read _col: Column<BubbleChatSettingsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Enabled: PresentationSingletonField<boolean>,
+	read MaxBubbles: TweenPresentationSingletonField<number>,
+	read Distance: PresentationSingletonField<number?>,
+	read Duration: PresentationSingletonField<number?>,
+}
+export type MenuRowComponent = {
+	read _val: MenuRowData,
+	read _col: Column<MenuRowData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Kind: ComponentField<("Toggle" | "Stepper" | "Slider" | "Keybind" | "Reserved" | "ResetKeys")?>,
+	read Action: ComponentField<string>,
+}
+export type MenuNodeComponent = {
+	read _val: MenuNodeData,
+	read _col: Column<MenuNodeData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read View: ComponentField<string>,
+	read KeyboardOnly: ComponentField<boolean>,
+	read Tile: ComponentField<boolean>,
+	read Preview: ComponentField<boolean>,
+}
+export type AvatarPendingComponent = TagComponent<ComponentSignal<>>
+export type TeamInfoComponent = {
+	read _val: TeamInfoData,
+	read _col: Column<TeamInfoData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Color: TweenComponentField<Color>,
+	read AutoAssign: ComponentField<boolean>,
+}
+export type TeamComponent = {
+	read _val: Entity,
+	read _col: Column<Entity>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+}
+export type SpawnPointComponent = {
+	read _val: SpawnPointData,
+	read _col: Column<SpawnPointData>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Team: ComponentField<Entity?>,
+	read Enabled: ComponentField<boolean>,
+}
+export type PlayerSpawnerComponent = {
+	read _val: PlayerSpawnerData,
+	read _col: Column<PlayerSpawnerData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read CharacterPrefab: SingletonField<string>,
+	read RespawnDelay: TweenSingletonField<number>,
+	read AutoSpawn: SingletonField<boolean>,
+}
+export type ChatBadgeComponent = {
+	read _val: ChatBadge,
+	read _col: Column<ChatBadge>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Unread: ComponentField<number>,
+}
+export type PlayerListStateComponent = {
+	read _val: PlayerListState,
+	read _col: Column<PlayerListState>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read Open: ComponentField<boolean>,
+}
+export type PlayerListBoardComponent = {
+	read _val: PlayerListBoardData,
+	read _col: Column<PlayerListBoardData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Columns: SingletonField<{ string }>,
+	read Cells: SingletonField<{ number }>,
+	read RankSlots: SingletonField<{ number }>,
+	read RankDesc: SingletonField<{ boolean }>,
+	read Generation: TweenSingletonField<number>,
+}
+export type PlayerListStatsComponent = {
+	read _val: PlayerListStats,
+	read _col: Column<PlayerListStats>,
+	read Added: ComponentSignal<>,
+	read Removed: ComponentSignal<>,
+	read Changed: EntitySignal<>,
+	read HasValue: ComponentField<{ boolean }>,
+	read HasNumber: ComponentField<{ boolean }>,
+	read Numbers: ComponentField<{ number }>,
+	read Text: ComponentField<{ string }>,
+	read TeamId: TweenComponentField<number>,
+}
+export type PlayerListTeamsComponent = {
+	read _val: PlayerListTeamsData,
+	read _col: Column<PlayerListTeamsData>,
+	read Added: SingletonSignal<>,
+	read Removed: SingletonSignal<>,
+	read Changed: SingletonSignal<>,
+	read Ids: SingletonField<{ number }>,
+	read Names: SingletonField<{ string }>,
+	read Colors: SingletonField<{ Color }>,
+}
+
+declare World: WorldType & {
+	read RenderGroups: () -> { string },
+	read Clock: { read Tick: number, read ServerTime: number, read TickRate: number, read SessionTime: number },
+	read Place: { read Id: string, read Name: string, read Creator: string, read MaxPlayers: number },
+	read Viewport: Viewport,
+	read Sun: SunData,
+	read Ambient: AmbientData,
+	read Clouds: CloudsData,
+	read Fog: FogData,
+	read Exposure: ExposureData,
+	read Flare: FlareData,
+	read Gravity: Vector3,
+	read ChatSettings: ChatSettingsData,
+	read BubbleChatSettings: BubbleChatSettingsData,
+	read PlayerSpawner: PlayerSpawnerData,
+	read PlayerListBoard: PlayerListBoardData,
+	read PlayerListTeams: PlayerListTeamsData,
+	read Theme: Entity?,
+	read Spawn: (init: SpawnInit) -> Entity,
+	read Find: (path: string) -> Entity?,
+	read FindDescendant: (name: string) -> Entity?,
+	read WaitFor: (path: string, seconds: number?) -> Entity?,
+	read Children: () -> { Entity },
+	read Descendants: () -> { Entity },
+	read On: <T...>(s: { read _singleton_on: (T...) -> () }, fn: (T...) -> ()) -> Connection,
+	read Once: <T...>(s: { read _singleton_on: (T...) -> () }, fn: (T...) -> ()) -> Connection,
+	read Wait: <T...>(s: { read _singleton_on: (T...) -> () }, seconds: number?) -> (boolean, T...),
+	read Pair: (<T>(r: { read _val: T }, target: "*") -> AnyPair<T>) & (<T>(r: { read _val: T }, target: Entity) -> Pair<T>),
+	read Query: (<T>(a: { read _any: T }) -> QueryPair<T>)
+		& (<T, B>(a: { read _any: T }, b: { read _val: B }) -> QueryPair<T, (B)>)
+		& (<T, B, C>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }) -> QueryPair<T, (B, C)>)
+		& (<T, B, C, D>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }) -> QueryPair<T, (B, C, D)>)
+		& (<T, B, C, D, E>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }) -> QueryPair<T, (B, C, D, E)>)
+		& (<T, B, C, D, E, F>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }) -> QueryPair<T, (B, C, D, E, F)>)
+		& (<T, B, C, D, E, F, G>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }, g: { read _val: G }) -> QueryPair<T, (B, C, D, E, F, G)>)
+		& (<T, B, C, D, E, F, G, H>(a: { read _any: T }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }, g: { read _val: G }, h: { read _val: H }) -> QueryPair<T, (B, C, D, E, F, G, H)>)
+		& (<A>(a: { read _val: A }) -> Query1<A>)
+		& (<A, B>(a: { read _val: A }, b: { read _val: B }) -> Query2<A, B>)
+		& (<A, B, C>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }) -> Query3<A, B, C>)
+		& (<A, B, C, D>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }) -> Query4<A, B, C, D>)
+		& (<A, B, C, D, E>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }) -> Query5<A, B, C, D, E>)
+		& (<A, B, C, D, E, F>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }) -> Query6<A, B, C, D, E, F>)
+		& (<A, B, C, D, E, F, G>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }, g: { read _val: G }) -> Query7<A, B, C, D, E, F, G>)
+		& (<A, B, C, D, E, F, G, H>(a: { read _val: A }, b: { read _val: B }, c: { read _val: C }, d: { read _val: D }, e: { read _val: E }, f: { read _val: F }, g: { read _val: G }, h: { read _val: H }) -> Query8<A, B, C, D, E, F, G, H>),
+	read DefineComponent: ((name: string) -> TagComponent<ComponentSignal<>>)
+		& (<T>(name: string, fields: T, options: ComponentOptions?) -> Component<T>),
+	read Override: WorldOverrideFn,
+	read GetOverride: WorldGetOverrideFn,
+	read ClearOverride: WorldClearOverrideFn,
+}
+
+declare extern type ComponentNamespace with
+	read Find: (name: string) -> ComponentHandle?
+	read NameOf: (handle: ComponentHandle) -> string
+	read Ambient: AmbientComponent
+	read Clouds: CloudsComponent
+	read Fog: FogComponent
+	read Exposure: ExposureComponent
+	read Position: PositionComponent
+	read Rotation: RotationComponent
+	read Size: SizeComponent
+	read Name: NameComponent
+	read Pivot: PivotComponent
+	read Velocity: VelocityComponent
+	read Shape: ShapeComponent
+	read Collider: ColliderComponent
+	read CsgCombiner: CsgCombinerComponent
+	read CsgNegative: CsgNegativeComponent
+	read Body: BodyComponent
+	read PhysicalSurfaceOverride: PhysicalSurfaceOverrideComponent
+	read AeroSurface: AeroSurfaceComponent
+	read Anchored: AnchoredComponent
+	read CollisionGroup: CollisionGroupComponent
+	read ContinuousCollision: ContinuousCollisionComponent
+	read Climbable: ClimbableComponent
+	read Trigger: TriggerComponent
+	read Detached: DetachedComponent
+	read Lifetime: LifetimeComponent
+	read Timer: TimerComponent
+	read TimerPaused: TimerPausedComponent
+	read TimerAutostart: TimerAutostartComponent
+	read TimerOneShot: TimerOneShotComponent
+	read Color: ColorComponent
+	read Transparency: TransparencyComponent
+	read ShadowOff: ShadowOffComponent
+	read SurfaceMaterial: SurfaceMaterialComponent
+	read Mesh: MeshComponent
+	read PbrMaterial: PbrMaterialComponent
+	read Decal: DecalComponent
+	read SurfaceView: SurfaceViewComponent
+	read ParticleEffect: ParticleEffectComponent
+	read ParticleEmitter: ParticleEmitterComponent
+	read ParticleSpawnRate: ParticleSpawnRateComponent
+	read ParticleSpawnBurst: ParticleSpawnBurstComponent
+	read ParticleSpawnDistance: ParticleSpawnDistanceComponent
+	read ParticleOnCollision: ParticleOnCollisionComponent
+	read ParticleOnDeath: ParticleOnDeathComponent
+	read ParticleTrail: ParticleTrailComponent
+	read ParticleShapeSphere: ParticleShapeSphereComponent
+	read ParticleShapeBox: ParticleShapeBoxComponent
+	read ParticleShapeCylinder: ParticleShapeCylinderComponent
+	read ParticleVelocityCone: ParticleVelocityConeComponent
+	read ParticleRotation: ParticleRotationComponent
+	read ParticleGravity: ParticleGravityComponent
+	read ParticleCurlNoise: ParticleCurlNoiseComponent
+	read ParticleVortex: ParticleVortexComponent
+	read ParticleColorRamp: ParticleColorRampComponent
+	read ParticleSizeCurve: ParticleSizeCurveComponent
+	read ParticleStretch: ParticleStretchComponent
+	read ParticleCollision: ParticleCollisionComponent
+	read ParticleKillOnContact: ParticleKillOnContactComponent
+	read ParticleDepthCollision: ParticleDepthCollisionComponent
+	read ParticleSprite: ParticleSpriteComponent
+	read ParticleFlipbook: ParticleFlipbookComponent
+	read ParticleLit: ParticleLitComponent
+	read ParticleRibbon: ParticleRibbonComponent
+	read ParticleLight: ParticleLightComponent
+	read ParticleDrag: ParticleDragComponent
+	read ParticleWind: ParticleWindComponent
+	read ParticleSpawnOnce: ParticleSpawnOnceComponent
+	read ParticleAttractors: ParticleAttractorsComponent
+	read ParticleColliderPlane: ParticleColliderPlaneComponent
+	read ParticleAttractorSphere: ParticleAttractorSphereComponent
+	read UvTransform: UvTransformComponent
+	read PrefabInstance: PrefabInstanceComponent
+	read Character: CharacterComponent
+	read CharacterPhysics: CharacterPhysicsComponent
+	read CharacterAnimation: CharacterAnimationComponent
+	read Locomotion: LocomotionComponent
+	read PathFollowerConfig: PathFollowerConfigComponent
+	read AutoRotate: AutoRotateComponent
+	read NoContactFriction: NoContactFrictionComponent
+	read CharacterRig: CharacterRigComponent
+	read AutoLocomotion: AutoLocomotionComponent
+	read SwingTwistJoint: SwingTwistJointComponent
+	read Weld: WeldComponent
+	read WeldBreak: WeldBreakComponent
+	read Assembly: AssemblyComponent
+	read LocalSpin: LocalSpinComponent
+	read RopeJoint: RopeJointComponent
+	read HingeJoint: HingeJointComponent
+	read Tire: TireComponent
+	read Suspension: SuspensionComponent
+	read AirControl: AirControlComponent
+	read CharacterTuningOverride: CharacterTuningOverrideComponent
+	read CharacterGravity: CharacterGravityComponent
+	read CharacterSurfaceAlign: CharacterSurfaceAlignComponent
+	read RootMotion: RootMotionComponent
+	read LimbPose: LimbPoseComponent
+	read PoseWeight: PoseWeightComponent
+	read DisplayName: DisplayNameComponent
+	read User: UserComponent
+	read RenderDisabled: RenderDisabledComponent
+	read UIRect: UIRectComponent
+	read UIOrder: UIOrderComponent
+	read UIHidden: UIHiddenComponent
+	read UIPanel: UIPanelComponent
+	read UIBorder: UIBorderComponent
+	read UICorner: UICornerComponent
+	read UICornerRadii: UICornerRadiiComponent
+	read UIClips: UIClipsComponent
+	read UIImage: UIImageComponent
+	read UIViewport: UIViewportComponent
+	read UITextStyle: UITextStyleComponent
+	read UITextSource: UITextSourceComponent
+	read UITextInput: UITextInputComponent
+	read Billboard: BillboardComponent
+	read BillboardOnTop: BillboardOnTopComponent
+	read Overhead: OverheadComponent
+	read OverheadStack: OverheadStackComponent
+	read UISurface: UISurfaceComponent
+	read UISurfaceAlwaysOnTop: UISurfaceAlwaysOnTopComponent
+	read UIRoot: UIRootComponent
+	read UIButton: UIButtonComponent
+	read UIRepeat: UIRepeatComponent
+	read UIListLayout: UIListLayoutComponent
+	read UIGridLayout: UIGridLayoutComponent
+	read UIFitColumns: UIFitColumnsComponent
+	read UITableHeader: UITableHeaderComponent
+	read UIHeaderCell: UIHeaderCellComponent
+	read UIArrowButton: UIArrowButtonComponent
+	read UIListStripe: UIListStripeComponent
+	read UIScrollFrame: UIScrollFrameComponent
+	read UISlider: UISliderComponent
+	read UISliderState: UISliderStateComponent
+	read UIFloatSlider: UIFloatSliderComponent
+	read UIFloatSliderValue: UIFloatSliderValueComponent
+	read UISliderRange: UISliderRangeComponent
+	read UIToggle: UIToggleComponent
+	read UIToggleOn: UIToggleOnComponent
+	read UIToggleMixed: UIToggleMixedComponent
+	read UICheckbox: UICheckboxComponent
+	read UIChecked: UICheckedComponent
+	read UIWindow: UIWindowComponent
+	read UIPlot: UIPlotComponent
+	read UIRadialFill: UIRadialFillComponent
+	read UIGradient: UIGradientComponent
+	read UISeparator: UISeparatorComponent
+	read UIMenu: UIMenuComponent
+	read UIMenuOpen: UIMenuOpenComponent
+	read UIShortcut: UIShortcutComponent
+	read UIRadioButton: UIRadioButtonComponent
+	read UIRadioSelected: UIRadioSelectedComponent
+	read UIRadioGroup: UIRadioGroupComponent
+	read UIItemList: UIItemListComponent
+	read UIItemListState: UIItemListStateComponent
+	read UIColorPicker: UIColorPickerComponent
+	read UIColorPickerState: UIColorPickerStateComponent
+	read UITreeView: UITreeViewComponent
+	read UITreeFolded: UITreeFoldedComponent
+	read UINumberField: UINumberFieldComponent
+	read UINumberValue: UINumberValueComponent
+	read UIScrollBar: UIScrollBarComponent
+	read UIScrollBarValue: UIScrollBarValueComponent
+	read UIProgressBar: UIProgressBarComponent
+	read UIProgressValue: UIProgressValueComponent
+	read UIJoystick: UIJoystickComponent
+	read UIJoystickState: UIJoystickStateComponent
+	read UISearchBox: UISearchBoxComponent
+	read UIFoldable: UIFoldableComponent
+	read UIListClipper: UIListClipperComponent
+	read UIImageStates: UIImageStatesComponent
+	read WheelJoint: WheelJointComponent
+	read UIImageScale: UIImageScaleComponent
+	read UITransform: UITransformComponent
+	read UITabs: UITabsComponent
+	read UIGraph: UIGraphComponent
+	read UIGraphPort: UIGraphPortComponent
+	read UIGraphLink: UIGraphLinkComponent
+	read UIGraphConfig: UIGraphConfigComponent
+	read UIBusyBar: UIBusyBarComponent
+	read UIIcon: UIIconComponent
+	read UILinkButton: UILinkButtonComponent
+	read UIColorButton: UIColorButtonComponent
+	read UISliderTicks: UISliderTicksComponent
+	read UISliderArt: UISliderArtComponent
+	read UIMultiSelect: UIMultiSelectComponent
+	read UISelected: UISelectedComponent
+	read UIVectorField: UIVectorFieldComponent
+	read UIVectorValue: UIVectorValueComponent
+	read UIToggleButton: UIToggleButtonComponent
+	read UIDialog: UIDialogComponent
+	read UIColumnWidths: UIColumnWidthsComponent
+	read UIResizableColumns: UIResizableColumnsComponent
+	read UISliderFormat: UISliderFormatComponent
+	read UIFreezeRows: UIFreezeRowsComponent
+	read UITableBorders: UITableBordersComponent
+	read UIToggleArt: UIToggleArtComponent
+	read UIMenuCheck: UIMenuCheckComponent
+	read UIMenuRadio: UIMenuRadioComponent
+	read UIPopup: UIPopupComponent
+	read UIPopupOpen: UIPopupOpenComponent
+	read UIDropdown: UIDropdownComponent
+	read UITextWrapped: UITextWrappedComponent
+	read Handles: HandlesComponent
+	read UIDisabled: UIDisabledComponent
+	read UIScrollFollowing: UIScrollFollowingComponent
+	read UIFillColumns: UIFillColumnsComponent
+	read UISelectionGroup: UISelectionGroupComponent
+	read InputContext: InputContextComponent
+	read InputAction: InputActionComponent
+	read InputActionDrive: InputActionDriveComponent
+	read InputBinding: InputBindingComponent
+	read InputBindingKeybind: InputBindingKeybindComponent
+	read UIShadeFill: UIShadeFillComponent
+	read UITextTruncate: UITextTruncateComponent
+	read UIGroupOpacity: UIGroupOpacityComponent
+	read UICursor: UICursorComponent
+	read UIFloating: UIFloatingComponent
+	read UIUnselectable: UIUnselectableComponent
+	read UISelectionRingOff: UISelectionRingOffComponent
+	read UIScrollBarThickness: UIScrollBarThicknessComponent
+	read UIHitSlop: UIHitSlopComponent
+	read UIRichText: UIRichTextComponent
+	read UILineHeight: UILineHeightComponent
+	read UIPlaceholderColor: UIPlaceholderColorComponent
+	read UIDock: UIDockComponent
+	read UIToggleTarget: UIToggleTargetComponent
+	read UIInsetSource: UIInsetSourceComponent
+	read UIScreenInsets: UIScreenInsetsComponent
+	read Light: LightComponent
+	read SpotCone: SpotConeComponent
+	read LightShadowOff: LightShadowOffComponent
+	read DirectionalLight: DirectionalLightComponent
+	read SunDisk: SunDiskComponent
+	read Background: BackgroundComponent
+	read Atmosphere: AtmosphereComponent
+	read AerialPerspective: AerialPerspectiveComponent
+	read PlanetGround: PlanetGroundComponent
+	read PanoramaSky: PanoramaSkyComponent
+	read SixSidedSky: SixSidedSkyComponent
+	read LensFlare: LensFlareComponent
+	read WorldConfig: WorldConfigComponent
+	read Gravity: GravityComponent
+	read WorldLimits: WorldLimitsComponent
+	read StreamingConfig: StreamingConfigComponent
+	read CollisionMatrix: CollisionMatrixComponent
+	read SoundConfig: SoundConfigComponent
+	read NavigationSettings: NavigationSettingsComponent
+	read Sound: SoundComponent
+	read SoundAttenuation: SoundAttenuationComponent
+	read SoundPolyphony: SoundPolyphonyComponent
+	read SoundBus: SoundBusComponent
+	read SoundCone: SoundConeComponent
+	read Vision: VisionComponent
+	read Hearing: HearingComponent
+	read VisionTarget: VisionTargetComponent
+	read CharacterTuning: CharacterTuningComponent
+	read VisionCone: VisionConeComponent
+	read VisionPerception: VisionPerceptionComponent
+	read HearingSense: HearingSenseComponent
+	read AcousticPerception: AcousticPerceptionComponent
+	read PerceptionTarget: PerceptionTargetComponent
+	read AngularVelocity: AngularVelocityComponent
+	read CharacterMoveIntent: CharacterMoveIntentComponent
+	read FloorInfo: FloorInfoComponent
+	read TimerRunning: TimerRunningComponent
+	read PathFollower: PathFollowerComponent
+	read PathFollowActive: PathFollowActiveComponent
+	read RootMotionDelta: RootMotionDeltaComponent
+	read Animator: AnimatorComponent
+	read TargetYaw: TargetYawComponent
+	read TurnRequest: TurnRequestComponent
+	read TurnSnap: TurnSnapComponent
+	read SoundLoading: SoundLoadingComponent
+	read SensorEnvelope: SensorEnvelopeComponent
+	read BodyPart: BodyPartComponent
+	read CharacterAppearance: CharacterAppearanceComponent
+	read Attachment: AttachmentComponent
+	read Worn: WornComponent
+	read MultiJump: MultiJumpComponent
+	read CharacterAbilities: CharacterAbilitiesComponent
+	read CameraLens: CameraLensComponent
+	read OrthographicLens: OrthographicLensComponent
+	read UIBillboard: UIBillboardComponent
+	read UITail: UITailComponent
+	read UINotch: UINotchComponent
+	read CameraTarget: CameraTargetComponent
+	read LocalTransparency: LocalTransparencyComponent
+	read RenderMask: RenderMaskComponent
+	read SteerInput: SteerInputComponent
+	read CameraPose: CameraPoseComponent
+	read CameraTransform: CameraTransformComponent
+	read CameraOrbit: CameraOrbitComponent
+	read CameraFly: CameraFlyComponent
+	read Avatar: AvatarComponent
+	read ChatSettings: ChatSettingsComponent
+	read BubbleChatSettings: BubbleChatSettingsComponent
+	read MenuRow: MenuRowComponent
+	read MenuNode: MenuNodeComponent
+	read AvatarPending: AvatarPendingComponent
+	read TeamInfo: TeamInfoComponent
+	read Team: TeamComponent
+	read SpawnPoint: SpawnPointComponent
+	read PlayerSpawner: PlayerSpawnerComponent
+	read ChatBadge: ChatBadgeComponent
+	read PlayerListState: PlayerListStateComponent
+	read PlayerListBoard: PlayerListBoardComponent
+	read PlayerListStats: PlayerListStatsComponent
+	read PlayerListTeams: PlayerListTeamsComponent
+end
+declare Component: ComponentNamespace
