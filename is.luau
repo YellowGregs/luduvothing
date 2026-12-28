@@ -1,4 +1,4 @@
--- credits: nish, mmsvon, and ShClark for helpingg and creating this super ass script that was super horribly code
+-- credits: nish, mmsvon, and ShClark for helpingg and creating this super ass script that was super horribly coded
 -- this shit is still wip since im way to busy doing other shit 
 
 local path, scripts = ...
